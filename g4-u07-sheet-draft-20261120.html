@@ -1,0 +1,192 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四年級第7單元審查稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}</style><style>@media screen and (max-width:600px){.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}}</style></head><body><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="https://shezi.org.tw/#resources">回學習入口</a>　｜　四年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元</option><option value="02">第 2 單元</option><option value="03">第 3 單元</option><option value="04">第 4 單元</option><option value="05">第 5 單元：乘除與連除兩步驟應用（60題候選）</option><option value="06">第 6 單元：四捨五入與無條件進入捨去（28題候選）</option><option value="07" selected>第 7 單元：生活概數與四則估算（44題候選）</option><option value="08">第 8 單元：真假帶分數與互換（45題候選）</option><option value="09">第 9 單元：同分母比較加減（30題候選）</option><option value="10">第 10 單元：分數整數倍與帶分數策略（30題候選）</option><option value="11">第 11 單元：等值分數的實作與理解（40題候選）</option><option value="12">第 12 單元：倍數分母的簡單異分母比較加減（48題候選）</option><option value="13">第 13 單元：分母2、5、10、100的分數小數互換（32題候選）</option><option value="14">第 14 單元：百分位、二位小數與比較（42題候選）</option><option value="15">第 15 單元：二位小數加減及整數倍（42題候選）</option><option value="16">第 16 單元：數線上一位小數與分母不大於5的分數（32題候選）</option><option value="17">第 17 單元：公里量感、換算與計算（42題候選）</option><option value="18">第 18 單元：量角器讀數與作圖（30題候選）</option><option value="19">第 19 單元：平角、周角與角的合成（24題候選）</option><option value="20">第 20 單元：平方公尺實測估測與計算（18題候選）</option><option value="21">第 21 單元：立方公分與積木堆疊體積實作（12題候選）</option><option value="22">第 22 單元：跨時跨午時間加減（24題候選）</option><option value="23">第 23 單元：跨日與24小時制（30題候選）</option><option value="24">第 24 單元：鐘面順逆時針旋轉角（不超過360度）（30題候選）</option><option value="25">第 25 單元：正長方形周長面積及文字公式（18題候選）</option><option value="26">第 26 單元：兩圖組合的周長面積（16題候選）</option><option value="27">第 27 單元：垂直平行觀察與實際作圖（18題候選）</option><option value="28">第 28 單元：全等疊合與對應邊角（30題候選）</option><option value="29">第 29 單元：特殊三角形辨識與作圖（36題候選）</option><option value="30">第 30 單元：特殊四邊形辨識與作圖（33題候選）</option><option value="31">第 31 單元：整數兩步驟併式與計算順序（32題候選）</option><option value="32">第 32 單元：情境算式與四則規律調整（24題候選）</option><option value="33">第 33 單元：二維模式、奇偶觀察與說明（18題候選）</option><option value="34">第 34 單元：長條圖折線圖報讀（12題候選）</option><option value="35">第 35 單元：生活長條圖製作（6項候選）</option><option value="36">第 36 單元：全年綜合複習與必要操作確認（20題候選）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 44 題；切換或重新產生會清除作答。</p><strong>公開試用／審查中：4 題來源候選及 40 題改編變式，不是完整單元或精熟。</strong><p>目前四則估算僅涵蓋部分題型；題意、單位與方法尚待教育審查。</p></section><div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p><p>精熟尚未製作，候選題與來源仍待檢查。</p></section></main><script>const SOURCE=[{"id":"P103","rawA":62517,"rawB":38542,"a":63000,"b":39000,"sum":102000,"diff":24000,"prompt":"兩筆支出62517元、38542元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"62517≈63000，38542≈39000；總額約102000元；差額約24000元"},{"id":"P203","rawA":83628,"rawB":47631,"a":84000,"b":48000,"sum":132000,"diff":36000,"prompt":"兩筆支出83628元、47631元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"83628≈84000，47631≈48000；總額約132000元；差額約36000元"},{"id":"P303","rawA":94715,"rawB":56824,"a":95000,"b":57000,"sum":152000,"diff":38000,"prompt":"兩筆支出94715元、56824元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"94715≈95000，56824≈57000；總額約152000元；差額約38000元"},{"id":"P803","rawA":587246,"rawB":296741,"a":587000,"b":297000,"sum":884000,"diff":290000,"prompt":"兩筆支出587246元、296741元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"587246≈587000，296741≈297000；總額約884000元；差額約290000元"},{"id":"ADAPTED-01","rawA":20000,"rawB":5000,"a":20000,"b":5000,"sum":25000,"diff":15000,"prompt":"兩筆支出20000元、5000元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"20000≈20000，5000≈5000；總額約25000元；差額約15000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-02","rawA":21723,"rawB":5391,"a":22000,"b":5000,"sum":27000,"diff":17000,"prompt":"兩筆支出21723元、5391元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"21723≈22000，5391≈5000；總額約27000元；差額約17000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-03","rawA":23446,"rawB":5782,"a":23000,"b":6000,"sum":29000,"diff":17000,"prompt":"兩筆支出23446元、5782元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"23446≈23000，5782≈6000；總額約29000元；差額約17000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-04","rawA":25169,"rawB":6173,"a":25000,"b":6000,"sum":31000,"diff":19000,"prompt":"兩筆支出25169元、6173元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"25169≈25000，6173≈6000；總額約31000元；差額約19000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-05","rawA":26892,"rawB":6564,"a":27000,"b":7000,"sum":34000,"diff":20000,"prompt":"兩筆支出26892元、6564元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"26892≈27000，6564≈7000；總額約34000元；差額約20000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-06","rawA":28615,"rawB":6955,"a":29000,"b":7000,"sum":36000,"diff":22000,"prompt":"兩筆支出28615元、6955元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"28615≈29000，6955≈7000；總額約36000元；差額約22000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-07","rawA":30338,"rawB":7346,"a":30000,"b":7000,"sum":37000,"diff":23000,"prompt":"兩筆支出30338元、7346元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"30338≈30000，7346≈7000；總額約37000元；差額約23000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-08","rawA":32061,"rawB":7737,"a":32000,"b":8000,"sum":40000,"diff":24000,"prompt":"兩筆支出32061元、7737元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"32061≈32000，7737≈8000；總額約40000元；差額約24000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-09","rawA":33784,"rawB":8128,"a":34000,"b":8000,"sum":42000,"diff":26000,"prompt":"兩筆支出33784元、8128元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"33784≈34000，8128≈8000；總額約42000元；差額約26000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-10","rawA":35507,"rawB":8519,"a":36000,"b":9000,"sum":45000,"diff":27000,"prompt":"兩筆支出35507元、8519元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"35507≈36000，8519≈9000；總額約45000元；差額約27000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-11","rawA":37230,"rawB":8910,"a":37000,"b":9000,"sum":46000,"diff":28000,"prompt":"兩筆支出37230元、8910元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"37230≈37000，8910≈9000；總額約46000元；差額約28000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-12","rawA":38953,"rawB":9301,"a":39000,"b":9000,"sum":48000,"diff":30000,"prompt":"兩筆支出38953元、9301元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"38953≈39000，9301≈9000；總額約48000元；差額約30000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-13","rawA":40676,"rawB":9692,"a":41000,"b":10000,"sum":51000,"diff":31000,"prompt":"兩筆支出40676元、9692元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"40676≈41000，9692≈10000；總額約51000元；差額約31000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-14","rawA":42399,"rawB":10083,"a":42000,"b":10000,"sum":52000,"diff":32000,"prompt":"兩筆支出42399元、10083元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"42399≈42000，10083≈10000；總額約52000元；差額約32000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-15","rawA":44122,"rawB":10474,"a":44000,"b":10000,"sum":54000,"diff":34000,"prompt":"兩筆支出44122元、10474元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"44122≈44000，10474≈10000；總額約54000元；差額約34000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-16","rawA":45845,"rawB":10865,"a":46000,"b":11000,"sum":57000,"diff":35000,"prompt":"兩筆支出45845元、10865元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"45845≈46000，10865≈11000；總額約57000元；差額約35000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-17","rawA":47568,"rawB":11256,"a":48000,"b":11000,"sum":59000,"diff":37000,"prompt":"兩筆支出47568元、11256元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"47568≈48000，11256≈11000；總額約59000元；差額約37000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-18","rawA":49291,"rawB":11647,"a":49000,"b":12000,"sum":61000,"diff":37000,"prompt":"兩筆支出49291元、11647元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"49291≈49000，11647≈12000；總額約61000元；差額約37000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-19","rawA":51014,"rawB":12038,"a":51000,"b":12000,"sum":63000,"diff":39000,"prompt":"兩筆支出51014元、12038元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"51014≈51000，12038≈12000；總額約63000元；差額約39000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"ADAPTED-20","rawA":52737,"rawB":12429,"a":53000,"b":12000,"sum":65000,"diff":41000,"prompt":"兩筆支出52737元、12429元，各四捨五入到千，再估總金額與相差金額，寫≈與單位。","answer":"52737≈53000，12429≈12000；總額約65000元；差額約41000元","origin":"來源題改編變式（待審）","sourceReference":"P103"},{"id":"MULTIPLY-ADAPTED-01","facet":"multiply","rawA":12500,"rawB":21,"a":13000,"b":20,"sum":260000,"prompt":"採購一台12500元、21台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約13000元，台數約20台；總價約260000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"MULTIPLY-ADAPTED-02","facet":"multiply","rawA":13577,"rawB":24,"a":14000,"b":20,"sum":280000,"prompt":"採購一台13577元、24台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約14000元，台數約20台；總價約280000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"MULTIPLY-ADAPTED-03","facet":"multiply","rawA":14654,"rawB":27,"a":15000,"b":30,"sum":450000,"prompt":"採購一台14654元、27台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約15000元，台數約30台；總價約450000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"MULTIPLY-ADAPTED-04","facet":"multiply","rawA":15731,"rawB":30,"a":16000,"b":30,"sum":480000,"prompt":"採購一台15731元、30台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約16000元，台數約30台；總價約480000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"MULTIPLY-ADAPTED-05","facet":"multiply","rawA":16808,"rawB":33,"a":17000,"b":30,"sum":510000,"prompt":"採購一台16808元、33台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約17000元，台數約30台；總價約510000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"MULTIPLY-ADAPTED-06","facet":"multiply","rawA":17885,"rawB":36,"a":18000,"b":40,"sum":720000,"prompt":"採購一台17885元、36台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約18000元，台數約40台；總價約720000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"MULTIPLY-ADAPTED-07","facet":"multiply","rawA":18962,"rawB":39,"a":19000,"b":40,"sum":760000,"prompt":"採購一台18962元、39台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約19000元，台數約40台；總價約760000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"MULTIPLY-ADAPTED-08","facet":"multiply","rawA":20039,"rawB":42,"a":20000,"b":40,"sum":800000,"prompt":"採購一台20039元、42台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約20000元，台數約40台；總價約800000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"MULTIPLY-ADAPTED-09","facet":"multiply","rawA":21116,"rawB":45,"a":21000,"b":50,"sum":1050000,"prompt":"採購一台21116元、45台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約21000元，台數約50台；總價約1050000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"MULTIPLY-ADAPTED-10","facet":"multiply","rawA":22193,"rawB":48,"a":22000,"b":50,"sum":1100000,"prompt":"採購一台22193元、48台，單價取到千、台數取到十，用四捨五入估總價。寫≈、單位及估算理由。","answer":"單價約22000元，台數約50台；總價約1100000元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-01","facet":"divide","rawA":75200,"rawB":24,"a":80000,"b":20,"prompt":"有75200元預算分給24組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約80000元，組數約20組；每組約80000/20元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-02","facet":"divide","rawA":87961,"rawB":31,"a":90000,"b":30,"prompt":"有87961元預算分給31組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約90000元，組數約30組；每組約90000/30元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-03","facet":"divide","rawA":100722,"rawB":38,"a":100000,"b":40,"prompt":"有100722元預算分給38組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約100000元，組數約40組；每組約100000/40元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-04","facet":"divide","rawA":113483,"rawB":45,"a":110000,"b":50,"prompt":"有113483元預算分給45組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約110000元，組數約50組；每組約110000/50元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-05","facet":"divide","rawA":126244,"rawB":52,"a":130000,"b":50,"prompt":"有126244元預算分給52組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約130000元，組數約50組；每組約130000/50元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-06","facet":"divide","rawA":139005,"rawB":59,"a":140000,"b":60,"prompt":"有139005元預算分給59組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約140000元，組數約60組；每組約140000/60元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-07","facet":"divide","rawA":151766,"rawB":66,"a":150000,"b":70,"prompt":"有151766元預算分給66組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約150000元，組數約70組；每組約150000/70元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-08","facet":"divide","rawA":164527,"rawB":73,"a":160000,"b":70,"prompt":"有164527元預算分給73組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約160000元，組數約70組；每組約160000/70元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-09","facet":"divide","rawA":177288,"rawB":80,"a":180000,"b":80,"prompt":"有177288元預算分給80組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約180000元，組數約80組；每組約180000/80元","origin":"來源題改編變式（待審）","sourceReference":"P104"},{"id":"DIVIDE-ADAPTED-10","facet":"divide","rawA":190049,"rawB":87,"a":190000,"b":90,"prompt":"有190049元預算分給87組，預算取到萬、組數取到十，用四捨五入估每組金額；可以寫分數。記錄≈、單位及估算理由。","answer":"預算約190000元，組數約90組；每組約190000/90元","origin":"來源題改編變式（待審）","sourceReference":"P104"}];
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(items,seed){let a=items.slice(),s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}function number(x){let s=String(x).normalize('NFKC').trim();return /^\d{1,12}$/.test(s)?Number(s):NaN}function ratio(value,a,b){let s=String(value).normalize('NFKC').trim(),m=s.match(/^(\d{1,9})\/(\d{1,7})$/);if(m){let n=Number(m[1]),d=Number(m[2]);return d>0&&n*b===a*d}m=s.match(/^(\d{1,6})(?:\.(\d{1,6}))?$/);if(!m)return false;let scale=10**(m[2]?.length||0),n=Number(m[1])*scale+Number(m[2]||0);return n*b===a*scale}function question(q,i){let fields=q.facet==='divide'?'<label>預算約 <input class="a" type="text" inputmode="numeric"></label> <label>組數約 <input class="b" type="text" inputmode="numeric"></label> <label>每組約（元，分數或有限小數） <input class="sum" type="text"></label>':q.facet==='multiply'?'<label>單價約 <input class="a" type="text" inputmode="numeric"></label> <label>台數約 <input class="b" type="text" inputmode="numeric"></label> <label>總價約 <input class="sum" type="text" inputmode="numeric"></label>':'<label>第一筆約 <input class="a" type="text" inputmode="numeric"></label> <label>第二筆約 <input class="b" type="text" inputmode="numeric"></label> <label>總額約 <input class="sum" type="text" inputmode="numeric"></label> <label>相差約 <input class="diff" type="text" inputmode="numeric"></label>';return '<article class="item" data-id="'+esc(q.id)+'"><strong>'+(i+1)+'. </strong>'+(q.origin?'<span class="note">'+esc(q.origin)+'</span>':'')+'<p>'+esc(q.prompt)+'</p>'+fields+' <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>記錄近似符號、單位、算式與理由 <textarea aria-label="記錄近似符號、單位、算式與理由"></textarea></label><p class="note">網頁核對依指定取位得出的數字；近似符號、單位、策略與理由須成人確認。</p><div class="answer" hidden>參考答案：'+esc(q.answer)+'</div></article>'}function render(items,n){let sheet=$('#sheet');sheet.innerHTML='<section class="page"><div class="page-head"><h2>第 7 單元：生活概數與四則估算</h2><span>練習編號 '+esc(n)+'　｜　'+items.length+' 題候選</span></div><div class="question-list">'+items.map(question).join('')+'</div></section><section class="page key" id="key" hidden><h2>家長參考答案</h2>'+items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'</p>').join('')+'</section>';sheet.querySelectorAll('article').forEach((card,i)=>{let q=items[i],f=card.querySelector('.feedback'),fields=[...card.querySelectorAll('article > label input')];fields.forEach(x=>x.oninput=()=>f.textContent='');card.querySelector('.check').onclick=()=>{if(fields.some(x=>!x.value.trim())){f.textContent='請先完成數字欄位。';return}let get=s=>number(card.querySelector(s).value),ok=get('.a')===q.a&&get('.b')===q.b&&(q.facet==='divide'?ratio(card.querySelector('.sum').value,q.a,q.b):get('.sum')===q.sum)&&(q.facet==='multiply'||q.facet==='divide'||get('.diff')===q.diff);f.textContent=ok?'數字正確；近似符號、單位與理由請成人確認。':'請再檢查指定取位及估算結果。'}});toggle()}function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let key=$('#key');if(key)key.hidden=!$('#showKey').checked}$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;$('#unit').onchange=()=>{let u=$('#unit').value;if(u==='06')location.href='g4-u06-sheet-draft-20261119.html';else if(['01','02','03','04','05'].includes(u))location.href='g4-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':u==='05'?'-sheet-draft-20261116.html':'-sheet-draft-20261113.html')};$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){alert('請輸入 1 至 2147483646 的練習編號。');return}$('#summary').textContent='';render(shuffle(SOURCE,n),n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(card=>{if([...card.querySelectorAll('article > label input,article > label textarea')].some(x=>x.value.trim())){n++;card.querySelector('.check').click()}});$('#summary').textContent='已處理 '+n+' 題填寫或紀錄；單位及理由請成人確認。'};$('#show').click();
+</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="08")location.href="g4-u08-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="09")location.href="g4-u09-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="10")location.href="g4-u10-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="11")location.href="g4-u11-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="12")location.href="g4-u12-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="13")location.href="g4-u13-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="14")location.href="g4-u14-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="15")location.href="g4-u15-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="16")location.href="g4-u16-sheet-draft-20261123.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="17")location.href="g4-u17-sheet-draft-20261123.html"});</script><!-- G4_U18_ROUTE_20261201 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='18')location.href='g4-u18-sheet-draft-20261201.html'});</script><!-- G4_U19_ROUTE_20261201 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='19')location.href='g4-u19-sheet-draft-20261201.html'});</script><!-- G4_U20_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='20')location.href='g4-u20-sheet-draft-20261202.html'});</script><!-- G4_U21_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='21')location.href='g4-u21-sheet-draft-20261202.html'});</script><!-- G4_U22_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='22')location.href='g4-u22-sheet-draft-20261202.html'});</script><!-- G4_U23_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='23')location.href='g4-u23-sheet-draft-20261202.html'});</script><!-- G4_U24_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='24')location.href='g4-u24-sheet-draft-20261202.html'});</script><!-- G4_U25_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='25')location.href='g4-u25-sheet-draft-20261202.html'});</script><!-- G4_U26_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='26')location.href='g4-u26-sheet-draft-20261202.html'});</script><!-- G4_U27_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='27')location.href='g4-u27-sheet-draft-20261202.html'});</script><!-- G4_U28_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='28')location.href='g4-u28-sheet-draft-20261202.html'});</script><!-- G4_U29_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='29')location.href='g4-u29-sheet-draft-20261202.html'});</script><!-- G4_U30_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='30')location.href='g4-u30-sheet-draft-20261202.html'});</script><!-- G4_U31_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='31')location.href='g4-u31-sheet-draft-20261202.html'});</script><!-- G4_U32_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='32')location.href='g4-u32-sheet-draft-20261202.html'});</script><!-- G4_U33_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='33')location.href='g4-u33-sheet-draft-20261202.html'});</script><!-- G4_U34_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='34')location.href='g4-u34-sheet-draft-20261202.html'});</script><!-- G4_U35_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='35')location.href='g4-u35-sheet-draft-20261202.html'});</script><!-- G4_U36_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='36')location.href='g4-u36-sheet-draft-20261202.html'});</script></body></html>

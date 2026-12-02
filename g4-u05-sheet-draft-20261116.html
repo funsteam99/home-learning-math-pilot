@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四年級第5單元審查稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.role-table{border-collapse:collapse;margin:8px 0}.role-table th,.role-table td{border:1px solid var(--line);padding:4px 8px;text-align:left}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}</style><style>@media screen and (max-width:600px){.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}}</style></head><body><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="https://shezi.org.tw/#resources">回學習入口</a>　｜　四年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元</option><option value="02">第 2 單元</option><option value="03">第 3 單元</option><option value="04">第 4 單元</option><option value="05" selected>第 5 單元：乘除與連除兩步驟應用（60題候選）</option><option value="06">第 6 單元：四捨五入與無條件進入捨去（28題候選）</option><option value="07">第 7 單元：生活概數與四則估算（44題候選）</option><option value="08">第 8 單元：真假帶分數與互換（45題候選）</option><option value="09">第 9 單元：同分母比較加減（30題候選）</option><option value="10">第 10 單元：分數整數倍與帶分數策略（30題候選）</option><option value="11">第 11 單元：等值分數的實作與理解（40題候選）</option><option value="12">第 12 單元：倍數分母的簡單異分母比較加減（48題候選）</option><option value="13">第 13 單元：分母2、5、10、100的分數小數互換（32題候選）</option><option value="14">第 14 單元：百分位、二位小數與比較（42題候選）</option><option value="15">第 15 單元：二位小數加減及整數倍（42題候選）</option><option value="16">第 16 單元：數線上一位小數與分母不大於5的分數（32題候選）</option><option value="17">第 17 單元：公里量感、換算與計算（42題候選）</option><option value="18">第 18 單元：量角器讀數與作圖（30題候選）</option><option value="19">第 19 單元：平角、周角與角的合成（24題候選）</option><option value="20">第 20 單元：平方公尺實測估測與計算（18題候選）</option><option value="21">第 21 單元：立方公分與積木堆疊體積實作（12題候選）</option><option value="22">第 22 單元：跨時跨午時間加減（24題候選）</option><option value="23">第 23 單元：跨日與24小時制（30題候選）</option><option value="24">第 24 單元：鐘面順逆時針旋轉角（不超過360度）（30題候選）</option><option value="25">第 25 單元：正長方形周長面積及文字公式（18題候選）</option><option value="26">第 26 單元：兩圖組合的周長面積（16題候選）</option><option value="27">第 27 單元：垂直平行觀察與實際作圖（18題候選）</option><option value="28">第 28 單元：全等疊合與對應邊角（30題候選）</option><option value="29">第 29 單元：特殊三角形辨識與作圖（36題候選）</option><option value="30">第 30 單元：特殊四邊形辨識與作圖（33題候選）</option><option value="31">第 31 單元：整數兩步驟併式與計算順序（32題候選）</option><option value="32">第 32 單元：情境算式與四則規律調整（24題候選）</option><option value="33">第 33 單元：二維模式、奇偶觀察與說明（18題候選）</option><option value="34">第 34 單元：長條圖折線圖報讀（12題候選）</option><option value="35">第 35 單元：生活長條圖製作（6項候選）</option><option value="36">第 36 單元：全年綜合複習與必要操作確認（20題候選）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 60 題；切換或重新產生會清除作答。</p><strong>公開試用／審查中：20 題來源候選及 40 題改編變式，不是完整單元或精熟。</strong><p>題意、單位及方法尚待教育審查。</p></section><div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p><p>精熟尚未製作，候選題與來源仍待檢查。</p></section></main><script>const SOURCE=[{"id":"PC01","prompt":"每袋18粒，6袋合在一起平均給9人。先找總粒數，再找每人粒數；各步寫單位。","answer":"18×6＝108粒；108÷9＝12粒／人","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":108,"second":12},{"id":"PC02","prompt":"每捲24公尺，5捲共有多少公尺？合起來每8公尺裝一包，可以裝幾包？","answer":"24×5＝120公尺；120÷8＝15包","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":120,"second":15},{"id":"PC03","prompt":"96公克平均分8袋，另取5袋作禮物。先求每袋量，再求禮物重量。","answer":"96÷8＝12公克／袋；12×5＝60公克","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":12,"second":60},{"id":"PC04","prompt":"192張平均給4班，每班再平均給8人。記每班與每人張數。","answer":"192÷4＝48張／班；48÷8＝6張／人","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":48,"second":6},{"id":"PG01","prompt":"每盒35枚，8盒合成一批平均分14組。先完成「總枚數」框，再完成「每組量」框。","answer":"35×8＝280枚；280÷14＝20枚／組","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":280,"second":20},{"id":"PG02","prompt":"每包42公克，6包混成一批，每9公克裝一小袋。先寫總公克，再以每袋重量找袋數。","answer":"42×6＝252公克；252÷9＝28袋","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":252,"second":28},{"id":"PG03","prompt":"180公尺帶子平均分12捲，活動取7捲。用每捲長度連到使用總長。","answer":"180÷12＝15公尺／捲；15×7＝105公尺","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":15,"second":105},{"id":"PG04","prompt":"360枚平均分6盒，每盒的量再以10枚一包裝袋。先寫每盒枚數，再求每盒袋數。","answer":"360÷6＝60枚／盒；60÷10＝6袋／盒","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":60,"second":6},{"id":"PA01","prompt":"每箱64本，9箱平均分給16個書櫃。列兩步求每櫃本數，寫中間量。","answer":"64×9＝576本；576÷16＝36本／櫃","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":576,"second":36},{"id":"PA02","prompt":"每袋56公克，7袋合起來每14公克做一件成品。可做幾件？列兩步。","answer":"56×7＝392公克；392÷14＝28件","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":392,"second":28},{"id":"PA03","prompt":"224枚平均分16袋。為展場取9袋，求取出的枚數。","answer":"224÷16＝14枚／袋；14×9＝126枚","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":14,"second":126},{"id":"PA04","prompt":"840張平均分7組，再平均分給每組12人。求每人張數並註明各步角色。","answer":"840÷7＝120張／組；120÷12＝10張／人","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":120,"second":10},{"id":"PB01","prompt":"作品把每盒27粒、12盒、平均給18人寫成27×18÷12。根據每個數的角色更正，求每人量。","answer":"27×12＝324粒；324÷18＝18粒／人","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":324,"second":18},{"id":"PB02","prompt":"每捲72公分、11捲，每22公分裁一段；有人把22解釋成段數。改正量角色與兩步算式。","answer":"72×11＝792公分；792÷22＝36段；22為每段長","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":792,"second":36},{"id":"PB03","prompt":"273公克分13袋，取8袋。有人先273×8再÷13，雖得同數仍需說原情境的「每袋量」是什麼。","answer":"273÷13＝21公克／袋；21×8＝168公克","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":21,"second":168},{"id":"PB04","prompt":"945粒平均分9班，每班每15粒裝一包。判斷先除9後除15各求什麼，完成兩步。","answer":"945÷9＝105粒／班；105÷15＝7包／班","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":105,"second":7},{"id":"PV01","prompt":"總量由每盒48顆、15盒組成，均分給24組。從表格角色整理成故事算式，算每組量。","answer":"48×15＝720顆；720÷24＝30顆／組","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":720,"second":30,"roleTable":[["每盒","48 顆"],["盒數","15 盒"],["分成","24 組"]]},{"id":"PV02","prompt":"每盒81枚、10盒，改裝成每18枚一小袋。第二步求的是袋數還是每袋量？列式並算。","answer":"81×10＝810枚；810÷18＝45袋，求袋數","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":810,"second":45},{"id":"PV03","prompt":"312張分24份，再把其中11份合成一份材料包。寫原每份量與新包總量。","answer":"312÷24＝13張／份；13×11＝143張","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":13,"second":143},{"id":"PV04","prompt":"1152件每16件一盒，每6盒一箱。這次兩次除法都求份數；各寫量的名稱與結果。","answer":"1152÷16＝72盒；72÷6＝12箱","explanation":"先記中間量的名稱與單位，再記第二步；兩步與理由合成一個完整樣本。","first":72,"second":12},{"id":"ADAPTED-01","prompt":"每袋12顆，共4袋，平均分給3人。先算總顆數，再算每人幾顆，寫出單位與兩步算式。","answer":"12×4＝48顆；48÷3＝16顆／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":48,"second":16,"origin":"來源題改編變式（待審）","sourceReference":"PC01"},{"id":"ADAPTED-02","prompt":"每袋14顆，共6袋，平均分給7人。先算總顆數，再算每人幾顆，寫出單位與兩步算式。","answer":"14×6＝84顆；84÷7＝12顆／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":84,"second":12,"origin":"來源題改編變式（待審）","sourceReference":"PC01"},{"id":"ADAPTED-03","prompt":"每袋16顆，共5袋，平均分給4人。先算總顆數，再算每人幾顆，寫出單位與兩步算式。","answer":"16×5＝80顆；80÷4＝20顆／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":80,"second":20,"origin":"來源題改編變式（待審）","sourceReference":"PC01"},{"id":"ADAPTED-04","prompt":"每袋18顆，共8袋，平均分給6人。先算總顆數，再算每人幾顆，寫出單位與兩步算式。","answer":"18×8＝144顆；144÷6＝24顆／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":144,"second":24,"origin":"來源題改編變式（待審）","sourceReference":"PC01"},{"id":"ADAPTED-05","prompt":"每袋21顆，共4袋，平均分給7人。先算總顆數，再算每人幾顆，寫出單位與兩步算式。","answer":"21×4＝84顆；84÷7＝12顆／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":84,"second":12,"origin":"來源題改編變式（待審）","sourceReference":"PC01"},{"id":"ADAPTED-06","prompt":"每捲15公尺，有8捲；每6公尺裝一包。先算總長，再算可以裝幾包，寫出單位與兩步算式。","answer":"15×8＝120公尺；120÷6＝20包","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":120,"second":20,"origin":"來源題改編變式（待審）","sourceReference":"PC02"},{"id":"ADAPTED-07","prompt":"每捲18公尺，有5捲；每9公尺裝一包。先算總長，再算可以裝幾包，寫出單位與兩步算式。","answer":"18×5＝90公尺；90÷9＝10包","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":90,"second":10,"origin":"來源題改編變式（待審）","sourceReference":"PC02"},{"id":"ADAPTED-08","prompt":"每捲24公尺，有7捲；每8公尺裝一包。先算總長，再算可以裝幾包，寫出單位與兩步算式。","answer":"24×7＝168公尺；168÷8＝21包","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":168,"second":21,"origin":"來源題改編變式（待審）","sourceReference":"PC02"},{"id":"ADAPTED-09","prompt":"每捲32公尺，有3捲；每4公尺裝一包。先算總長，再算可以裝幾包，寫出單位與兩步算式。","answer":"32×3＝96公尺；96÷4＝24包","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":96,"second":24,"origin":"來源題改編變式（待審）","sourceReference":"PC02"},{"id":"ADAPTED-10","prompt":"每捲25公尺，有8捲；每10公尺裝一包。先算總長，再算可以裝幾包，寫出單位與兩步算式。","answer":"25×8＝200公尺；200÷10＝20包","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":200,"second":20,"origin":"來源題改編變式（待審）","sourceReference":"PC02"},{"id":"ADAPTED-11","prompt":"把120枚平均分成10袋，取出其中4袋。先算每袋幾枚，再算取出幾枚，寫出單位與兩步算式。","answer":"120÷10＝12枚／袋；12×4＝48枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":12,"second":48,"origin":"來源題改編變式（待審）","sourceReference":"PC03"},{"id":"ADAPTED-12","prompt":"把144枚平均分成12袋，取出其中5袋。先算每袋幾枚，再算取出幾枚，寫出單位與兩步算式。","answer":"144÷12＝12枚／袋；12×5＝60枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":12,"second":60,"origin":"來源題改編變式（待審）","sourceReference":"PC03"},{"id":"ADAPTED-13","prompt":"把168枚平均分成14袋，取出其中6袋。先算每袋幾枚，再算取出幾枚，寫出單位與兩步算式。","answer":"168÷14＝12枚／袋；12×6＝72枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":12,"second":72,"origin":"來源題改編變式（待審）","sourceReference":"PC03"},{"id":"ADAPTED-14","prompt":"把180枚平均分成15袋，取出其中7袋。先算每袋幾枚，再算取出幾枚，寫出單位與兩步算式。","answer":"180÷15＝12枚／袋；12×7＝84枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":12,"second":84,"origin":"來源題改編變式（待審）","sourceReference":"PC03"},{"id":"ADAPTED-15","prompt":"把216枚平均分成18袋，取出其中8袋。先算每袋幾枚，再算取出幾枚，寫出單位與兩步算式。","answer":"216÷18＝12枚／袋；12×8＝96枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":12,"second":96,"origin":"來源題改編變式（待審）","sourceReference":"PC03"},{"id":"ADAPTED-16","prompt":"把240件作品平均分給4班，每班再平均分給5人。先算每班幾件，再算每人幾件，寫出單位與兩步算式。","answer":"240÷4＝60件／班；60÷5＝12件／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":60,"second":12,"origin":"來源題改編變式（待審）","sourceReference":"PC04"},{"id":"ADAPTED-17","prompt":"把360件作品平均分給6班，每班再平均分給4人。先算每班幾件，再算每人幾件，寫出單位與兩步算式。","answer":"360÷6＝60件／班；60÷4＝15件／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":60,"second":15,"origin":"來源題改編變式（待審）","sourceReference":"PC04"},{"id":"ADAPTED-18","prompt":"把480件作品平均分給8班，每班再平均分給5人。先算每班幾件，再算每人幾件，寫出單位與兩步算式。","answer":"480÷8＝60件／班；60÷5＝12件／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":60,"second":12,"origin":"來源題改編變式（待審）","sourceReference":"PC04"},{"id":"ADAPTED-19","prompt":"把720件作品平均分給9班，每班再平均分給8人。先算每班幾件，再算每人幾件，寫出單位與兩步算式。","answer":"720÷9＝80件／班；80÷8＝10件／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":80,"second":10,"origin":"來源題改編變式（待審）","sourceReference":"PC04"},{"id":"ADAPTED-20","prompt":"把960件作品平均分給8班，每班再平均分給6人。先算每班幾件，再算每人幾件，寫出單位與兩步算式。","answer":"960÷8＝120件／班；120÷6＝20件／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":120,"second":20,"origin":"來源題改編變式（待審）","sourceReference":"PC04"},{"id":"ADAPTED-21","prompt":"每盒24枚，共4盒，平均分給6人。有人寫成24×6÷4；依每個數的角色更正，先算總數，再算每人幾枚，寫出單位與兩步算式。","answer":"24×4＝96枚；96÷6＝16枚／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":96,"second":16,"origin":"來源題改編變式（待審）","sourceReference":"PB01"},{"id":"ADAPTED-22","prompt":"每盒27枚，共6盒，平均分給9人。有人寫成27×9÷6；依每個數的角色更正，先算總數，再算每人幾枚，寫出單位與兩步算式。","answer":"27×6＝162枚；162÷9＝18枚／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":162,"second":18,"origin":"來源題改編變式（待審）","sourceReference":"PB01"},{"id":"ADAPTED-23","prompt":"每盒28枚，共5盒，平均分給7人。有人寫成28×7÷5；依每個數的角色更正，先算總數，再算每人幾枚，寫出單位與兩步算式。","answer":"28×5＝140枚；140÷7＝20枚／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":140,"second":20,"origin":"來源題改編變式（待審）","sourceReference":"PB01"},{"id":"ADAPTED-24","prompt":"每盒30枚，共6盒，平均分給10人。有人寫成30×10÷6；依每個數的角色更正，先算總數，再算每人幾枚，寫出單位與兩步算式。","answer":"30×6＝180枚；180÷10＝18枚／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":180,"second":18,"origin":"來源題改編變式（待審）","sourceReference":"PB01"},{"id":"ADAPTED-25","prompt":"每盒32枚，共6盒，平均分給8人。有人寫成32×8÷6；依每個數的角色更正，先算總數，再算每人幾枚，寫出單位與兩步算式。","answer":"32×6＝192枚；192÷8＝24枚／人","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":192,"second":24,"origin":"來源題改編變式（待審）","sourceReference":"PB01"},{"id":"ADAPTED-26","prompt":"每捲18公尺，共8捲，每12公尺裁一段。有人把12當作段數；改正量的角色，寫出單位與兩步算式。","answer":"18×8＝144公尺；144÷12＝12段","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":144,"second":12,"origin":"來源題改編變式（待審）","sourceReference":"PB02"},{"id":"ADAPTED-27","prompt":"每捲21公尺，共6捲，每9公尺裁一段。有人把9當作段數；改正量的角色，寫出單位與兩步算式。","answer":"21×6＝126公尺；126÷9＝14段","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":126,"second":14,"origin":"來源題改編變式（待審）","sourceReference":"PB02"},{"id":"ADAPTED-28","prompt":"每捲28公尺，共4捲，每7公尺裁一段。有人把7當作段數；改正量的角色，寫出單位與兩步算式。","answer":"28×4＝112公尺；112÷7＝16段","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":112,"second":16,"origin":"來源題改編變式（待審）","sourceReference":"PB02"},{"id":"ADAPTED-29","prompt":"每捲35公尺，共6捲，每10公尺裁一段。有人把10當作段數；改正量的角色，寫出單位與兩步算式。","answer":"35×6＝210公尺；210÷10＝21段","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":210,"second":21,"origin":"來源題改編變式（待審）","sourceReference":"PB02"},{"id":"ADAPTED-30","prompt":"每捲36公尺，共5捲，每9公尺裁一段。有人把9當作段數；改正量的角色，寫出單位與兩步算式。","answer":"36×5＝180公尺；180÷9＝20段","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":180,"second":20,"origin":"來源題改編變式（待審）","sourceReference":"PB02"},{"id":"ADAPTED-31","prompt":"把240枚平均分成12袋，取出5袋。有人先寫240×5再除以12；說明原情境的每袋量，寫出單位與兩步算式。","answer":"240÷12＝20枚／袋；20×5＝100枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":20,"second":100,"origin":"來源題改編變式（待審）","sourceReference":"PB03"},{"id":"ADAPTED-32","prompt":"把252枚平均分成14袋，取出8袋。有人先寫252×8再除以14；說明原情境的每袋量，寫出單位與兩步算式。","answer":"252÷14＝18枚／袋；18×8＝144枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":18,"second":144,"origin":"來源題改編變式（待審）","sourceReference":"PB03"},{"id":"ADAPTED-33","prompt":"把288枚平均分成16袋，取出7袋。有人先寫288×7再除以16；說明原情境的每袋量，寫出單位與兩步算式。","answer":"288÷16＝18枚／袋；18×7＝126枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":18,"second":126,"origin":"來源題改編變式（待審）","sourceReference":"PB03"},{"id":"ADAPTED-34","prompt":"把300枚平均分成15袋，取出8袋。有人先寫300×8再除以15；說明原情境的每袋量，寫出單位與兩步算式。","answer":"300÷15＝20枚／袋；20×8＝160枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":20,"second":160,"origin":"來源題改編變式（待審）","sourceReference":"PB03"},{"id":"ADAPTED-35","prompt":"把336枚平均分成21袋，取出9袋。有人先寫336×9再除以21；說明原情境的每袋量，寫出單位與兩步算式。","answer":"336÷21＝16枚／袋；16×9＝144枚","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":16,"second":144,"origin":"來源題改編變式（待審）","sourceReference":"PB03"},{"id":"ADAPTED-36","prompt":"把480枚平均分給6班，每班每8枚裝一包。說明兩次除法各求什麼，寫出單位與兩步算式。","answer":"480÷6＝80枚／班；80÷8＝10包／班","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":80,"second":10,"origin":"來源題改編變式（待審）","sourceReference":"PB04"},{"id":"ADAPTED-37","prompt":"把630枚平均分給7班，每班每9枚裝一包。說明兩次除法各求什麼，寫出單位與兩步算式。","answer":"630÷7＝90枚／班；90÷9＝10包／班","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":90,"second":10,"origin":"來源題改編變式（待審）","sourceReference":"PB04"},{"id":"ADAPTED-38","prompt":"把768枚平均分給8班，每班每6枚裝一包。說明兩次除法各求什麼，寫出單位與兩步算式。","answer":"768÷8＝96枚／班；96÷6＝16包／班","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":96,"second":16,"origin":"來源題改編變式（待審）","sourceReference":"PB04"},{"id":"ADAPTED-39","prompt":"把900枚平均分給10班，每班每9枚裝一包。說明兩次除法各求什麼，寫出單位與兩步算式。","answer":"900÷10＝90枚／班；90÷9＝10包／班","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":90,"second":10,"origin":"來源題改編變式（待審）","sourceReference":"PB04"},{"id":"ADAPTED-40","prompt":"把1008枚平均分給9班，每班每8枚裝一包。說明兩次除法各求什麼，寫出單位與兩步算式。","answer":"1008÷9＝112枚／班；112÷8＝14包／班","explanation":"依題目逐步記錄數量與單位；算式和理由由成人核對。","first":112,"second":14,"origin":"來源題改編變式（待審）","sourceReference":"PB04"}],TITLE="乘除與連除兩步驟應用";
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(items,seed){let a=items.slice(),s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function question(q,i){return '<article class="item" data-id="'+esc(q.id)+'"><strong>'+(i+1)+'. </strong>'+(q.origin?'<span class="note">'+esc(q.origin)+'</span>':'')+'<p>'+esc(q.prompt)+'</p>'+(q.roleTable?'<table class="role-table"><caption>依題幹整理的表格（形式待審）</caption>'+q.roleTable.map(row=>'<tr><th scope="row">'+esc(row[0])+'</th><td>'+esc(row[1])+'</td></tr>').join('')+'</table>':'')+'<label>第一步的數量 <input class="first" type="text" inputmode="numeric"></label> <label>第二步的數量 <input class="second" type="text" inputmode="numeric"></label> <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>記錄算式、單位與理由 <textarea class="steps" aria-label="記錄算式、單位與理由"></textarea></label><p class="note">網頁只核對兩步數量；算式、單位、方法及理由請成人確認。</p><div class="answer" hidden>參考答案：'+esc(q.answer)+'<br>說明：'+esc(q.explanation)+'</div></article>'}
+function render(items,n){const sheet=$('#sheet');sheet.innerHTML=Array.from({length:Math.ceil(items.length/30)},(_,page)=>'<section class="page"><div class="page-head"><h2>第 5 單元：'+esc(TITLE)+'</h2><span>練習編號 '+esc(n)+'　｜　第 '+(page+1)+' / '+Math.ceil(items.length/30)+' 頁</span></div><div class="question-list">'+items.slice(page*30,page*30+30).map((q,i)=>question(q,page*30+i)).join('')+'</div></section>').join('')+'<section class="page key" id="key" hidden><h2>家長參考答案</h2>'+items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'；'+esc(q.explanation)+'</p>').join('')+'</section>';sheet.querySelectorAll('article').forEach((card,i)=>{const q=items[i],first=card.querySelector('.first'),second=card.querySelector('.second'),feedback=card.querySelector('.feedback');[first,second].forEach(x=>x.oninput=()=>feedback.textContent='');card.querySelector('.check').onclick=()=>{const a=first.value.normalize('NFKC').trim(),b=second.value.normalize('NFKC').trim();if(!/^\d+$/.test(a)||!/^\d+$/.test(b)){feedback.textContent='請先用數字填寫兩步的數量。';return}feedback.textContent=Number(a)===q.first&&Number(b)===q.second?'兩步數量正確；算式、單位與理由請成人確認。':'請再檢查兩步數量。'}});toggle()}
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);const key=$('#key');if(key)key.hidden=!$('#showKey').checked}
+$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;
+$('#unit').onchange=()=>{let u=$('#unit').value;if(['01','02','03','04'].includes(u))location.href='g4-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':'-sheet-draft-20261113.html');else if(u==='06')location.href='g4-u06-sheet-draft-20261119.html'};
+$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){alert('請輸入 1 至 2147483646 的練習編號。');return}$('#summary').textContent='';render(shuffle(SOURCE,n),n)};
+$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};
+$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(card=>{if([...card.querySelectorAll('input,textarea')].some(x=>x.value.trim())){n++;card.querySelector('.check').click()}});$('#summary').textContent='已處理 '+n+' 題有填寫的內容；算式、單位與理由請成人確認。'};
+$('#show').click();
+</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="07")location.href="g4-u07-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="08")location.href="g4-u08-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="09")location.href="g4-u09-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="10")location.href="g4-u10-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="11")location.href="g4-u11-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="12")location.href="g4-u12-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="13")location.href="g4-u13-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="14")location.href="g4-u14-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="15")location.href="g4-u15-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="16")location.href="g4-u16-sheet-draft-20261123.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="17")location.href="g4-u17-sheet-draft-20261123.html"});</script><!-- G4_U18_ROUTE_20261201 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='18')location.href='g4-u18-sheet-draft-20261201.html'});</script><!-- G4_U19_ROUTE_20261201 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='19')location.href='g4-u19-sheet-draft-20261201.html'});</script><!-- G4_U20_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='20')location.href='g4-u20-sheet-draft-20261202.html'});</script><!-- G4_U21_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='21')location.href='g4-u21-sheet-draft-20261202.html'});</script><!-- G4_U22_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='22')location.href='g4-u22-sheet-draft-20261202.html'});</script><!-- G4_U23_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='23')location.href='g4-u23-sheet-draft-20261202.html'});</script><!-- G4_U24_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='24')location.href='g4-u24-sheet-draft-20261202.html'});</script><!-- G4_U25_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='25')location.href='g4-u25-sheet-draft-20261202.html'});</script><!-- G4_U26_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='26')location.href='g4-u26-sheet-draft-20261202.html'});</script><!-- G4_U27_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='27')location.href='g4-u27-sheet-draft-20261202.html'});</script><!-- G4_U28_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='28')location.href='g4-u28-sheet-draft-20261202.html'});</script><!-- G4_U29_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='29')location.href='g4-u29-sheet-draft-20261202.html'});</script><!-- G4_U30_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='30')location.href='g4-u30-sheet-draft-20261202.html'});</script><!-- G4_U31_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='31')location.href='g4-u31-sheet-draft-20261202.html'});</script><!-- G4_U32_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='32')location.href='g4-u32-sheet-draft-20261202.html'});</script><!-- G4_U33_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='33')location.href='g4-u33-sheet-draft-20261202.html'});</script><!-- G4_U34_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='34')location.href='g4-u34-sheet-draft-20261202.html'});</script><!-- G4_U35_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='35')location.href='g4-u35-sheet-draft-20261202.html'});</script><!-- G4_U36_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='36')location.href='g4-u36-sheet-draft-20261202.html'});</script></body></html>

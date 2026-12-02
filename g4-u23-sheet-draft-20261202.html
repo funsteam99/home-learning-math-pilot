@@ -1,0 +1,213 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四年級第23單元練習稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}.line-scroll{max-width:100%;overflow-x:auto}.number-line{display:flex;width:max-content;align-items:center}.number-line .tick{min-width:44px;min-height:44px;font:inherit}.number-line .tick[aria-pressed="true"]{background:#b9dbb5;color:#111}.number-line .tick:focus-visible{outline:3px solid var(--accent)}.grid-scroll{max-width:100%;overflow-x:auto}.decimal-grid{display:grid;grid-template-columns:repeat(10,44px);width:max-content}.decimal-grid .cell{width:44px;height:44px;font:inherit;border:1px solid var(--line)}.decimal-grid .cell[aria-pressed="true"]{background:#b9dbb5;color:#111}.decimal-grid .cell:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}.fraction-strip{display:flex;width:480px;max-width:none;margin:8px 0}.fraction-strip .part{flex:1 1 0;min-width:0;min-height:44px;font:inherit}.fraction-strip .part[aria-pressed="true"]{background:var(--accent);color:var(--bg)}.fraction-strip .part:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}article.item details{max-width:100%;overflow-x:auto}</style><style>.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}.item input{width:5em}.item label{display:inline-block;margin:6px}.item textarea{display:block;width:100%;min-height:4em;box-sizing:border-box}.item svg{display:block;width:180px;max-width:100%;height:auto}.item svg text{font:12px sans-serif;fill:black}.draw-space{display:none}@media print{.item{break-inside:avoid;page-break-inside:avoid}.question-list{display:block}.item{padding:4mm 0}.item textarea,.feedback,.check{display:none!important}.draw-space{display:block;border:1px solid #777;height:20mm;margin:4mm 0}.page:has(.item){break-after:auto}}</style><style>@media screen and (max-width:600px){.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}}</style></head><body><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="https://shezi.org.tw/#resources">回學習入口</a>　｜　四年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元</option><option value="02">第 2 單元</option><option value="03">第 3 單元</option><option value="04">第 4 單元</option><option value="05">第 5 單元：乘除與連除兩步驟應用（60題候選）</option><option value="06">第 6 單元：四捨五入與無條件進入捨去（28題候選）</option><option value="07">第 7 單元：生活概數與四則估算（44題候選）</option><option value="08">第 8 單元：真假帶分數與互換（45題候選）</option><option value="09">第 9 單元：同分母比較加減（30題候選）</option><option value="10">第 10 單元：分數整數倍與帶分數策略（30題候選）</option><option value="11">第 11 單元：等值分數的實作與理解（40題候選）</option><option value="12">第 12 單元：倍數分母的簡單異分母比較加減（48題候選）</option><option value="13">第 13 單元：分母2、5、10、100的分數小數互換（32題候選）</option><option value="14">第 14 單元：百分位、二位小數與比較（42題候選）</option><option value="15">第 15 單元：二位小數加減及整數倍（42題候選）</option><option value="16">第 16 單元：數線上一位小數與分母不大於5的分數（32題候選）</option><option value="17">第 17 單元：公里量感、換算與計算（42題候選）</option><option value="18">第 18 單元：量角器讀數與作圖（30題候選）</option><option value="19">第 19 單元：平角、周角與角的合成（24題候選）</option><option value="20">第 20 單元：平方公尺實測估測與計算（18題候選）</option><option value="21">第 21 單元：立方公分與積木堆疊體積實作（12題候選）</option><option value="22">第 22 單元：跨時跨午時間加減（24題候選）</option><option value="23" selected>第 23 單元：跨日與24小時制（30題候選）</option><option value="24">第 24 單元：鐘面順逆時針旋轉角（不超過360度）（30題候選）</option><option value="25">第 25 單元：正長方形周長面積及文字公式（18題候選）</option><option value="26">第 26 單元：兩圖組合的周長面積（16題候選）</option><option value="27">第 27 單元：垂直平行觀察與實際作圖（18題候選）</option><option value="28">第 28 單元：全等疊合與對應邊角（30題候選）</option><option value="29">第 29 單元：特殊三角形辨識與作圖（36題候選）</option><option value="30">第 30 單元：特殊四邊形辨識與作圖（33題候選）</option><option value="31">第 31 單元：整數兩步驟併式與計算順序（32題候選）</option><option value="32">第 32 單元：情境算式與四則規律調整（24題候選）</option><option value="33">第 33 單元：二維模式、奇偶觀察與說明（18題候選）</option><option value="34">第 34 單元：長條圖折線圖報讀（12題候選）</option><option value="35">第 35 單元：生活長條圖製作（6項候選）</option><option value="36">第 36 單元：全年綜合複習與必要操作確認（20題候選）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 30 題；切換或重新產生會清除作答。</p><strong>公開審查練習：12 題來源及 18 題改編候選；部分來源題與第22單元共用。</strong><p>注意分清時刻、日期與經過的時間；分段計算與說明請另行確認。</p></section><div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p><p>紙筆數值正確不等於完成實物操作或口頭說明。</p></section><section class="panel controls"><h2>精熟測驗候選</h2><p>10 題，暫定 5 分鐘；答對至少 9 題達本次數值門檻。實作與說明另行完成；重新作答不是新的首次測量，重新整理不保留紀錄。</p><button id="mastery-start" type="button">開始測驗</button> <span id="mastery-timer" role="status"></span><ol id="mastery-items"></ol><button id="mastery-submit" type="button" disabled>提交測驗</button><p id="mastery-result" role="status"></p></section></main><script>const CONFIG={"unit":"23","title":"跨日與24小時制"};const SOURCE=[{"id":"P103","kind":"time","start":1366,"duration":137,"target":1503,"reverse":false,"expected":[2,1,3],"labels":["第幾日","幾時","幾分"],"origin":"來源題（與第22單元共用）","sourceReference":"P103","prompt":"第1日22:46開始夜間作業，經過137分鐘後結束。標明結束是第幾日及24小時制時刻，保留跨0時的分段紀錄。","answer":"第2日01:03；經過2小時17分鐘"},{"id":"P104","kind":"duration","minutes":156,"expected":[2,36,9360],"labels":["小時","分鐘","總秒數"],"origin":"來源題","sourceReference":"P104","prompt":"紀錄表寫總用時156分鐘。改成幾小時幾分鐘，再改成總秒數；若用「2時36分」當時刻會有什麼資訊缺少？","answer":"2小時36分鐘；9360秒；作時刻還需說明哪日與上午／午後或24小時制"},{"id":"P203","kind":"time","start":1392,"duration":104,"target":1496,"reverse":false,"expected":[2,0,56],"labels":["第幾日","幾時","幾分"],"origin":"來源題（與第22單元共用）","sourceReference":"P203","prompt":"第1日23:12開始夜間作業，經過104分鐘後結束。標明結束是第幾日及24小時制時刻，保留跨0時的分段紀錄。","answer":"第2日00:56；經過1小時44分鐘"},{"id":"P204","kind":"duration","minutes":187,"expected":[3,7,11220],"labels":["小時","分鐘","總秒數"],"origin":"來源題","sourceReference":"P204","prompt":"紀錄表寫總用時187分鐘。改成幾小時幾分鐘，再改成總秒數；若用「3時7分」當時刻會有什麼資訊缺少？","answer":"3小時7分鐘；11220秒；作時刻還需說明哪日與上午／午後或24小時制"},{"id":"P303","kind":"time","start":1378,"duration":156,"target":1534,"reverse":false,"expected":[2,1,34],"labels":["第幾日","幾時","幾分"],"origin":"來源題（與第22單元共用）","sourceReference":"P303","prompt":"第1日22:58開始夜間作業，經過156分鐘後結束。標明結束是第幾日及24小時制時刻，保留跨0時的分段紀錄。","answer":"第2日01:34；經過2小時36分鐘"},{"id":"P304","kind":"duration","minutes":218,"expected":[3,38,13080],"labels":["小時","分鐘","總秒數"],"origin":"來源題","sourceReference":"P304","prompt":"紀錄表寫總用時218分鐘。改成幾小時幾分鐘，再改成總秒數；若用「3時38分」當時刻會有什麼資訊缺少？","answer":"3小時38分鐘；13080秒；作時刻還需說明哪日與上午／午後或24小時制"},{"id":"P403","kind":"time","start":1401,"duration":128,"target":1529,"reverse":false,"expected":[2,1,29],"labels":["第幾日","幾時","幾分"],"origin":"來源題（與第22單元共用）","sourceReference":"P403","prompt":"核對逆向記錄，先圈所求是開始或結束的時刻，不能照抄最後看到的數字。第1日23:21開始夜間作業，經過128分鐘後結束。標明結束是第幾日及24小時制時刻，保留跨0時的分段紀錄。","answer":"第2日01:29；經過2小時8分鐘"},{"id":"P404","kind":"duration","minutes":249,"expected":[4,9,14940],"labels":["小時","分鐘","總秒數"],"origin":"來源題","sourceReference":"P404","prompt":"核對逆向記錄，先圈所求是開始或結束的時刻，不能照抄最後看到的數字。紀錄表寫總用時249分鐘。改成幾小時幾分鐘，再改成總秒數；若用「4時9分」當時刻會有什麼資訊缺少？","answer":"4小時9分鐘；14940秒；作時刻還需說明哪日與上午／午後或24小時制"},{"id":"P503","kind":"time","start":1357,"duration":184,"target":1357,"reverse":true,"expected":[1,22,37],"labels":["第幾日","幾時","幾分"],"origin":"來源題（與第22單元共用）","sourceReference":"P503","prompt":"同時保留24小時制與經過量，不以兩個時刻的外觀數字直接判斷用時。車程共184分鐘，第2日01:41到達。反推第1日出發時刻，在跨午夜的數線標兩日與時間量。","answer":"第1日22:37出發；跨0時，經過3小時4分鐘"},{"id":"P504","kind":"duration","minutes":281,"expected":[4,41,16860],"labels":["小時","分鐘","總秒數"],"origin":"來源題","sourceReference":"P504","prompt":"同時保留24小時制與經過量，不以兩個時刻的外觀數字直接判斷用時。紀錄表寫總用時281分鐘。改成幾小時幾分鐘，再改成總秒數；若用「4時41分」當時刻會有什麼資訊缺少？","answer":"4小時41分鐘；16860秒；作時刻還需說明哪日與上午／午後或24小時制"},{"id":"P803","kind":"time","start":1414,"duration":147,"target":1561,"reverse":false,"expected":[2,2,1],"labels":["第幾日","幾時","幾分"],"origin":"來源題（與第22單元共用）","sourceReference":"P803","prompt":"行程交接專案，完成後另寫一份帶日標籤、24小時制與用時的記錄給下一位核對。第1日23:34開始夜間作業，經過147分鐘後結束。標明結束是第幾日及24小時制時刻，保留跨0時的分段紀錄。","answer":"第2日02:01；經過2小時27分鐘"},{"id":"P804","kind":"duration","minutes":374,"expected":[6,14,22440],"labels":["小時","分鐘","總秒數"],"origin":"來源題","sourceReference":"P804","prompt":"行程交接專案，完成後另寫一份帶日標籤、24小時制與用時的記錄給下一位核對。紀錄表寫總用時374分鐘。改成幾小時幾分鐘，再改成總秒數；若用「6時14分」當時刻會有什麼資訊缺少？","answer":"6小時14分鐘；22440秒；作時刻還需說明哪日與上午／午後或24小時制"},{"id":"ADAPTED-CROSSDAY-01","kind":"time","start":1390,"duration":95,"target":1485,"reverse":false,"expected":[2,0,45],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P103","prompt":"第1日 23:10 開始，經過 95 分鐘結束。寫出結束的日期與24小時制時刻，並說明如何跨過0時。","answer":"第2日 00:45。"},{"id":"ADAPTED-CROSSDAY-02","kind":"time","start":1400,"duration":100,"target":1500,"reverse":false,"expected":[2,1,0],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P103","prompt":"第1日 23:20 開始，經過 100 分鐘結束。寫出結束的日期與24小時制時刻，並說明如何跨過0時。","answer":"第2日 01:00。"},{"id":"ADAPTED-CROSSDAY-03","kind":"time","start":1370,"duration":130,"target":1500,"reverse":false,"expected":[2,1,0],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P103","prompt":"第1日 22:50 開始，經過 130 分鐘結束。寫出結束的日期與24小時制時刻，並說明如何跨過0時。","answer":"第2日 01:00。"},{"id":"ADAPTED-CROSSDAY-04","kind":"time","start":1425,"duration":75,"target":1500,"reverse":false,"expected":[2,1,0],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P103","prompt":"第1日 23:45 開始，經過 75 分鐘結束。寫出結束的日期與24小時制時刻，並說明如何跨過0時。","answer":"第2日 01:00。"},{"id":"ADAPTED-CROSSDAY-05","kind":"time","start":1350,"duration":180,"target":1530,"reverse":false,"expected":[2,1,30],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P103","prompt":"第1日 22:30 開始，經過 180 分鐘結束。寫出結束的日期與24小時制時刻，並說明如何跨過0時。","answer":"第2日 01:30。"},{"id":"ADAPTED-CROSSDAY-06","kind":"time","start":1410,"duration":95,"target":1505,"reverse":false,"expected":[2,1,5],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P103","prompt":"第1日 23:30 開始，經過 95 分鐘結束。寫出結束的日期與24小時制時刻，並說明如何跨過0時。","answer":"第2日 01:05。"},{"id":"ADAPTED-DURATION-01","kind":"duration","minutes":125,"expected":[2,5,7500],"labels":["小時","分鐘","總秒數"],"origin":"依來源概念改編候選","sourceReference":"P104","prompt":"一段活動經過 125 分鐘。換算成幾小時幾分鐘，再換算成總秒數。","answer":"2小時5分鐘；7500秒。"},{"id":"ADAPTED-DURATION-02","kind":"duration","minutes":158,"expected":[2,38,9480],"labels":["小時","分鐘","總秒數"],"origin":"依來源概念改編候選","sourceReference":"P104","prompt":"一段活動經過 158 分鐘。換算成幾小時幾分鐘，再換算成總秒數。","answer":"2小時38分鐘；9480秒。"},{"id":"ADAPTED-DURATION-03","kind":"duration","minutes":225,"expected":[3,45,13500],"labels":["小時","分鐘","總秒數"],"origin":"依來源概念改編候選","sourceReference":"P104","prompt":"一段活動經過 225 分鐘。換算成幾小時幾分鐘，再換算成總秒數。","answer":"3小時45分鐘；13500秒。"},{"id":"ADAPTED-DURATION-04","kind":"duration","minutes":272,"expected":[4,32,16320],"labels":["小時","分鐘","總秒數"],"origin":"依來源概念改編候選","sourceReference":"P104","prompt":"一段活動經過 272 分鐘。換算成幾小時幾分鐘，再換算成總秒數。","answer":"4小時32分鐘；16320秒。"},{"id":"ADAPTED-DURATION-05","kind":"duration","minutes":315,"expected":[5,15,18900],"labels":["小時","分鐘","總秒數"],"origin":"依來源概念改編候選","sourceReference":"P104","prompt":"一段活動經過 315 分鐘。換算成幾小時幾分鐘，再換算成總秒數。","answer":"5小時15分鐘；18900秒。"},{"id":"ADAPTED-DURATION-06","kind":"duration","minutes":425,"expected":[7,5,25500],"labels":["小時","分鐘","總秒數"],"origin":"依來源概念改編候選","sourceReference":"P104","prompt":"一段活動經過 425 分鐘。換算成幾小時幾分鐘，再換算成總秒數。","answer":"7小時5分鐘；25500秒。"},{"id":"ADAPTED-REVERSE-01","kind":"time","start":1360,"duration":85,"target":1360,"reverse":true,"expected":[1,22,40],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P503","prompt":"活動於第2日 00:05 結束，共經過 85 分鐘。開始是第幾日、24小時制幾時幾分？請說明如何跨過0時反推。","answer":"第1日 22:40。"},{"id":"ADAPTED-REVERSE-02","kind":"time","start":1378,"duration":100,"target":1378,"reverse":true,"expected":[1,22,58],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P503","prompt":"活動於第2日 00:38 結束，共經過 100 分鐘。開始是第幾日、24小時制幾時幾分？請說明如何跨過0時反推。","answer":"第1日 22:58。"},{"id":"ADAPTED-REVERSE-03","kind":"time","start":1393,"duration":105,"target":1393,"reverse":true,"expected":[1,23,13],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P503","prompt":"活動於第2日 00:58 結束，共經過 105 分鐘。開始是第幾日、24小時制幾時幾分？請說明如何跨過0時反推。","answer":"第1日 23:13。"},{"id":"ADAPTED-REVERSE-04","kind":"time","start":1420,"duration":65,"target":1420,"reverse":true,"expected":[1,23,40],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P503","prompt":"活動於第2日 00:45 結束，共經過 65 分鐘。開始是第幾日、24小時制幾時幾分？請說明如何跨過0時反推。","answer":"第1日 23:40。"},{"id":"ADAPTED-REVERSE-05","kind":"time","start":1345,"duration":155,"target":1345,"reverse":true,"expected":[1,22,25],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P503","prompt":"活動於第2日 01:00 結束，共經過 155 分鐘。開始是第幾日、24小時制幾時幾分？請說明如何跨過0時反推。","answer":"第1日 22:25。"},{"id":"ADAPTED-REVERSE-06","kind":"time","start":1416,"duration":80,"target":1416,"reverse":true,"expected":[1,23,36],"labels":["第幾日","幾時","幾分"],"origin":"依來源概念改編候選","sourceReference":"P503","prompt":"活動於第2日 00:56 結束，共經過 80 分鐘。開始是第幾日、24小時制幾時幾分？請說明如何跨過0時反推。","answer":"第1日 23:36。"}];
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let current=[];
+function shuffle(a,s){a=a.slice();for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function clock(q){const c=90,r=58;let numbers='';for(let n=1;n<=12;n++){let a=n*Math.PI/6-Math.PI/2;numbers+=`<text x="${(c+70*Math.cos(a)).toFixed(2)}" y="${(c+70*Math.sin(a)).toFixed(2)}" text-anchor="middle" dominant-baseline="central">${n}</text>`}let a=q.start*Math.PI/6-Math.PI/2,x=c+r*Math.cos(a),y=c+r*Math.sin(a);return `<svg viewBox="0 0 180 180" role="img" aria-label="鐘面示意，指針起點是${q.start}"><circle cx="90" cy="90" r="78" fill="white" stroke="black"/>${numbers}<path d="M90 90 L${x.toFixed(2)} ${y.toFixed(2)}" stroke="black" stroke-width="3"/><circle cx="90" cy="90" r="3"/></svg>`}
+function card(q,i){let units=q.kind==='duration'?['小時','分鐘','秒']:q.kind==='time'?['日','時','分']:q.units;return '<article class="item" data-id="'+esc(q.id)+'"><strong>第 '+(i+1)+' 題</strong> <span class="note">'+esc(q.origin)+'</span><p>'+esc(q.prompt)+'</p>'+(q.kind.startsWith('clock_')?clock(q):'')+q.labels.map((label,j)=>'<label>'+esc(label)+' <input data-field="'+j+'" type="number" min="0" max="99999" inputmode="numeric"> '+units[j]+'</label>').join(' ')+' <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>紀錄算式、路線或理由 <textarea aria-label="第 '+(i+1)+' 題紀錄"></textarea></label><div class="draw-space" aria-hidden="true"></div><p class="answer" hidden>參考說明：'+esc(q.answer)+'</p></article>'}
+function render(n){current=shuffle(SOURCE,n);$('#sheet').innerHTML='<section class="page"><div class="page-head"><h2>第 '+CONFIG.unit+' 單元：'+esc(CONFIG.title)+'</h2><span>練習編號 '+esc(n)+'</span></div><div class="question-list">'+current.map(card).join('')+'</div></section><section class="page key" id="key" hidden><h2>參考答案</h2>'+current.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'</p>').join('')+'</section>';document.querySelectorAll('#sheet article').forEach((el,i)=>{let q=current[i];el.querySelector('.check').onclick=()=>{let fields=[...el.querySelectorAll('input')],filled=fields.every(x=>x.value.trim()!==''),ok=filled&&fields.every((x,j)=>/^\d{1,6}$/.test(x.value.trim())&&Number(x.value)===q.expected[j]);el.querySelector('.feedback').textContent=!filled?'請先填寫所有答案。':ok?'數字正確；實物操作、算式與理由請另行確認。':'請再檢查題目條件和計算。'}});toggle()}
+function clearChangedFeedback(event){if(!event.target.matches('#sheet article input, #sheet article select'))return;const item=event.target.closest('article');item.querySelector('.feedback').textContent='';$('#summary').textContent=''}
+$('#sheet').addEventListener('input',clearChangedFeedback);$('#sheet').addEventListener('change',clearChangedFeedback);
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let k=$('#key');if(k)k.hidden=!$('#showKey').checked}$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;
+$('#unit').onchange=()=>{let u=$('#unit').value;if(['27','28','29','30'].includes(u))location.href='g4-u'+u+'-sheet-draft-20261202.html';else if(u==='25')location.href='g4-u25-sheet-draft-20261202.html';else if(u==='26')location.href='g4-u26-sheet-draft-20261202.html';else if(u==='24')location.href='g4-u24-sheet-draft-20261202.html';else if(u==='23')location.href='g4-u23-sheet-draft-20261202.html';else if(u==='22')location.href='g4-u22-sheet-draft-20261202.html';else if(u==='21')location.href='g4-u21-sheet-draft-20261202.html';else if(u==='20')location.href='g4-u20-sheet-draft-20261202.html';else if(u==='19')location.href='g4-u19-sheet-draft-20261201.html';else if(u==='18')location.href='g4-u18-sheet-draft-20261201.html';else if(u==='17')location.href='g4-u17-sheet-draft-20261123.html';else if(u==='16')location.href='g4-u16-sheet-draft-20261123.html';else if(['07','08','09','10','11','12','13','14','15'].includes(u))location.href='g4-u'+u+'-sheet-draft-20261120.html';else if(u==='06')location.href='g4-u06-sheet-draft-20261119.html';else if(['01','02','03','04','05'].includes(u))location.href='g4-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':u==='05'?'-sheet-draft-20261116.html':'-sheet-draft-20261113.html')};
+$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){$('#summary').textContent='請輸入 1 至 2147483646 的整數。';return}$('#summary').textContent='';render(n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(el=>{if([...el.querySelectorAll('input')].some(x=>x.value.trim())){n++;el.querySelector('.check').click()}});$('#summary').textContent='已檢查 '+n+' 題；實物操作、圖與理由請另行確認。'};$('#show').click();
+</script><script>const MASTERY=[{"kind":"end_hour","start":1410,"duration":90,"unit":"時","expected":1,"prompt":"第1日 23:30 開始，經過 90 分鐘，於第2日整點結束。結束是第2日幾時？以24小時制填寫。","id":"MA-G4-23-01"},{"kind":"end_hour","start":1395,"duration":165,"unit":"時","expected":2,"prompt":"第1日 23:15 開始，經過 165 分鐘，於第2日整點結束。結束是第2日幾時？以24小時制填寫。","id":"MA-G4-23-02"},{"kind":"end_hour","start":1375,"duration":245,"unit":"時","expected":3,"prompt":"第1日 22:55 開始，經過 245 分鐘，於第2日整點結束。結束是第2日幾時？以24小時制填寫。","id":"MA-G4-23-03"},{"kind":"end_hour","start":1435,"duration":185,"unit":"時","expected":3,"prompt":"第1日 23:55 開始，經過 185 分鐘，於第2日整點結束。結束是第2日幾時？以24小時制填寫。","id":"MA-G4-23-04"},{"kind":"elapsed","start":1403,"end":1471,"unit":"分鐘","expected":68,"prompt":"第1日 23:23 開始，第2日 00:31 結束，共經過幾分鐘？","id":"MA-G4-23-05"},{"kind":"elapsed","start":1367,"end":1513,"unit":"分鐘","expected":146,"prompt":"第1日 22:47 開始，第2日 01:13 結束，共經過幾分鐘？","id":"MA-G4-23-06"},{"kind":"elapsed","start":1422,"end":1534,"unit":"分鐘","expected":112,"prompt":"第1日 23:42 開始，第2日 01:34 結束，共經過幾分鐘？","id":"MA-G4-23-07"},{"kind":"seconds","minutes":73,"unit":"秒","expected":4380,"prompt":"一段時間共 73 分鐘，相當於多少秒？","id":"MA-G4-23-08"},{"kind":"seconds","minutes":205,"unit":"秒","expected":12300,"prompt":"一段時間共 205 分鐘，相當於多少秒？","id":"MA-G4-23-09"},{"kind":"seconds","minutes":365,"unit":"秒","expected":21900,"prompt":"一段時間共 365 分鐘，相當於多少秒？","id":"MA-G4-23-10"}];
+'use strict';
+(()=>{
+ const $=s=>document.querySelector(s),begin=$('#mastery-start'),submit=$('#mastery-submit'),area=$('#mastery-items'),status=$('#mastery-result'),clock=$('#mastery-timer');
+ let deadline=0,timer=null,locked=false;
+ const num=(value,q)=>{let s=value.normalize('NFKC').trim(),m=s.match(/^(\d+)(?:\.(\d+))?$/);if(!m||(q.places!==undefined&&(m[2]||'').length!==q.places))return NaN;return Number(s)};
+ function unit(q){return q.unit||(q.kind==='ratio'?'%':'張')}
+ function finish(expired=false){if(locked||!deadline)return;locked=true;clearInterval(timer);let count=0;for(const [i,input] of [...area.querySelectorAll('input')].entries()){const value=num(input.value,MASTERY[i]),ok=Number.isFinite(value)&&Math.abs(value-MASTERY[i].expected)<1e-9;if(ok)count++;input.disabled=true;input.closest('label').nextElementSibling.textContent=ok?'正確':'參考答案：'+MASTERY[i].expected+unit(MASTERY[i]);}submit.disabled=true;begin.disabled=false;deadline=0;clock.textContent=expired?'時間到':'已提交';status.textContent=`${expired?'時間到，':''}10 題中數值答對 ${count} 題。${count>=9?'達到本次數值門檻。':'可複習後再試。'}題目為候選；作答紀錄不會保存。`;}
+ function tick(){let seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));clock.textContent='剩餘 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(!seconds)finish(true)}
+ begin.onclick=()=>{if(deadline)return;locked=false;status.textContent='';area.innerHTML=MASTERY.map((q,i)=>'<li><p>'+q.prompt+'</p><label>答案 <input type="text" inputmode="decimal" aria-label="第 '+(i+1)+' 題答案"> '+unit(q)+'</label><span class="mastery-feedback"></span></li>').join('');deadline=Date.now()+300000;begin.disabled=true;submit.disabled=false;tick();timer=setInterval(tick,1000)};
+ submit.onclick=()=>finish(false);
+})();
+</script><!-- G4_U31_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='31')location.href='g4-u31-sheet-draft-20261202.html'});</script><!-- G4_U32_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='32')location.href='g4-u32-sheet-draft-20261202.html'});</script><!-- G4_U33_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='33')location.href='g4-u33-sheet-draft-20261202.html'});</script><!-- G4_U34_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='34')location.href='g4-u34-sheet-draft-20261202.html'});</script><!-- G4_U35_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='35')location.href='g4-u35-sheet-draft-20261202.html'});</script><!-- G4_U36_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='36')location.href='g4-u36-sheet-draft-20261202.html'});</script></body></html>

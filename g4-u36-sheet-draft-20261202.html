@@ -1,0 +1,214 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四年級第36單元練習稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}.line-scroll{max-width:100%;overflow-x:auto}.number-line{display:flex;width:max-content;align-items:center}.number-line .tick{min-width:44px;min-height:44px;font:inherit}.number-line .tick[aria-pressed="true"]{background:#b9dbb5;color:#111}.number-line .tick:focus-visible{outline:3px solid var(--accent)}.grid-scroll{max-width:100%;overflow-x:auto}.decimal-grid{display:grid;grid-template-columns:repeat(10,44px);width:max-content}.decimal-grid .cell{width:44px;height:44px;font:inherit;border:1px solid var(--line)}.decimal-grid .cell[aria-pressed="true"]{background:#b9dbb5;color:#111}.decimal-grid .cell:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}.fraction-strip{display:flex;width:480px;max-width:none;margin:8px 0}.fraction-strip .part{flex:1 1 0;min-width:0;min-height:44px;font:inherit}.fraction-strip .part[aria-pressed="true"]{background:var(--accent);color:var(--bg)}.fraction-strip .part:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}article.item details{max-width:100%;overflow-x:auto}</style><style>.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}.item input{width:5em}.item label{display:inline-block;margin:6px}.item textarea{display:block;width:100%;min-height:4em;box-sizing:border-box}.draw-space{display:none}@media print{.item{break-inside:avoid;page-break-inside:avoid}.question-list{display:block}.item{padding:4mm 0}.item textarea,.feedback,.check{display:none!important}.draw-space{display:block;border:1px solid #777;height:20mm;margin:4mm 0}.page:has(.item){break-after:auto}}</style><style>.review-activities{margin:20px 0;padding:14px;border:1px solid #999}.review-activities li{margin:8px 0}.review-space{display:none}@media print{.review-activities{break-before:page;page-break-before:always}.review-space{display:block;border:1px solid #888;height:100mm}}</style><style>@media screen and (max-width:600px){.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}}</style></head><body><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="https://shezi.org.tw/#resources">回學習入口</a>　｜　四年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元</option><option value="02">第 2 單元</option><option value="03">第 3 單元</option><option value="04">第 4 單元</option><option value="05">第 5 單元：乘除與連除兩步驟應用（60題候選）</option><option value="06">第 6 單元：四捨五入與無條件進入捨去（28題候選）</option><option value="07">第 7 單元：生活概數與四則估算（44題候選）</option><option value="08">第 8 單元：真假帶分數與互換（45題候選）</option><option value="09">第 9 單元：同分母比較加減（30題候選）</option><option value="10">第 10 單元：分數整數倍與帶分數策略（30題候選）</option><option value="11">第 11 單元：等值分數的實作與理解（40題候選）</option><option value="12">第 12 單元：倍數分母的簡單異分母比較加減（48題候選）</option><option value="13">第 13 單元：分母2、5、10、100的分數小數互換（32題候選）</option><option value="14">第 14 單元：百分位、二位小數與比較（42題候選）</option><option value="15">第 15 單元：二位小數加減及整數倍（42題候選）</option><option value="16">第 16 單元：數線上一位小數與分母不大於5的分數（32題候選）</option><option value="17">第 17 單元：公里量感、換算與計算（42題候選）</option><option value="18">第 18 單元：量角器讀數與作圖（30題候選）</option><option value="19">第 19 單元：平角、周角與角的合成（24題候選）</option><option value="20">第 20 單元：平方公尺實測估測與計算（18題候選）</option><option value="21">第 21 單元：立方公分與積木堆疊體積實作（12題候選）</option><option value="22">第 22 單元：跨時跨午時間加減（24題候選）</option><option value="23">第 23 單元：跨日與24小時制（30題候選）</option><option value="24">第 24 單元：鐘面順逆時針旋轉角（不超過360度）（30題候選）</option><option value="25">第 25 單元：正長方形周長面積及文字公式（18題候選）</option><option value="26">第 26 單元：兩圖組合的周長面積（16題候選）</option><option value="27">第 27 單元：垂直平行觀察與實際作圖（18題候選）</option><option value="28">第 28 單元：全等疊合與對應邊角（30題候選）</option><option value="29">第 29 單元：特殊三角形辨識與作圖（36題候選）</option><option value="30">第 30 單元：特殊四邊形辨識與作圖（33題候選）</option><option value="31">第 31 單元：整數兩步驟併式與計算順序（32題候選）</option><option value="32">第 32 單元：情境算式與四則規律調整（24題候選）</option><option value="33">第 33 單元：二維模式、奇偶觀察與說明（18題候選）</option><option value="34">第 34 單元：長條圖折線圖報讀（12題候選）</option><option value="35">第 35 單元：生活長條圖製作（6項候選）</option><option value="36" selected>第 36 單元：全年綜合複習與必要操作確認（20題候選）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 20 題；切換或重新產生會清除作答。</p><strong>公開審查練習：20 題自編跨主題複習候選；尚未涵蓋全年所有內容。</strong><p>請檢查各題單位及步驟；實作與尚未涵蓋的單元另行確認。</p></section><div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p><p>步驟、理由與必要實作仍須另行確認。</p></section><section class="review-activities"><h2>必要實作與說明</h2><p>以下活動需親自完成並由成人確認，數值答對不能取代實作；可另取白紙或材料。</p><ol><li>用尺畫長方形，標示邊長並指出面積和周長。</li><li>用三角板畫一組垂直線與一組平行線，說明如何檢查。</li><li>用實物排成立方體積模型，記錄每層與總數。</li><li>用計數片或圖示表示一個分數，說明各部分的意義。</li><li>分類一組實際資料，畫長條圖並標題、軸、單位及一致刻度。</li></ol><p>請保留作品，並記錄是否獨立完成及需要的協助。</p><div class="review-space"></div></section><section class="panel controls"><h2>精熟測驗候選</h2><p>10 題，暫定 5 分鐘；答對至少 9 題達本次數值門檻。步驟、理由與必要實作另行確認；重新作答不是新的首次測量，重新整理不保留紀錄。</p><button id="mastery-start" type="button">開始測驗</button> <span id="mastery-timer" role="status"></span><ol id="mastery-items"></ol><button id="mastery-submit" type="button" disabled>提交測驗</button><p id="mastery-result" role="status"></p></section></main><script>const CONFIG={"unit":"36","title":"全年綜合複習與必要操作確認"};const SOURCE=[{"id":"NUM-01","kind":"review","topic":"位值","prompt":"52893 中，數字8代表多少？","expected":[800],"labels":["代表的數值"],"units":[""],"answer":"8在百位，代表800。","origin":"綜合複習自編","sourceReference":null},{"id":"NUM-02","kind":"review","topic":"概數","prompt":"7486 四捨五入到百位，約是多少？","expected":[7500],"labels":["約數"],"units":[""],"answer":"十位是8，進位到7500。","origin":"綜合複習自編","sourceReference":null},{"id":"ARITH-01","kind":"review","topic":"乘法","prompt":"每盒248張卡，4盒共有幾張？","expected":[992],"labels":["共有"],"units":["張"],"answer":"248×4＝992張。","origin":"綜合複習自編","sourceReference":null},{"id":"ARITH-02","kind":"review","topic":"除法","prompt":"936顆珠子平均分給6人，每人幾顆？","expected":[156],"labels":["每人"],"units":["顆"],"answer":"936÷6＝156顆。","origin":"綜合複習自編","sourceReference":null},{"id":"ARITH-03","kind":"review","topic":"有餘數除法","prompt":"73顆珠子每8顆裝一袋，可裝幾袋？剩幾顆？","expected":[9,1],"labels":["可裝","剩下"],"units":["袋","顆"],"answer":"73÷8＝9餘1。","origin":"綜合複習自編","sourceReference":null},{"id":"FRAC-01","kind":"review","topic":"同分母分數","prompt":"3／8公尺加2／8公尺，合計多少個八分之一公尺？","expected":[5],"labels":["八分之一"],"units":["個"],"answer":"3／8＋2／8＝5／8。","origin":"綜合複習自編","sourceReference":null},{"id":"FRAC-02","kind":"review","topic":"等值分數","prompt":"1／2與幾個八分之一相等？","expected":[4],"labels":["八分之一"],"units":["個"],"answer":"1／2＝4／8。","origin":"綜合複習自編","sourceReference":null},{"id":"DEC-01","kind":"review","topic":"小數","prompt":"2.4公尺加1.3公尺，合計多少個0.1公尺？","expected":[37],"labels":["0.1公尺"],"units":["個"],"answer":"2.4＋1.3＝3.7公尺，為37個0.1公尺。","origin":"綜合複習自編","sourceReference":null},{"id":"LEN-01","kind":"review","topic":"長度","prompt":"3公里200公尺共有幾公尺？","expected":[3200],"labels":["共有"],"units":["公尺"],"answer":"3公里200公尺＝3200公尺。","origin":"綜合複習自編","sourceReference":null},{"id":"TIME-01","kind":"review","topic":"跨日","prompt":"第1日22時50分開始，經過80分鐘結束。是第幾日幾時幾分？","expected":[2,0,10],"labels":["第幾日","幾時","幾分"],"units":["日","時","分"],"answer":"第2日00時10分。","origin":"綜合複習自編","sourceReference":null},{"id":"AREA-01","kind":"review","topic":"面積與周長","prompt":"長方形長8公分、寬5公分，面積與周長各是多少？","expected":[40,26],"labels":["面積","周長"],"units":["平方公分","公分"],"answer":"面積8×5＝40平方公分；周長（8＋5）×2＝26公分。","origin":"綜合複習自編","sourceReference":null},{"id":"AREA-02","kind":"review","topic":"平方公尺","prompt":"長方形地面長6公尺、寬4公尺，面積是多少？","expected":[24],"labels":["面積"],"units":["平方公尺"],"answer":"6×4＝24平方公尺。","origin":"綜合複習自編","sourceReference":null},{"id":"VOL-01","kind":"review","topic":"體積","prompt":"長方體長3、寬2、高4公分，由1立方公分的方塊排滿，共需幾個？","expected":[24],"labels":["方塊"],"units":["個"],"answer":"3×2×4＝24個，體積24立方公分。","origin":"綜合複習自編","sourceReference":null},{"id":"ANGLE-01","kind":"review","topic":"角度","prompt":"一個平角180度分成70度和另一個角，另一個角幾度？","expected":[110],"labels":["另一個角"],"units":["度"],"answer":"180－70＝110度。","origin":"綜合複習自編","sourceReference":null},{"id":"ROT-01","kind":"review","topic":"旋轉","prompt":"鐘面指針由12順時針轉90度，指向數字幾？","expected":[3],"labels":["指向數字"],"units":[""],"answer":"順時針三格90度，指向3。","origin":"綜合複習自編","sourceReference":null},{"id":"EXPR-01","kind":"review","topic":"併式","prompt":"計算 40＋6×5，第一步的運算結果和整個算式結果各是多少？","expected":[30,70],"labels":["第一步","整個算式"],"units":["",""],"answer":"先6×5＝30，再40＋30＝70。","origin":"綜合複習自編","sourceReference":null},{"id":"EXPR-02","kind":"review","topic":"括號","prompt":"計算（42－6）÷4，第一步的運算結果和整個算式結果各是多少？","expected":[36,9],"labels":["第一步","整個算式"],"units":["",""],"answer":"先42－6＝36，再36÷4＝9。","origin":"綜合複習自編","sourceReference":null},{"id":"PAT-01","kind":"review","topic":"數字格","prompt":"數字格每往右一格加2、每往下一格加10。從12往右下斜走一格是幾？","expected":[24],"labels":["到達數字"],"units":[""],"answer":"12＋2＋10＝24。","origin":"綜合複習自編","sourceReference":null},{"id":"PAR-01","kind":"review","topic":"奇偶","prompt":"13＋8 的結果兩兩配對後，剩下幾個？","expected":[1],"labels":["剩下"],"units":["個"],"answer":"13＋8＝21，配對剩1個。","origin":"綜合複習自編","sourceReference":null},{"id":"DATA-01","kind":"review","topic":"資料比較","prompt":"書籤有8件、封套有3件、磁鐵有6件，最多與最少相差幾件？","expected":[5],"labels":["相差"],"units":["件"],"answer":"8－3＝5件。","origin":"綜合複習自編","sourceReference":null}];
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let current=[];
+function shuffle(a,s){a=a.slice();for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function figure(q){const {w1,h1,w2,h2}=q;if(h2>h1)throw Error('Unsupported alignment');return `<p>圖為依題目條件繪製的示意，請依標示數值計算，不以畫面量長度；虛線是內部共用邊。</p><svg viewBox="-1 -1 ${w1+w2+2} ${h1+2}" role="img" aria-label="兩個長方形下邊對齊，右圖靠左圖右邊，虛線是內部共用邊"><path d="M0 ${h1} L0 0 L${w1} 0 L${w1} ${h1-h2} L${w1+w2} ${h1-h2} L${w1+w2} ${h1} Z" fill="#f0f2ed" stroke="black" stroke-width="0.12"/><path d="M${w1} ${h1-h2} L${w1} ${h1}" stroke="black" stroke-width="0.1" stroke-dasharray="0.3 0.2"/></svg>`}
+function cutoutFigure(q){const {width:w,height:h,cutw:c,cuth:d}=q;return `<p>圖為依題目條件繪製的示意；虛線表示剪去的部分，不計入剩餘圖形。</p><svg viewBox="-1 -1 ${w+2} ${h+2}" role="img" aria-label="長方形右上角剪去一個小長方形，虛線為原來的外框"><path d="M0 0 L${w-c} 0 L${w-c} ${d} L${w} ${d} L${w} ${h} L0 ${h} Z" fill="#f0f2ed" stroke="black" stroke-width="0.12"/><path d="M${w-c} 0 L${w} 0 L${w} ${d}" fill="none" stroke="black" stroke-width="0.1" stroke-dasharray="0.3 0.2"/></svg>`}
+function card(q,i){return '<article class="item" data-id="'+esc(q.id)+'"><strong>第 '+(i+1)+' 題</strong> <span class="note">'+esc(q.origin)+'</span><p>'+esc(q.prompt)+'</p>'+(q.origin==='來源題'?'<p class="drawing-note">請另取白紙或方格紙依題目尺寸作圖；下方空格供記錄算式或理由。</p>':'')+(q.kind==='compound'?figure(q):q.kind==='cutout'?cutoutFigure(q):'')+q.labels.map((label,j)=>'<label>'+esc(label)+' <input data-field="'+j+'" type="number" min="0" max="99999" inputmode="numeric"> '+esc(q.units[j])+'</label>').join(' ')+' <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>紀錄算式或理由 <textarea aria-label="第 '+(i+1)+' 題紀錄"></textarea></label><div class="draw-space" aria-hidden="true"></div><p class="answer" hidden>參考說明：'+esc(q.answer)+'</p></article>'}
+function render(n){current=shuffle(SOURCE,n);$('#sheet').innerHTML='<section class="page"><div class="page-head"><h2>第 '+CONFIG.unit+' 單元：'+esc(CONFIG.title)+'</h2><span>練習編號 '+esc(n)+'</span></div><div class="question-list">'+current.map(card).join('')+'</div></section><section class="page key" id="key" hidden><h2>參考答案</h2>'+current.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'</p>').join('')+'</section>';document.querySelectorAll('#sheet article').forEach((el,i)=>{let q=current[i];el.querySelector('.check').onclick=()=>{let fields=[...el.querySelectorAll('input')],filled=fields.every(x=>x.value.trim()!==''),ok=filled&&fields.every((x,j)=>/^\d{1,6}$/.test(x.value.trim())&&Number(x.value)===q.expected[j]);el.querySelector('.feedback').textContent=!filled?'請先填寫所有答案。':ok?'數字正確；實物操作、算式與理由請另行確認。':'請再檢查題目條件和計算。'}});toggle()}
+function clearChangedFeedback(event){if(!event.target.matches('#sheet article input, #sheet article select'))return;const item=event.target.closest('article');item.querySelector('.feedback').textContent='';$('#summary').textContent=''}
+$('#sheet').addEventListener('input',clearChangedFeedback);$('#sheet').addEventListener('change',clearChangedFeedback);
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let k=$('#key');if(k)k.hidden=!$('#showKey').checked}$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;
+$('#unit').onchange=()=>{let u=$('#unit').value;if(['31','32','33','34','35','36'].includes(u))location.href='g4-u'+u+'-sheet-draft-20261202.html';else if(['27','28','29','30'].includes(u))location.href='g4-u'+u+'-sheet-draft-20261202.html';else if(u==='26')location.href='g4-u26-sheet-draft-20261202.html';else if(u==='25')location.href='g4-u25-sheet-draft-20261202.html';else if(u==='24')location.href='g4-u24-sheet-draft-20261202.html';else if(u==='23')location.href='g4-u23-sheet-draft-20261202.html';else if(u==='22')location.href='g4-u22-sheet-draft-20261202.html';else if(u==='21')location.href='g4-u21-sheet-draft-20261202.html';else if(u==='20')location.href='g4-u20-sheet-draft-20261202.html';else if(u==='19')location.href='g4-u19-sheet-draft-20261201.html';else if(u==='18')location.href='g4-u18-sheet-draft-20261201.html';else if(u==='17')location.href='g4-u17-sheet-draft-20261123.html';else if(u==='16')location.href='g4-u16-sheet-draft-20261123.html';else if(['07','08','09','10','11','12','13','14','15'].includes(u))location.href='g4-u'+u+'-sheet-draft-20261120.html';else if(u==='06')location.href='g4-u06-sheet-draft-20261119.html';else if(['01','02','03','04','05'].includes(u))location.href='g4-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':u==='05'?'-sheet-draft-20261116.html':'-sheet-draft-20261113.html')};
+$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){$('#summary').textContent='請輸入 1 至 2147483646 的整數。';return}$('#summary').textContent='';render(n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(el=>{if([...el.querySelectorAll('input')].some(x=>x.value.trim())){n++;el.querySelector('.check').click()}});$('#summary').textContent='已檢查 '+n+' 題；實物操作、圖與理由請另行確認。'};$('#show').click();
+</script><script>const MASTERY=[{"id":"MA-G4-36-01","expected":600,"unit":"","prompt":"5600中數字6代表多少？"},{"id":"MA-G4-36-02","expected":120,"unit":"","prompt":"每袋24顆，5袋共幾顆？"},{"id":"MA-G4-36-03","expected":9,"unit":"","prompt":"72平均分8份，每份幾個？"},{"id":"MA-G4-36-04","expected":1000,"unit":"","prompt":"1公里等於多少公尺？"},{"id":"MA-G4-36-05","expected":28,"unit":"","prompt":"邊長7公分的正方形周長幾公分？"},{"id":"MA-G4-36-06","expected":18,"unit":"","prompt":"長6公分、寬3公分的長方形面積幾平方公分？"},{"id":"MA-G4-36-07","expected":120,"unit":"","prompt":"平角180度減去60度，剩幾度？"},{"id":"MA-G4-36-08","expected":50,"unit":"","prompt":"30＋4×5等於多少？"},{"id":"MA-G4-36-09","expected":1,"unit":"","prompt":"15＋6的結果兩兩配對剩幾個？"},{"id":"MA-G4-36-10","expected":5,"unit":"","prompt":"9件與4件相差幾件？"}];
+'use strict';
+(()=>{
+ const $=s=>document.querySelector(s),begin=$('#mastery-start'),submit=$('#mastery-submit'),area=$('#mastery-items'),status=$('#mastery-result'),clock=$('#mastery-timer');
+ let deadline=0,timer=null,locked=false;
+ const num=(value,q)=>{let s=value.normalize('NFKC').trim(),m=s.match(/^(\d+)(?:\.(\d+))?$/);if(!m||(q.places!==undefined&&(m[2]||'').length!==q.places))return NaN;return Number(s)};
+ function unit(q){return q.unit||(q.kind==='ratio'?'%':'張')}
+ function finish(expired=false){if(locked||!deadline)return;locked=true;clearInterval(timer);let count=0;for(const [i,input] of [...area.querySelectorAll('input')].entries()){const value=num(input.value,MASTERY[i]),ok=Number.isFinite(value)&&Math.abs(value-MASTERY[i].expected)<1e-9;if(ok)count++;input.disabled=true;input.closest('label').nextElementSibling.textContent=ok?'正確':'參考答案：'+MASTERY[i].expected+unit(MASTERY[i]);}submit.disabled=true;begin.disabled=false;deadline=0;clock.textContent=expired?'時間到':'已提交';status.textContent=`${expired?'時間到，':''}10 題中數值答對 ${count} 題。${count>=9?'達到本次數值門檻。':'可複習後再試。'}題目為候選；作答紀錄不會保存。`;}
+ function tick(){let seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));clock.textContent='剩餘 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(!seconds)finish(true)}
+ begin.onclick=()=>{if(deadline)return;locked=false;status.textContent='';area.innerHTML=MASTERY.map((q,i)=>'<li><p>'+q.prompt+'</p><label>答案 <input type="text" inputmode="decimal" aria-label="第 '+(i+1)+' 題答案"> '+unit(q)+'</label><span class="mastery-feedback"></span></li>').join('');deadline=Date.now()+300000;begin.disabled=true;submit.disabled=false;tick();timer=setInterval(tick,1000)};
+ submit.onclick=()=>finish(false);
+})();
+</script></body></html>
