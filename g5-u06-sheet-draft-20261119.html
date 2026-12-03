@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五年級第6單元審查稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.sequence-row{display:flex;flex-wrap:wrap;gap:8px}article.item>div>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,8em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}.multiple-group{display:flex;flex-wrap:wrap;gap:3px}.multiple-group span{width:14px;height:14px;border:1px solid currentColor;border-radius:50%;box-sizing:border-box}.multiple-row{margin:6px 0}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}</style><style>.public-candidate-notice{max-width:880px;margin:0 auto 12px;padding:8px 12px;border-left:4px solid #32688e;background:#eef5fa;color:#17354b;font:14px/1.5 sans-serif}@media print{.public-candidate-notice{display:none}}@media screen and (max-width:600px){.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}}</style></head><body><aside class="public-candidate-notice">公開試用：題目持續補充與檢查，作圖、實作與理由請另行完成。</aside><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="https://shezi.org.tw/#resources">回學習入口</a>　｜　五年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元</option><option value="02">第 2 單元</option><option value="03">第 3 單元</option><option value="04">第 4 單元</option><option value="05">第 5 單元：因數、公因數與最大公因數（57題候選）</option><option value="06" selected>第 6 單元：倍數、公倍數與最小公倍數（不短除）（48題候選）</option><option value="07">第 7 單元：約分擴分與異分母比較（54題候選）</option><option value="08">第 8 單元：通分與異分母加減（44題候選）</option><option value="09">第 9 單元：整數乘分數的意義（27題候選）</option><option value="10">第 10 單元：分數乘分數與約分策略（37題候選）</option><option value="11">第 11 單元：整數相除的分數商意義（43題候選）</option><option value="12">第 12 單元：分數除以整數的意義與計算（38題候選）</option><option value="13">第 13 單元：乘以0.1、0.01與小數乘法意義（44題候選）</option><option value="14">第 14 單元：小數乘法直式與乘積大小（20題候選）</option><option value="15">第 15 單元：整數小數除以整數與小數商（53題候選）</option><option value="16">第 16 單元：除不盡取概數與指定真分數對應小數（21題候選）</option><option value="17">第 17 單元：比率與百分率（36題候選）</option><option value="18">第 18 單元：折與成（18題候選）</option><option value="19">第 19 單元：小數四捨五入與生活概數（24題候選）</option><option value="20">第 20 單元：公畝、公頃與平方公里（18題候選）</option><option value="21">第 21 單元：公噸與公斤換算應用（24題候選）</option><option value="22">第 22 單元：立方公尺實測、量感與估測（16題候選）</option><option value="23">第 23 單元：容量容積與液體體積（16題候選）</option><option value="24">第 24 單元：不規則物體體積的操作（16題候選）</option><option value="25">第 25 單元：分數小數時間的乘除應用（32題候選）</option><option value="26">第 26 單元：三角形內角和、邊長關係與推理（14題候選）</option><option value="27">第 27 單元：四邊形性質與簡單推理（16題候選）</option><option value="28">第 28 單元：三角形面積切割重組與公式（12題候選）</option><option value="29">第 29 單元：平行四邊形梯形面積重組與公式（12題候選）</option><option value="30">第 30 單元：扇形圓心角與幾分之幾圓（12題候選）</option><option value="31">第 31 單元：指定半徑圓心角扇形作圖（12題候選）</option><option value="32">第 32 單元：線對稱觀察與操作（8題候選）</option><option value="33">第 33 單元：線對稱製圖與簡單推理（12題候選）</option><option value="34">第 34 單元：正長方體體積（12題候選）</option><option value="35">第 35 單元：正長方體表面積（不背公式）（12題候選）</option><option value="36">第 36 單元：面與面平行垂直的實作觀察（10題候選）</option><option value="37">第 37 單元：球與柱體錐體的操作辨認（12題候選）</option><option value="38">第 38 單元：柱錐構成要素與展開實作（12題候選）</option><option value="39">第 39 單元：分配律與乘除混合規律（12題候選）</option><option value="40">第 40 單元：生活折線圖製作與使用時機（12題候選）</option><option value="41">第 41 單元：全年綜合複習與必要操作確認（25題候選）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 48 題；切換或重新產生會清除作答。</p><strong>公開試用／審查中：18 題來源候選及 30 題改編變式，不是完整單元或精熟。</strong><p>本單元目前只有部分來源題；倍數表、方法與真實材料尚待教育審查。</p></section><div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p><p>精熟尚未製作，候選題與來源仍待檢查。</p></section></main><script>const SOURCE=[{"id":"C01","facet":"sequence","prompt":"用計數片實際做1至5組，每組5片。每次記組數、總片數和乘法；說明總量為何是5的倍數。","answer":"5、10、15、20、25","explanation":"正整數倍數由原數乘1、2、3…；增加一組就增加一個原量。","divisor":5,"sequence":[5,10,15,20,25]},{"id":"C02","facet":"test","prompt":"15和16是否為3的倍數？分別用完整組數或除法餘數證明；判定後改寫因數關係。","answer":"15：是，5組餘0；16：不是，5組餘1","explanation":"檢查能否寫成3乘正整數；不能只看是否較大。成立時3是相應總量的因數。","divisor":3,"a":15,"b":16},{"id":"C03","facet":"common","prompt":"用兩列倍數表找3與5不大於60的全部正公倍數及最小正公倍數。用表說明沒有更小的正共同項。","answer":"公倍數15、30、45、60；最小15","explanation":"完整倍數列表找共同項；排除起點0，最小值要證明而非任選一個。","a":3,"b":5,"limit":60,"common":[15,30,45,60],"minimum":15},{"id":"G01","facet":"sequence","prompt":"先做每組7片的1組、2組，再逐次加一整組直到5組；記總量與組數，最後讀成倍數關係。","answer":"7、14、21、28、35","explanation":"正整數倍數由原數乘1、2、3…；增加一組就增加一個原量。","divisor":7,"sequence":[7,14,21,28,35]},{"id":"G02","facet":"test","prompt":"先把35片試分每組5片，再試36片；記完整組與剩片，再說兩數是否為5的倍數。","answer":"35：是，7組餘0；36：不是，7組餘1","explanation":"檢查能否寫成5乘正整數；不能只看是否較大。成立時5是相應總量的因數。","divisor":5,"a":35,"b":36},{"id":"G03","facet":"common","prompt":"並排列5的倍數與7的倍數直到140；圈共同項，找最小正共同項並核對此前沒有遺漏。","answer":"公倍數35、70、105、140；最小35","explanation":"完整倍數列表找共同項；排除起點0，最小值要證明而非任選一個。","a":5,"b":7,"limit":140,"common":[35,70,105,140],"minimum":35},{"id":"A01","facet":"sequence","prompt":"用計數片實際做1至5組，每組9片。每次記組數、總片數和乘法；說明總量為何是9的倍數。","answer":"9、18、27、36、45","explanation":"正整數倍數由原數乘1、2、3…；增加一組就增加一個原量。","divisor":9,"sequence":[9,18,27,36,45]},{"id":"A02","facet":"test","prompt":"56和58是否為7的倍數？分別用完整組數或除法餘數證明；判定後改寫因數關係。","answer":"56：是，8組餘0；58：不是，8組餘2","explanation":"檢查能否寫成7乘正整數；不能只看是否較大。成立時7是相應總量的因數。","divisor":7,"a":56,"b":58},{"id":"A03","facet":"common","prompt":"用兩列倍數表找8與10不大於160的全部正公倍數及最小正公倍數。用表說明沒有更小的正共同項。","answer":"公倍數40、80、120、160；最小40","explanation":"完整倍數列表找共同項；排除起點0，最小值要證明而非任選一個。","a":8,"b":10,"limit":160,"common":[40,80,120,160],"minimum":40},{"id":"B01","facet":"sequence","prompt":"每條紙帶有10格，用1至5條同樣紙帶搭配計數片表示總格數。記總量，說明下一條加入後如何增加。","answer":"10、20、30、40、50","explanation":"正整數倍數由原數乘1、2、3…；增加一組就增加一個原量。","divisor":10,"sequence":[10,20,30,40,50]},{"id":"B02","facet":"test","prompt":"兩位同學各說72、73是9的倍數。逐筆判定，給可用整數組數或剩餘證據。","answer":"72：是，8組餘0；73：不是，8組餘1","explanation":"檢查能否寫成9乘正整數；不能只看是否較大。成立時9是相應總量的因數。","divisor":9,"a":72,"b":73},{"id":"B03","facet":"common","prompt":"作品卡可每9張一包或每15張一包，兩種方案都要無剩餘。實際找到最少正總量、兩種包數並證明最小。","answer":"最少45張；每9張一包有5包，每15張一包有3包","explanation":"同一總張數兩次重分組，均全分完；用兩張倍數表證明是最小正總量。","a":9,"b":15,"limit":45,"common":[45],"minimum":45,"packCounts":[5,3]},{"id":"V01","facet":"sequence","prompt":"有11格的框，依次做1至5框。總格數不是框數；實際填片記錄，再說兩種量的角色。","answer":"11、22、33、44、55","explanation":"正整數倍數由原數乘1、2、3…；增加一組就增加一個原量。","divisor":11,"sequence":[11,22,33,44,55]},{"id":"V02","facet":"test","prompt":"「比8大就是8的倍數」成立嗎？用64和68逐筆檢查，指出不成立的例子。","answer":"64：是，8組餘0；68：不是，8組餘4","explanation":"檢查能否寫成8乘正整數；不能只看是否較大。成立時8是相應總量的因數。","divisor":8,"a":64,"b":68},{"id":"V03","facet":"common","prompt":"列7與14到56的倍數，圈共同項；說明為何兩數不同卻所有14的正倍數均是共同項。","answer":"公倍數14、28、42、56；最小14","explanation":"完整倍數列表找共同項；排除起點0，最小值要證明而非任選一個。","a":7,"b":14,"limit":56,"common":[14,28,42,56],"minimum":14},{"id":"X01","facet":"sequence","prompt":"每張作品需要15枚貼片。實際模擬1至5張用量，記倍數表；判定總量60枚可完成幾張，不能把枚數當張數。","answer":"15、30、45、60、75；60枚可完成4張","explanation":"正整數倍數由原數乘1、2、3…；增加一組就增加一個原量。","divisor":15,"sequence":[15,30,45,60,75],"extra":4},{"id":"X02","facet":"test","prompt":"工坊每盒12枚零件，兩批分別84、86枚。判哪批能全部裝完整盒，記盒數及另一批剩餘。","answer":"84：是，7組餘0；86：不是，7組餘2","explanation":"檢查能否寫成12乘正整數；不能只看是否較大。成立時12是相應總量的因數。","divisor":12,"a":84,"b":86},{"id":"X03","facet":"common","prompt":"同一批卡可每10張或每15張組一份展板，兩種方案都不剩。實排最小正批量，記兩種板數，並列另外兩個可行批量。","answer":"最少30張；每10張一包有3包，每15張一包有2包；另外兩個可行批量60、90","explanation":"同一總張數兩次重分組，均全分完；用兩張倍數表證明是最小正總量。","a":10,"b":15,"limit":30,"common":[30],"minimum":30,"packCounts":[3,2]},{"facet":"sequence","divisor":2,"sequence":[2,4,6,8,10],"prompt":"用計數片實際做1至5組，每組2片。每次記組數、總片數和乘法；說明總量為何是2的倍數。","answer":"2、4、6、8、10","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-01","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"sequence","divisor":3,"sequence":[3,6,9,12,15],"prompt":"用計數片實際做1至5組，每組3片。每次記組數、總片數和乘法；說明總量為何是3的倍數。","answer":"3、6、9、12、15","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-02","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"sequence","divisor":4,"sequence":[4,8,12,16,20],"prompt":"用計數片實際做1至5組，每組4片。每次記組數、總片數和乘法；說明總量為何是4的倍數。","answer":"4、8、12、16、20","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-03","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"sequence","divisor":6,"sequence":[6,12,18,24,30],"prompt":"用計數片實際做1至5組，每組6片。每次記組數、總片數和乘法；說明總量為何是6的倍數。","answer":"6、12、18、24、30","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-04","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"sequence","divisor":8,"sequence":[8,16,24,32,40],"prompt":"用計數片實際做1至5組，每組8片。每次記組數、總片數和乘法；說明總量為何是8的倍數。","answer":"8、16、24、32、40","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-05","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"sequence","divisor":12,"sequence":[12,24,36,48,60],"prompt":"用計數片實際做1至5組，每組12片。每次記組數、總片數和乘法；說明總量為何是12的倍數。","answer":"12、24、36、48、60","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-06","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"sequence","divisor":13,"sequence":[13,26,39,52,65],"prompt":"用計數片實際做1至5組，每組13片。每次記組數、總片數和乘法；說明總量為何是13的倍數。","answer":"13、26、39、52、65","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-07","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"sequence","divisor":14,"sequence":[14,28,42,56,70],"prompt":"用計數片實際做1至5組，每組14片。每次記組數、總片數和乘法；說明總量為何是14的倍數。","answer":"14、28、42、56、70","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-08","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"sequence","divisor":16,"sequence":[16,32,48,64,80],"prompt":"用計數片實際做1至5組，每組16片。每次記組數、總片數和乘法；說明總量為何是16的倍數。","answer":"16、32、48、64、80","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-09","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"sequence","divisor":18,"sequence":[18,36,54,72,90],"prompt":"用計數片實際做1至5組，每組18片。每次記組數、總片數和乘法；說明總量為何是18的倍數。","answer":"18、36、54、72、90","explanation":"每次增加一整組；實際材料與倍數關係請成人確認。","id":"ADAPTED-10","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"facet":"test","divisor":2,"a":8,"b":9,"prompt":"8和9是否為2的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"8：是，4組餘0；9：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-11","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"test","divisor":3,"a":12,"b":13,"prompt":"12和13是否為3的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"12：是，4組餘0；13：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-12","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"test","divisor":4,"a":16,"b":17,"prompt":"16和17是否為4的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"16：是，4組餘0；17：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-13","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"test","divisor":5,"a":20,"b":21,"prompt":"20和21是否為5的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"20：是，4組餘0；21：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-14","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"test","divisor":6,"a":24,"b":25,"prompt":"24和25是否為6的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"24：是，4組餘0；25：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-15","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"test","divisor":7,"a":28,"b":29,"prompt":"28和29是否為7的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"28：是，4組餘0；29：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-16","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"test","divisor":8,"a":32,"b":33,"prompt":"32和33是否為8的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"32：是，4組餘0；33：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-17","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"test","divisor":9,"a":36,"b":37,"prompt":"36和37是否為9的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"36：是，4組餘0；37：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-18","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"test","divisor":10,"a":40,"b":41,"prompt":"40和41是否為10的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"40：是，4組餘0；41：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-19","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"test","divisor":12,"a":48,"b":49,"prompt":"48和49是否為12的倍數？分別記完整組數和餘數，再說明因數與倍數的關係。","answer":"48：是，4組餘0；49：不是，4組餘1","explanation":"整除時是倍數，不能整除時記錄剩餘；理由請成人確認。","id":"ADAPTED-20","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"facet":"common","a":2,"b":3,"limit":36,"common":[6,12,18,24,30,36],"minimum":6,"prompt":"用兩列倍數表找2與3不大於36的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數6、12、18、24、30、36；最小6","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-21","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"facet":"common","a":3,"b":4,"limit":48,"common":[12,24,36,48],"minimum":12,"prompt":"用兩列倍數表找3與4不大於48的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數12、24、36、48；最小12","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-22","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"facet":"common","a":4,"b":6,"limit":60,"common":[12,24,36,48,60],"minimum":12,"prompt":"用兩列倍數表找4與6不大於60的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數12、24、36、48、60；最小12","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-23","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"facet":"common","a":5,"b":8,"limit":120,"common":[40,80,120],"minimum":40,"prompt":"用兩列倍數表找5與8不大於120的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數40、80、120；最小40","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-24","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"facet":"common","a":6,"b":9,"limit":108,"common":[18,36,54,72,90,108],"minimum":18,"prompt":"用兩列倍數表找6與9不大於108的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數18、36、54、72、90、108；最小18","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-25","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"facet":"common","a":7,"b":8,"limit":112,"common":[56,112],"minimum":56,"prompt":"用兩列倍數表找7與8不大於112的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數56、112；最小56","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-26","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"facet":"common","a":8,"b":12,"limit":144,"common":[24,48,72,96,120,144],"minimum":24,"prompt":"用兩列倍數表找8與12不大於144的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數24、48、72、96、120、144；最小24","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-27","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"facet":"common","a":9,"b":12,"limit":180,"common":[36,72,108,144,180],"minimum":36,"prompt":"用兩列倍數表找9與12不大於180的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數36、72、108、144、180；最小36","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-28","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"facet":"common","a":10,"b":14,"limit":280,"common":[70,140,210,280],"minimum":70,"prompt":"用兩列倍數表找10與14不大於280的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數70、140、210、280；最小70","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-29","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"facet":"common","a":11,"b":12,"limit":264,"common":[132,264],"minimum":132,"prompt":"用兩列倍數表找11與12不大於264的全部正公倍數及最小正公倍數，說明如何確認沒有遺漏。","answer":"公倍數132、264；最小132","explanation":"分別列出倍數並找共同項；倍數表與理由請成人確認。","id":"ADAPTED-30","origin":"來源題改編變式（待審）","sourceReference":"C03"}],TITLE="倍數、公倍數與最小公倍數（不短除）";
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(items,seed){let a=items.slice(),s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function num(value){let s=String(value).normalize('NFKC').trim();return /^\d{1,10}$/.test(s)?Number(s):NaN}
+function parseSet(value){let s=String(value).normalize('NFKC').trim();if(!/^\d+(?:[、,，\s]+\d+)*$/.test(s))return null;let a=s.split(/[、,，\s]+/).map(Number);if(a.some(v=>!Number.isSafeInteger(v))||new Set(a).size!==a.length)return null;return a.sort((a,b)=>a-b)}
+function sameSet(value,expected){let a=parseSet(value);return a!==null&&a.length===expected.length&&a.every((v,i)=>v===expected[i])}
+function model(q){if(q.facet!=='sequence')return '';return '<details class="controls"><summary>線上加組示意（不取代真實材料）</summary><p>每次加入一組，每組 '+q.divisor+' 個；最多建立 5 組。</p><button class="add-group" type="button">加入一組</button> <button class="reset-groups" type="button">清除全部組</button><div class="group-list" aria-label="已建立的組"></div><p class="group-status" role="status">尚未建立組。</p></details>'}
+function bindModel(card,q){if(q.facet!=='sequence')return;const list=card.querySelector('.group-list'),status=card.querySelector('.group-status');let count=0;card.querySelector('.add-group').onclick=()=>{if(count>=5){status.textContent='最多建立 5 組。';return}count++;let row=document.createElement('div'),title=document.createElement('span'),dots=document.createElement('div');row.className='multiple-row';title.textContent='第 '+count+' 組：'+q.divisor+' 個';dots.className='multiple-group';dots.setAttribute('role','img');dots.setAttribute('aria-label',title.textContent);for(let i=0;i<q.divisor;i++){let x=document.createElement('span');x.setAttribute('aria-hidden','true');dots.appendChild(x)}row.appendChild(title);row.appendChild(dots);list.appendChild(row);list.dataset.groups=String(count);status.textContent='已建立 '+count+' 組，共 '+count*q.divisor+' 個。'};card.querySelector('.reset-groups').onclick=()=>{count=0;list.innerHTML='';list.dataset.groups='0';status.textContent='已清除全部組。'}}
+function question(q,i){let fields;if(q.facet==='sequence'){fields='<div class="sequence-row">'+[1,2,3,4,5].map(i=>'<label>'+i+' 組的數量 <input class="seq-'+i+'" type="text" inputmode="numeric"></label>').join('')+'</div>'+(q.id==='X01'?'<label>60 枚可完成幾張 <input class="extra" type="text" inputmode="numeric"></label>':'')}else if(q.facet==='test'){const options='<option value="">請選擇</option><option value="yes">是</option><option value="no">不是</option>';fields=[q.a,q.b].map((value,i)=>'<div><label>'+value+' 是否為 '+q.divisor+' 的倍數 <select class="judge-'+i+'">'+options+'</select></label> <label>完整組數 <input class="groups-'+i+'" type="text" inputmode="numeric"></label> <label>剩餘 <input class="remainder-'+i+'" type="text" inputmode="numeric"></label></div>').join('')}else if(q.packCounts){fields='<label>最小正總量 <input class="minimum" type="text" inputmode="numeric"></label> <label>每 '+q.a+' 個一組的組數 <input class="packs-a" type="text" inputmode="numeric"></label> <label>每 '+q.b+' 個一組的組數 <input class="packs-b" type="text" inputmode="numeric"></label>'+(q.id==='X03'?'<label>另一個可行批量 <input class="extra-a" type="text" inputmode="numeric"></label> <label>再一個不同批量 <input class="extra-b" type="text" inputmode="numeric"></label>':'')}else fields='<label>全部正公倍數（可用頓號分隔） <input class="common" type="text"></label> <label>最小正公倍數 <input class="minimum" type="text" inputmode="numeric"></label>';return '<article class="item" data-id="'+esc(q.id)+'"><strong>'+(i+1)+'. </strong>'+(q.origin?'<span class="note">'+esc(q.origin)+'</span>':'')+'<p>'+esc(q.prompt)+'</p>'+fields+model(q)+' <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>記錄倍數表、算式與理由 <textarea aria-label="記錄倍數表、算式與理由"></textarea></label><p class="note">網頁只核對指定數字與判斷；實物操作、倍數表、因數關係與理由請成人確認。</p><div class="answer" hidden>參考答案：'+esc(q.answer)+'<br>說明：'+esc(q.explanation)+'</div></article>'}
+function render(items,n){const sheet=$('#sheet');sheet.innerHTML=Array.from({length:Math.ceil(items.length/30)},(_,page)=>'<section class="page"><div class="page-head"><h2>第 6 單元：'+esc(TITLE)+'</h2><span>練習編號 '+esc(n)+'　｜　第 '+(page+1)+' / '+Math.ceil(items.length/30)+' 頁</span></div><div class="question-list">'+items.slice(page*30,page*30+30).map((q,i)=>question(q,page*30+i)).join('')+'</div></section>').join('')+'<section class="page key" id="key" hidden><h2>家長參考答案</h2>'+items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'；'+esc(q.explanation)+'</p>').join('')+'</section>';sheet.querySelectorAll('article').forEach((card,i)=>{let q=items[i],f=card.querySelector('.feedback'),fields=[...card.querySelectorAll('article > label input,article > div input,article > div select,article > label select')];fields.forEach(x=>{x.oninput=()=>f.textContent='';x.onchange=()=>f.textContent=''});bindModel(card,q);card.querySelector('.check').onclick=()=>{if(fields.some(x=>!x.value.trim())){f.textContent='請先完成數字與選擇欄位。';return}const get=s=>card.querySelector(s)?.value||'',value=s=>num(get(s));let ok;if(q.facet==='sequence')ok=[1,2,3,4,5].every((v,i)=>value('.seq-'+v)===q.sequence[i])&&(q.id!=='X01'||value('.extra')===q.extra);else if(q.facet==='test')ok=[q.a,q.b].every((v,i)=>get('.judge-'+i)===(v%q.divisor===0?'yes':'no')&&value('.groups-'+i)===Math.floor(v/q.divisor)&&value('.remainder-'+i)===v%q.divisor);else if(q.packCounts){ok=value('.minimum')===q.minimum&&value('.packs-a')===q.packCounts[0]&&value('.packs-b')===q.packCounts[1];if(q.id==='X03'){let a=value('.extra-a'),b=value('.extra-b');ok=ok&&Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>q.minimum&&b>q.minimum&&a!==b&&a%q.minimum===0&&b%q.minimum===0}}else ok=sameSet(get('.common'),q.common)&&value('.minimum')===q.minimum;f.textContent=ok?'填寫的數字與判斷正確；材料、因數關係與理由請成人確認。':'請再檢查填寫。'}});toggle()}
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let key=$('#key');if(key)key.hidden=!$('#showKey').checked}
+$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;$('#unit').onchange=()=>{let u=$('#unit').value;if(['01','02','03','04','05'].includes(u))location.href='g5-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':u==='05'?'-sheet-draft-20261119.html':'-sheet-draft-20261113.html')};$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){alert('請輸入 1 至 2147483646 的練習編號。');return}$('#summary').textContent='';render(shuffle(SOURCE,n),n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(card=>{if([...card.querySelectorAll('article > label input,article > label select,article > div input,article > div select,article > label textarea')].some(x=>x.value.trim())||Number(card.querySelector('.group-list')?.dataset.groups)>0){n++;card.querySelector('.check').click()}});$('#summary').textContent='已處理 '+n+' 題填寫或操作；材料與理由請成人確認。'};$('#show').click();
+</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="07")location.href="g5-u07-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="08")location.href="g5-u08-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="09")location.href="g5-u09-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="10")location.href="g5-u10-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="11")location.href="g5-u11-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="12")location.href="g5-u12-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="13")location.href="g5-u13-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="14")location.href="g5-u14-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="15")location.href="g5-u15-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="16")location.href="g5-u16-sheet-draft-20261123.html"});</script><!-- G5_U17_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='17')location.href='g5-u17-sheet-draft-20261130.html'});</script><!-- G5_U18_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='18')location.href='g5-u18-sheet-draft-20261130.html'});</script><!-- G5_U19_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='19')location.href='g5-u19-sheet-draft-20261130.html'});</script><!-- G5_U20_ROUTE_20261201 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='20')location.href='g5-u20-sheet-draft-20261201.html'});</script><!-- G5_U21_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='21')location.href='g5-u21-sheet-draft-20261202.html'});</script><!-- G5_U22_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='22')location.href='g5-u22-sheet-draft-20261202.html'});</script><!-- G5_U23_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='23')location.href='g5-u23-sheet-draft-20261202.html'});</script><!-- G5_U24_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='24')location.href='g5-u24-sheet-draft-20261202.html'});</script><!-- G5_U25_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='25')location.href='g5-u25-sheet-draft-20261203.html'});</script><!-- G5_U26_U30_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=26&&n<=30)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U31_U40_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=31&&n<=40)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U41_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='41')location.href='g5-u41-sheet-draft-20261203.html'});</script></body></html>

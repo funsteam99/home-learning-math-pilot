@@ -1,0 +1,211 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五年級第19單元：小數四捨五入與生活概數</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.item{border-bottom:1px solid #aaa;padding:12px 0;break-inside:avoid}.item label{display:block;margin:7px 0}.item input{width:8em;max-width:95%;font:inherit}.answer{margin-top:8px}.feedback{font-weight:bold}.print-space{display:none}@media(max-width:640px){.items{grid-template-columns:1fr}}@media print{.wrap>h1{display:block!important}.controls,.feedback,.answer{display:none!important}.items{grid-template-columns:1fr 1fr}.print-space{display:block;height:12mm;border-bottom:1px solid #888}.item input{border:0;border-bottom:1px solid #555}.item{break-inside:avoid}body.print-key .wrap>h1,body.print-key .wrap>p,body.print-key #questions{display:none!important}body.print-key #answer-key{display:block!important}#answer-key ol{columns:2;column-gap:12mm}#answer-key li{break-inside:avoid;margin-bottom:5mm}}</style><style>.public-candidate-notice{max-width:880px;margin:0 auto 12px;padding:8px 12px;border-left:4px solid #32688e;background:#eef5fa;color:#17354b;font:14px/1.5 sans-serif}@media print{.public-candidate-notice{display:none}}@media screen and (max-width:600px){.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}}</style></head><body><aside class="public-candidate-notice">公開試用：題目持續補充與檢查，作圖、實作與理由請另行完成。</aside><main class="wrap"><p><a href="https://shezi.org.tw/#resources">回學習資源中心</a></p><h1>五年級｜小數四捨五入與生活概數</h1><p>第 19 單元練習：四捨五入與小數概數。</p><section class="panel controls"><label for="unit">單元 </label><select id="unit"><option value="01">第 1 單元</option><option value="02">第 2 單元</option><option value="03">第 3 單元</option><option value="04">第 4 單元</option><option value="05">第 5 單元：因數、公因數與最大公因數（57題候選）</option><option value="06">第 6 單元：倍數、公倍數與最小公倍數（48題候選）</option><option value="07">第 7 單元：約分擴分與異分母比較（54題候選）</option><option value="08">第 8 單元：通分與異分母加減（44題候選）</option><option value="09">第 9 單元：整數乘分數的意義（27題候選）</option><option value="10">第 10 單元：分數乘分數與約分策略（37題候選）</option><option value="11">第 11 單元：整數相除的分數商意義（43題候選）</option><option value="12">第 12 單元：分數除以整數的意義與計算（38題候選）</option><option value="13">第 13 單元：乘以0.1、0.01與小數乘法意義（44題候選）</option><option value="14">第 14 單元：小數乘法直式與乘積大小（20題候選）</option><option value="15">第 15 單元：整數小數除以整數與小數商（53題候選）</option><option value="16">第 16 單元：除不盡取概數與指定真分數對應小數（21題候選）</option><option value="17">第 17 單元：比率與百分率（36題候選）</option><option value="18">第 18 單元：折與成（18題候選）</option><option value="19" selected>第 19 單元：小數四捨五入與生活概數（24題候選）</option><option value="20">第 20 單元：公畝、公頃與平方公里（18題候選）</option><option value="21">第 21 單元：公噸與公斤換算應用（24題候選）</option><option value="22">第 22 單元：立方公尺實測、量感與估測（16題候選）</option><option value="23">第 23 單元：容量容積與液體體積（16題候選）</option><option value="24">第 24 單元：不規則物體體積的操作（16題候選）</option><option value="25">第 25 單元：分數小數時間的乘除應用（32題候選）</option><option value="26">第 26 單元：三角形內角和、邊長關係與推理（14題候選）</option><option value="27">第 27 單元：四邊形性質與簡單推理（16題候選）</option><option value="28">第 28 單元：三角形面積切割重組與公式（12題候選）</option><option value="29">第 29 單元：平行四邊形梯形面積重組與公式（12題候選）</option><option value="30">第 30 單元：扇形圓心角與幾分之幾圓（12題候選）</option><option value="31">第 31 單元：指定半徑圓心角扇形作圖（12題候選）</option><option value="32">第 32 單元：線對稱觀察與操作（8題候選）</option><option value="33">第 33 單元：線對稱製圖與簡單推理（12題候選）</option><option value="34">第 34 單元：正長方體體積（12題候選）</option><option value="35">第 35 單元：正長方體表面積（不背公式）（12題候選）</option><option value="36">第 36 單元：面與面平行垂直的實作觀察（10題候選）</option><option value="37">第 37 單元：球與柱體錐體的操作辨認（12題候選）</option><option value="38">第 38 單元：柱錐構成要素與展開實作（12題候選）</option><option value="39">第 39 單元：分配律與乘除混合規律（12題候選）</option><option value="40">第 40 單元：生活折線圖製作與使用時機（12題候選）</option><option value="41">第 41 單元：全年綜合複習與必要操作確認（25題候選）</option></select><p>24 題練習候選；同一編號會重現相同順序。請寫出指定小數位數。</p><label>練習編號 <input id="seed" type="number" min="1" max="2147483646" value="1"></label> <button id="new" type="button">產生新練習單</button> <button id="render" type="button">依編號重新產生</button> <button id="check" type="button">批改已作答</button> <button id="answers" type="button">顯示或隱藏參考答案</button> <button id="print" type="button">列印練習</button> <button id="print-key" type="button">列印參考答案</button><p id="summary" role="status"></p></section><div id="questions" class="items"></div><section id="answer-key" hidden><h1>五年級第19單元｜參考答案</h1><p id="key-seed"></p><ol id="key-list"></ol></section><section class="panel mastery-panel"><h2>精熟測驗候選</h2><p>10 題，限時 5 分鐘；答對至少 9 題達本次數值門檻。請寫出指定小數位數。重新作答不是新的首次測量；重新整理不保留紀錄。</p><button id="mastery-start" type="button">開始測驗</button> <span id="mastery-timer" role="status"></span> <ol id="mastery-items"></ol><button id="mastery-submit" type="button" disabled>提交測驗</button><p id="mastery-result" role="status"></p></section></main><script>const DATA=[{"id":"C01","origin":"來源題","sourceReference":"C01","kind":"round","places":1,"expected":"2.5","prompt":"虛構長度記錄2.463公尺，為方便登記用四捨五入保留1位小數。寫「約」及單位，指出要看哪一位、是否進位及進位後各位。","answer":"約2.5公尺"},{"id":"C02","origin":"來源題","sourceReference":"C02","kind":"division","places":2,"expected":"0.43","prompt":"3公升材料平分7瓶，直式算到保留位後一位，四捨五入保留2位小數；記每瓶約多少並說為何不能用精確等號。","answer":"每瓶約0.43公升"},{"id":"G01","origin":"來源題","sourceReference":"G01","kind":"round","places":2,"expected":"5.72","prompt":"先圈要保留的位，再看右邊一位；0至4留下、5至9向保留位加1：虛構長度記錄5.718公尺，為方便登記用四捨五入保留2位小數。寫「約」及單位，指出要看哪一位、是否進位及進位後各位。","answer":"約5.72公尺"},{"id":"G02","origin":"來源題","sourceReference":"G02","kind":"division","places":2,"expected":"0.67","prompt":"先圈要保留的位，再看右邊一位；0至4留下、5至9向保留位加1：4公升材料平分6瓶，直式算到保留位後一位，四捨五入保留2位小數；記每瓶約多少並說為何不能用精確等號。","answer":"每瓶約0.67公升"},{"id":"A01","origin":"來源題","sourceReference":"A01","kind":"round","places":1,"expected":"7.0","prompt":"虛構長度記錄6.952公尺，為方便登記用四捨五入保留1位小數。寫「約」及單位，指出要看哪一位、是否進位及進位後各位。","answer":"約7.0公尺"},{"id":"A02","origin":"來源題","sourceReference":"A02","kind":"division","places":2,"expected":"1.14","prompt":"8公升材料平分7瓶，直式算到保留位後一位，四捨五入保留2位小數；記每瓶約多少並說為何不能用精確等號。","answer":"每瓶約1.14公升"},{"id":"B01","origin":"來源題","sourceReference":"B01","kind":"round","places":2,"expected":"8.00","prompt":"虛構長度記錄7.998公尺，為方便登記用四捨五入保留2位小數。寫「約」及單位，指出要看哪一位、是否進位及進位後各位。若進位連續穿過9，逐欄保留交換紀錄，不只抄最後數。","answer":"約8.00公尺"},{"id":"B02","origin":"來源題","sourceReference":"B02","kind":"division","places":1,"expected":"1.8","prompt":"11公升材料平分6瓶，直式算到保留位後一位，四捨五入保留1位小數；記每瓶約多少並說為何不能用精確等號。","answer":"每瓶約1.8公升"},{"id":"V01","origin":"來源題","sourceReference":"V01","kind":"round","places":2,"expected":"0.05","prompt":"虛構長度記錄0.045公尺，為方便登記用四捨五入保留2位小數。寫「約」及單位，指出要看哪一位、是否進位及進位後各位。","answer":"約0.05公尺"},{"id":"V02","origin":"來源題","sourceReference":"V02","kind":"division","places":2,"expected":"1.44","prompt":"13公升材料平分9瓶，直式算到保留位後一位，四捨五入保留2位小數；記每瓶約多少並說為何不能用精確等號。","answer":"每瓶約1.44公升"},{"id":"X01","origin":"來源題","sourceReference":"X01","kind":"round","places":1,"expected":"10.0","prompt":"虛構長度記錄10.049公尺，為方便登記用四捨五入保留1位小數。寫「約」及單位，指出要看哪一位、是否進位及進位後各位。","answer":"約10.0公尺"},{"id":"X02","origin":"來源題","sourceReference":"X02","kind":"division","places":2,"expected":"2.83","prompt":"17公升材料平分6瓶，直式算到保留位後一位，四捨五入保留2位小數；記每瓶約多少並說為何不能用精確等號。","answer":"每瓶約2.83公升"},{"id":"ADAPTED-ROUND-01","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"3.146","places":1,"expected":"3.1","prompt":"記錄長度3.146公尺，四捨五入保留1位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約3.1公尺。"},{"id":"ADAPTED-ROUND-02","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"7.257","places":1,"expected":"7.3","prompt":"記錄長度7.257公尺，四捨五入保留1位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約7.3公尺。"},{"id":"ADAPTED-ROUND-03","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"9.985","places":2,"expected":"9.99","prompt":"記錄長度9.985公尺，四捨五入保留2位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約9.99公尺。"},{"id":"ADAPTED-ROUND-04","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"0.064","places":2,"expected":"0.06","prompt":"記錄長度0.064公尺，四捨五入保留2位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約0.06公尺。"},{"id":"ADAPTED-ROUND-05","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"5.995","places":2,"expected":"6.00","prompt":"記錄長度5.995公尺，四捨五入保留2位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約6.00公尺。"},{"id":"ADAPTED-ROUND-06","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"12.349","places":1,"expected":"12.3","prompt":"記錄長度12.349公尺，四捨五入保留1位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約12.3公尺。"},{"id":"ADAPTED-ROUND-07","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"4.444","places":2,"expected":"4.44","prompt":"記錄長度4.444公尺，四捨五入保留2位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約4.44公尺。"},{"id":"ADAPTED-ROUND-08","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"8.765","places":2,"expected":"8.77","prompt":"記錄長度8.765公尺，四捨五入保留2位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約8.77公尺。"},{"id":"ADAPTED-ROUND-09","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"2.099","places":1,"expected":"2.1","prompt":"記錄長度2.099公尺，四捨五入保留1位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約2.1公尺。"},{"id":"ADAPTED-ROUND-10","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"14.151","places":1,"expected":"14.2","prompt":"記錄長度14.151公尺，四捨五入保留1位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約14.2公尺。"},{"id":"ADAPTED-ROUND-11","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"0.005","places":2,"expected":"0.01","prompt":"記錄長度0.005公尺，四捨五入保留2位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約0.01公尺。"},{"id":"ADAPTED-ROUND-12","origin":"依來源概念改編候選","sourceReference":"C01","kind":"round","value":"6.876","places":2,"expected":"6.88","prompt":"記錄長度6.876公尺，四捨五入保留2位小數。寫出約多少公尺，並說明要看哪一位及是否進位。","answer":"約6.88公尺。"}];
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let shown=[],renderedSeed=1;
+const routes={'01':'g5-u01-full-sheet-draft-20261112.html','02':'g5-u02-sheet-draft-20261112.html','03':'g5-u03-sheet-draft-20261113.html','04':'g5-u04-sheet-draft-20261113.html','05':'g5-u05-sheet-draft-20261119.html','06':'g5-u06-sheet-draft-20261119.html','07':'g5-u07-sheet-draft-20261120.html','08':'g5-u08-sheet-draft-20261120.html','09':'g5-u09-sheet-draft-20261120.html','10':'g5-u10-sheet-draft-20261120.html','11':'g5-u11-sheet-draft-20261120.html','12':'g5-u12-sheet-draft-20261120.html','13':'g5-u13-sheet-draft-20261120.html','14':'g5-u14-sheet-draft-20261120.html','15':'g5-u15-sheet-draft-20261120.html','16':'g5-u16-sheet-draft-20261123.html','17':'g5-u17-sheet-draft-20261130.html','18':'g5-u18-sheet-draft-20261130.html'};
+function generate(){let n=Number($('#seed').value);if(!Number.isInteger(n)||n<1||n>2147483646){$('#summary').textContent='請輸入 1 到 2147483646 的整數。';return}renderedSeed=n;shown=DATA.slice();for(let i=shown.length-1;i>0;i--){n=(Math.imul(n,1664525)+1013904223)>>>0;let j=n%(i+1);[shown[i],shown[j]]=[shown[j],shown[i]]}$('#questions').innerHTML=shown.map((q,i)=>'<article class="item"><strong>第 '+(i+1)+' 題</strong><p>'+esc(q.prompt)+'</p><label>約 <input inputmode="decimal" aria-label="第 '+(i+1)+' 題概數"> '+(q.kind==='round'?'公尺':'公升')+'</label><div class="print-space"></div><p class="feedback" aria-live="polite"></p><p class="answer" hidden>參考答案：'+esc(q.answer)+'</p></article>').join('');$('#summary').textContent='';}
+$('#unit').onchange=()=>{if(routes[$('#unit').value])location.href=routes[$('#unit').value]};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);generate()};$('#render').onclick=generate;
+$('#check').onclick=()=>{let done=0,correct=0;document.querySelectorAll('.item').forEach((el,i)=>{let s=el.querySelector('input').value.normalize('NFKC').trim();if(!s){el.querySelector('.feedback').textContent='';return}done++;let q=shown[i],m=s.match(/^(\d+)\.(\d+)$/),ok=!!m&&m[2].length===q.places&&Number(s)===Number(q.expected);if(ok)correct++;el.querySelector('.feedback').textContent=ok?'數值與保留位數正確':'請檢查四捨五入結果及保留位數。'});$('#summary').textContent='已作答 '+done+' 題，數值與位數正確 '+correct+' 題；直式與理由請另外核對。'};
+$('#answers').onclick=()=>{let a=[...document.querySelectorAll('.answer')],show=a.some(x=>x.hidden);a.forEach(x=>x.hidden=!show)};$('#print').onclick=()=>window.print();$('#print-key').onclick=()=>{if(!shown.length)return;$('#key-seed').textContent='練習編號 '+renderedSeed;$('#key-list').innerHTML=shown.map(q=>'<li>'+esc(q.answer)+'</li>').join('');document.body.classList.add('print-key');window.print()};window.addEventListener('afterprint',()=>document.body.classList.remove('print-key'));generate();
+</script><script>const MASTERY=[{"id":"MA-G5-19-01","value":"1.234","places":1,"expected":"1.2","unit":"公尺","prompt":"長度1.234公尺，四捨五入保留1位小數，約是多少公尺？"},{"id":"MA-G5-19-02","value":"2.765","places":2,"expected":"2.77","unit":"公尺","prompt":"長度2.765公尺，四捨五入保留2位小數，約是多少公尺？"},{"id":"MA-G5-19-03","value":"3.455","places":1,"expected":"3.5","unit":"公尺","prompt":"長度3.455公尺，四捨五入保留1位小數，約是多少公尺？"},{"id":"MA-G5-19-04","value":"4.994","places":2,"expected":"4.99","unit":"公尺","prompt":"長度4.994公尺，四捨五入保留2位小數，約是多少公尺？"},{"id":"MA-G5-19-05","value":"5.035","places":2,"expected":"5.04","unit":"公尺","prompt":"長度5.035公尺，四捨五入保留2位小數，約是多少公尺？"},{"id":"MA-G5-19-06","value":"8.146","places":1,"expected":"8.1","unit":"公尺","prompt":"長度8.146公尺，四捨五入保留1位小數，約是多少公尺？"},{"id":"MA-G5-19-07","value":"6.785","places":2,"expected":"6.79","unit":"公尺","prompt":"長度6.785公尺，四捨五入保留2位小數，約是多少公尺？"},{"id":"MA-G5-19-08","value":"9.952","places":1,"expected":"10.0","unit":"公尺","prompt":"長度9.952公尺，四捨五入保留1位小數，約是多少公尺？"},{"id":"MA-G5-19-09","value":"11.995","places":2,"expected":"12.00","unit":"公尺","prompt":"長度11.995公尺，四捨五入保留2位小數，約是多少公尺？"},{"id":"MA-G5-19-10","value":"0.234","places":2,"expected":"0.23","unit":"公尺","prompt":"長度0.234公尺，四捨五入保留2位小數，約是多少公尺？"}];
+'use strict';
+(()=>{
+ const $=s=>document.querySelector(s),begin=$('#mastery-start'),submit=$('#mastery-submit'),area=$('#mastery-items'),status=$('#mastery-result'),clock=$('#mastery-timer');
+ let deadline=0,timer=null,locked=false;
+ const num=(value,q)=>{let s=value.normalize('NFKC').trim(),m=s.match(/^(\d+)(?:\.(\d+))?$/);if(!m||(q.places!==undefined&&(m[2]||'').length!==q.places))return NaN;return Number(s)};
+ function unit(q){return q.unit||(q.kind==='ratio'?'%':'張')}
+ function finish(expired=false){if(locked||!deadline)return;locked=true;clearInterval(timer);let count=0;for(const [i,input] of [...area.querySelectorAll('input')].entries()){const value=num(input.value,MASTERY[i]),ok=Number.isFinite(value)&&Math.abs(value-MASTERY[i].expected)<1e-9;if(ok)count++;input.disabled=true;input.closest('label').nextElementSibling.textContent=ok?'正確':'參考答案：'+MASTERY[i].expected+unit(MASTERY[i]);}submit.disabled=true;begin.disabled=false;deadline=0;clock.textContent=expired?'時間到':'已提交';status.textContent=`${expired?'時間到，':''}10 題中數值答對 ${count} 題。${count>=9?'達到本次數值門檻。':'可複習後再試。'}題目為候選；作答紀錄不會保存。`;}
+ function tick(){let seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));clock.textContent='剩餘 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(!seconds)finish(true)}
+ begin.onclick=()=>{if(deadline)return;locked=false;status.textContent='';area.innerHTML=MASTERY.map((q,i)=>'<li><p>'+q.prompt+'</p><label>答案 <input type="text" inputmode="decimal" aria-label="第 '+(i+1)+' 題答案"> '+unit(q)+'</label><span class="mastery-feedback"></span></li>').join('');deadline=Date.now()+300000;begin.disabled=true;submit.disabled=false;tick();timer=setInterval(tick,1000)};
+ submit.onclick=()=>finish(false);
+})();
+</script><style>@media print{.mastery-panel{display:none!important}}</style><!-- G5_U20_ROUTE_20261201 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='20')location.href='g5-u20-sheet-draft-20261201.html'});</script><!-- G5_U21_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='21')location.href='g5-u21-sheet-draft-20261202.html'});</script><!-- G5_U22_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='22')location.href='g5-u22-sheet-draft-20261202.html'});</script><!-- G5_U23_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='23')location.href='g5-u23-sheet-draft-20261202.html'});</script><!-- G5_U24_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='24')location.href='g5-u24-sheet-draft-20261202.html'});</script><!-- G5_U25_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='25')location.href='g5-u25-sheet-draft-20261203.html'});</script><!-- G5_U26_U30_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=26&&n<=30)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U31_U40_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=31&&n<=40)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U41_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='41')location.href='g5-u41-sheet-draft-20261203.html'});</script></body></html>

@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六年級第9單元審查稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}</style><style>.public-candidate-notice{max-width:880px;margin:0 auto 12px;padding:8px 12px;border-left:4px solid #32688e;background:#eef5fa;color:#17354b;font:14px/1.5 sans-serif}@media print{.public-candidate-notice{display:none}}@media screen and (max-width:600px){.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}}</style></head><body><aside class="public-candidate-notice">公開試用：題目持續補充與檢查，作圖、實作與理由請另行完成。</aside><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="https://shezi.org.tw/#resources">回學習入口</a>　｜　六年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元</option><option value="02">第 2 單元</option><option value="03">第 3 單元</option><option value="04">第 4 單元</option><option value="05">第 5 單元：整數除以分數的意義（30題候選）</option><option value="06">第 6 單元：分數除法與應用（42題候選）</option><option value="07">第 7 單元：整數除以小數的意義（26題候選）</option><option value="08">第 8 單元：小數除以小數與直式位值（42題候選）</option><option value="09" selected>第 9 單元：整分小數混合四則與計算規律（44題候選）</option><option value="10">第 10 單元：二三步驟生活應用與概數（20題候選）</option><option value="11">第 11 單元：比與比值的意義（44題候選）</option><option value="12">第 12 單元：相等的比與兩種倍數關係（20題候選）</option><option value="13">第 13 單元：比的應用（20題候選）</option><option value="14">第 14 單元：等速與距離速度時間（42題候選）</option><option value="15">第 15 單元：速度單位的大到小換算（20題候選）</option><option value="16">第 16 單元：不同時間區段的平均速度（32題候選）</option><option value="17">第 17 單元：基準量比較量與交換基準（15題候選）</option><option value="18">第 18 單元：初步加法乘法計數原理（15題候選）</option><option value="19">第 19 單元：情境數量關係與列式解題（不強制併式）（12題候選）</option><option value="20">第 20 單元：放大縮小與對應邊角（12題候選）</option><option value="21">第 21 單元：比例尺意義與地圖長度（12題候選）</option><option value="22">第 22 單元：兩張地圖的比例尺關係（12題候選）</option><option value="23">第 23 單元：圓周率與圓周長（12題候選）</option><option value="24">第 24 單元：圓面積的分割說明與應用（12題候選）</option><option value="25">第 25 單元：扇形弧長面積的直接問題（18題候選）</option><option value="26">第 26 單元：柱體底面積乘高與兩形體體積（12題候選）</option><option value="27">第 27 單元：限定底面的柱體表面積（不複合）（12題候選）</option><option value="28">第 28 單元：具體情境與數量模式的觀察推理（12題候選）</option><option value="29">第 29 單元：文字與符號表示數量關係（非抽象演算）（12題候選）</option><option value="30">第 30 單元：生活圓形圖報讀說明（12題候選）</option><option value="31">第 31 單元：百格圓形圖製作（12題候選）</option><option value="32">第 32 單元：由統計資料說明可能性（非古典機率）（12題候選）</option><option value="33">第 33 單元：全年綜合複習與必要操作確認（12題候選）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 44 題；切換或重新產生會清除作答。</p><strong>公開試用／審查中：24 題來源候選及 20 題改編變式，不是完整單元或精熟。</strong><p>目前僅涵蓋部分分步、估算與括號規律題型；算式、單位及理由待真人確認。</p></section><div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p><p>精熟尚未製作，候選題與來源仍待檢查。</p></section></main><script>const SOURCE=[{"id":"C01","facet":"plan","values":["5","7/5","1/2","3"],"steps":["7","13/2","13/6"],"prompt":"虛構材料有5卷，每卷7/5公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式，不要求併式。","answer":"總長7公尺，剩13/2公尺，每份13/6公尺；依序乘、減、除共3步，量與所求對應。"},{"id":"C02","facet":"fraction_decimal","values":["18/5","2/3","2/5"],"steps":["12/5","6"],"prompt":"虛構原液3.6公升，取總量的2/3，再以每標準份0.4公升計含幾標準份？以分數與小數等值表示協助計算，先分清原量、比率及標準份量，不評餘數。","answer":"取出18/5×2/3＝12/5公升；12/5÷2/5＝6標準份。小數可改等值分數，約分只在乘除的因數中，不能跨加減號。"},{"id":"G01","facet":"plan","values":["6","3/2","3/5","4"],"steps":["9","42/5","21/10"],"prompt":"先圈各量與所求，以圖指出每一步用哪兩量及為何，成人可討論步驟：虛構材料有6卷，每卷3/2公尺，先預留3/5公尺，其餘平均分4份。先以圖或步驟說量關係，再求每份長；可分步列式，不要求併式。","answer":"總長9公尺，剩42/5公尺，每份21/10公尺；依序乘、減、除共3步，量與所求對應。"},{"id":"G02","facet":"fraction_decimal","values":["21/5","2/3","1/2"],"steps":["14/5","28/5"],"prompt":"先圈各量與所求，以圖指出每一步用哪兩量及為何，成人可討論步驟：虛構原液4.2公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，先分清原量、比率及標準份量，不評餘數。","answer":"取出21/5×2/3＝14/5公升；14/5÷1/2＝28/5標準份。小數可改等值分數，約分只在乘除的因數中，不能跨加減號。"},{"id":"A01","facet":"plan","values":["7","8/5","7/10","3"],"steps":["56/5","21/2","7/2"],"prompt":"虛構材料有7卷，每卷8/5公尺，先預留7/10公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式，不要求併式。","answer":"總長56/5公尺，剩21/2公尺，每份7/2公尺；依序乘、減、除共3步，量與所求對應。"},{"id":"A02","facet":"fraction_decimal","values":["24/5","2/3","3/5"],"steps":["16/5","16/3"],"prompt":"虛構原液4.8公升，取總量的2/3，再以每標準份0.6公升計含幾標準份？以分數與小數等值表示協助計算，先分清原量、比率及標準份量，不評餘數。","answer":"取出24/5×2/3＝16/5公升；16/5÷3/5＝16/3標準份。小數可改等值分數，約分只在乘除的因數中，不能跨加減號。"},{"id":"B01","facet":"plan","values":["8","17/10","4/5","4"],"steps":["68/5","64/5","16/5"],"prompt":"虛構材料有8卷，每卷17/10公尺，先預留4/5公尺，其餘平均分4份。先以圖或步驟說量關係，再求每份長；可分步列式，不要求併式。換一種合法等值分數／小數表示核同量，不改故事條件。","answer":"總長68/5公尺，剩64/5公尺，每份16/5公尺；依序乘、減、除共3步，量與所求對應。"},{"id":"B02","facet":"fraction_decimal","values":["27/5","2/3","7/10"],"steps":["18/5","36/7"],"prompt":"虛構原液5.4公升，取總量的2/3，再以每標準份0.7公升計含幾標準份？以分數與小數等值表示協助計算，先分清原量、比率及標準份量，不評餘數。換一種合法等值分數／小數表示核同量，不改故事條件。","answer":"取出27/5×2/3＝18/5公升；18/5÷7/10＝36/7標準份。小數可改等值分數，約分只在乘除的因數中，不能跨加減號。"},{"id":"V01","facet":"plan","values":["9","9/5","9/10","3"],"steps":["81/5","153/10","51/10"],"prompt":"虛構材料有9卷，每卷9/5公尺，先預留9/10公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式，不要求併式。先估最後量的大致範圍，再用另一條合理計算路徑核對，原猜測照記。","answer":"總長81/5公尺，剩153/10公尺，每份51/10公尺；依序乘、減、除共3步，量與所求對應。"},{"id":"V02","facet":"fraction_decimal","values":["6","2/3","4/5"],"steps":["4","5"],"prompt":"虛構原液6.0公升，取總量的2/3，再以每標準份0.8公升計含幾標準份？以分數與小數等值表示協助計算，先分清原量、比率及標準份量，不評餘數。先估最後量的大致範圍，再用另一條合理計算路徑核對，原猜測照記。","answer":"取出6×2/3＝4公升；4÷4/5＝5標準份。小數可改等值分數，約分只在乘除的因數中，不能跨加減號。"},{"id":"X01","facet":"plan","values":["12","21/10","6/5","4"],"steps":["126/5","24","6"],"prompt":"虛構材料有12卷，每卷21/10公尺，先預留6/5公尺，其餘平均分4份。先以圖或步驟說量關係，再求每份長；可分步列式，不要求併式。","answer":"總長126/5公尺，剩24公尺，每份6公尺；依序乘、減、除共3步，量與所求對應。"},{"id":"X02","facet":"fraction_decimal","values":["39/5","2/3","11/10"],"steps":["26/5","52/11"],"prompt":"虛構原液7.8公升，取總量的2/3，再以每標準份1.1公升計含幾標準份？以分數與小數等值表示協助計算，先分清原量、比率及標準份量，不評餘數。","answer":"取出39/5×2/3＝26/5公升；26/5÷11/10＝52/11標準份。小數可改等值分數，約分只在乘除的因數中，不能跨加減號。"},{"id":"ADAPTED-P01","facet":"plan","values":["15","3/2","1/2","3"],"steps":["45/2","22","22/3"],"prompt":"虛構材料有15卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長45/2公尺，剩22公尺，每份22/3公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-P02","facet":"plan","values":["16","3/2","1/2","3"],"steps":["24","47/2","47/6"],"prompt":"虛構材料有16卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長24公尺，剩47/2公尺，每份47/6公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-P03","facet":"plan","values":["17","3/2","1/2","3"],"steps":["51/2","25","25/3"],"prompt":"虛構材料有17卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長51/2公尺，剩25公尺，每份25/3公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-P04","facet":"plan","values":["18","3/2","1/2","3"],"steps":["27","53/2","53/6"],"prompt":"虛構材料有18卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長27公尺，剩53/2公尺，每份53/6公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-P05","facet":"plan","values":["19","3/2","1/2","3"],"steps":["57/2","28","28/3"],"prompt":"虛構材料有19卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長57/2公尺，剩28公尺，每份28/3公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-P06","facet":"plan","values":["20","3/2","1/2","3"],"steps":["30","59/2","59/6"],"prompt":"虛構材料有20卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長30公尺，剩59/2公尺，每份59/6公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-P07","facet":"plan","values":["21","3/2","1/2","3"],"steps":["63/2","31","31/3"],"prompt":"虛構材料有21卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長63/2公尺，剩31公尺，每份31/3公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-P08","facet":"plan","values":["22","3/2","1/2","3"],"steps":["33","65/2","65/6"],"prompt":"虛構材料有22卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長33公尺，剩65/2公尺，每份65/6公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-P09","facet":"plan","values":["23","3/2","1/2","3"],"steps":["69/2","34","34/3"],"prompt":"虛構材料有23卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長69/2公尺，剩34公尺，每份34/3公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-P10","facet":"plan","values":["24","3/2","1/2","3"],"steps":["36","71/2","71/6"],"prompt":"虛構材料有24卷，每卷3/2公尺，先預留1/2公尺，其餘平均分3份。先以圖或步驟說量關係，再求每份長；可分步列式。","answer":"總長36公尺，剩71/2公尺，每份71/6公尺。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-D01","facet":"fraction_decimal","values":["36/5","2/3","1/2"],"steps":["24/5","48/5"],"prompt":"虛構原液7.2公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出24/5公升，共48/5標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-D02","facet":"fraction_decimal","values":["39/5","2/3","1/2"],"steps":["26/5","52/5"],"prompt":"虛構原液7.8公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出26/5公升，共52/5標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-D03","facet":"fraction_decimal","values":["42/5","2/3","1/2"],"steps":["28/5","56/5"],"prompt":"虛構原液8.4公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出28/5公升，共56/5標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-D04","facet":"fraction_decimal","values":["9","2/3","1/2"],"steps":["6","12"],"prompt":"虛構原液9.0公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出6公升，共12標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-D05","facet":"fraction_decimal","values":["48/5","2/3","1/2"],"steps":["32/5","64/5"],"prompt":"虛構原液9.6公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出32/5公升，共64/5標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-D06","facet":"fraction_decimal","values":["51/5","2/3","1/2"],"steps":["34/5","68/5"],"prompt":"虛構原液10.2公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出34/5公升，共68/5標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-D07","facet":"fraction_decimal","values":["54/5","2/3","1/2"],"steps":["36/5","72/5"],"prompt":"虛構原液10.8公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出36/5公升，共72/5標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-D08","facet":"fraction_decimal","values":["57/5","2/3","1/2"],"steps":["38/5","76/5"],"prompt":"虛構原液11.4公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出38/5公升，共76/5標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-D09","facet":"fraction_decimal","values":["12","2/3","1/2"],"steps":["8","16"],"prompt":"虛構原液12.0公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出8公升，共16標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-D10","facet":"fraction_decimal","values":["63/5","2/3","1/2"],"steps":["42/5","84/5"],"prompt":"虛構原液12.6公升，取總量的2/3，再以每標準份0.5公升計含幾標準份？以分數與小數等值表示協助計算，不評餘數。","answer":"取出42/5公升，共84/5標準份。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"C04","facet":"law","values":["9/2","3/4","3"],"steps":["6","18","2"],"prompt":"一批虛構材料9/2公升，每標準份3/4公升，做3批同樣量，共相當於幾份？先列情境分步式，再用「除以數等於乘倒數」改寫並約分。核對9/2÷3/4×3與9/2÷（3/4×3）是否等量，說括號如何改所求。","answer":"每批6份，共18份；9/2×4/3×3等價。錯改除以整個乘積會得2份，與18不同；情境意義不同不能任意搬括號或倒數。"},{"id":"G04","facet":"law","values":["28/5","4/5","4"],"steps":["7","28","7/4"],"prompt":"先圈各量與所求，以圖指出每一步用哪兩量及為何，成人可討論步驟：一批虛構材料28/5公升，每標準份4/5公升，做4批同樣量，共相當於幾份？先列情境分步式，再用「除以數等於乘倒數」改寫並約分。核對28/5÷4/5×4與28/5÷（4/5×4）是否等量，說括號如何改所求。","answer":"每批7份，共28份；28/5×5/4×4等價。錯改除以整個乘積會得7/4份，與28不同；情境意義不同不能任意搬括號或倒數。"},{"id":"A04","facet":"law","values":["63/10","9/10","5"],"steps":["7","35","7/5"],"prompt":"一批虛構材料63/10公升，每標準份9/10公升，做5批同樣量，共相當於幾份？先列情境分步式，再用「除以數等於乘倒數」改寫並約分。核對63/10÷9/10×5與63/10÷（9/10×5）是否等量，說括號如何改所求。","answer":"每批7份，共35份；63/10×10/9×5等價。錯改除以整個乘積會得7/5份，與35不同；情境意義不同不能任意搬括號或倒數。"},{"id":"B04","facet":"law","values":["36/5","6/5","3"],"steps":["6","18","2"],"prompt":"一批虛構材料36/5公升，每標準份6/5公升，做3批同樣量，共相當於幾份？先列情境分步式，再用「除以數等於乘倒數」改寫並約分。核對36/5÷6/5×3與36/5÷（6/5×3）是否等量，說括號如何改所求。換一種合法等值分數／小數表示核同量，不改故事條件。","answer":"每批6份，共18份；36/5×5/6×3等價。錯改除以整個乘積會得2份，與18不同；情境意義不同不能任意搬括號或倒數。"},{"id":"V04","facet":"law","values":["42/5","7/5","4"],"steps":["6","24","3/2"],"prompt":"一批虛構材料42/5公升，每標準份7/5公升，做4批同樣量，共相當於幾份？先列情境分步式，再用「除以數等於乘倒數」改寫並約分。核對42/5÷7/5×4與42/5÷（7/5×4）是否等量，說括號如何改所求。先估最後量的大致範圍，再用另一條合理計算路徑核對，原猜測照記。","answer":"每批6份，共24份；42/5×5/7×4等價。錯改除以整個乘積會得3/2份，與24不同；情境意義不同不能任意搬括號或倒數。"},{"id":"X04","facet":"law","values":["56/5","7/5","4"],"steps":["8","32","2"],"prompt":"一批虛構材料56/5公升，每標準份7/5公升，做4批同樣量，共相當於幾份？先列情境分步式，再用「除以數等於乘倒數」改寫並約分。核對56/5÷7/5×4與56/5÷（7/5×4）是否等量，說括號如何改所求。","answer":"每批8份，共32份；56/5×5/7×4等價。錯改除以整個乘積會得2份，與32不同；情境意義不同不能任意搬括號或倒數。"},{"id":"C03","facet":"estimate","values":["4","247/10","500"],"steps":["20","80","420","494/5","2006/5"],"prompt":"虛構採買4件，每件24.7元，付500元。先將單價四捨五入到整十元估找回，再算精確找回。保留兩條路徑、約及元，說為何估值不能當實際應找金額。","answer":"單價約20元，估總价約80元、估找回約420元；精確總價494/5元，找回2006/5元。先取概數與最後求精確不同。"},{"id":"G03","facet":"estimate","values":["5","347/10","600"],"steps":["30","150","450","347/2","853/2"],"prompt":"先圈各量與所求，以圖指出每一步用哪兩量及為何，成人可討論步驟：虛構採買5件，每件34.7元，付600元。先將單價四捨五入到整十元估找回，再算精確找回。保留兩條路徑、約及元，說為何估值不能當實際應找金額。","answer":"單價約30元，估總价約150元、估找回約450元；精確總價347/2元，找回853/2元。先取概數與最後求精確不同。"},{"id":"A03","facet":"estimate","values":["6","447/10","700"],"steps":["40","240","460","1341/5","2159/5"],"prompt":"虛構採買6件，每件44.7元，付700元。先將單價四捨五入到整十元估找回，再算精確找回。保留兩條路徑、約及元，說為何估值不能當實際應找金額。","answer":"單價約40元，估總价約240元、估找回約460元；精確總價1341/5元，找回2159/5元。先取概數與最後求精確不同。"},{"id":"B03","facet":"estimate","values":["7","547/10","800"],"steps":["50","350","450","3829/10","4171/10"],"prompt":"虛構採買7件，每件54.7元，付800元。先將單價四捨五入到整十元估找回，再算精確找回。保留兩條路徑、約及元，說為何估值不能當實際應找金額。換一種合法等值分數／小數表示核同量，不改故事條件。","answer":"單價約50元，估總价約350元、估找回約450元；精確總價3829/10元，找回4171/10元。先取概數與最後求精確不同。"},{"id":"V03","facet":"estimate","values":["8","647/10","900"],"steps":["60","480","420","2588/5","1912/5"],"prompt":"虛構採買8件，每件64.7元，付900元。先將單價四捨五入到整十元估找回，再算精確找回。保留兩條路徑、約及元，說為何估值不能當實際應找金額。先估最後量的大致範圍，再用另一條合理計算路徑核對，原猜測照記。","answer":"單價約60元，估總价約480元、估找回約420元；精確總價2588/5元，找回1912/5元。先取概數與最後求精確不同。"},{"id":"X03","facet":"estimate","values":["11","947/10","1200"],"steps":["90","990","210","10417/10","1583/10"],"prompt":"虛構採買11件，每件94.7元，付1200元。先將單價四捨五入到整十元估找回，再算精確找回。保留兩條路徑、約及元，說為何估值不能當實際應找金額。","answer":"單價約90元，估總价約990元、估找回約210元；精確總價10417/10元，找回1583/10元。先取概數與最後求精確不同。"}];
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(items,seed){let a=items.slice(),s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}function fraction(value){let s=String(value).normalize('NFKC').trim(),m=s.match(/^(\d{1,10})(?:又|\s+)(\d{1,10})\s*\/\s*(\d{1,10})$/);if(m){let w=BigInt(m[1]),n=BigInt(m[2]),d=BigInt(m[3]);return d===0n||n>=d?null:[w*d+n,d]}m=s.match(/^(\d{1,10})\s*\/\s*(\d{1,10})$/);if(m)return BigInt(m[2])===0n?null:[BigInt(m[1]),BigInt(m[2])];m=s.match(/^(\d{1,10})(?:\.(\d{1,6}))?$/);if(!m)return null;let d=10n**BigInt(m[2]?.length||0);return[BigInt(m[1])*d+BigInt(m[2]||0),d]}function same(input,expected){let a=fraction(input),b=fraction(expected);return a!==null&&b!==null&&a[0]*b[1]===b[0]*a[1]}
+function question(q,i){let labels=q.facet==='plan'?['全部材料（公尺）','預留後剩下（公尺）','每份（公尺）']:q.facet==='law'?['每批標準份數','全部標準份數','改括號後的份數']:q.facet==='estimate'?['單價概數（元）','估計總價（元）','估計找回（元）','精確總價（元）','精確找回（元）']:['取出量（公升）','標準份數'];return '<article class="item" data-id="'+esc(q.id)+'"><strong>'+(i+1)+'. </strong>'+(q.origin?'<span class="note">'+esc(q.origin)+'</span>':'')+'<p>'+esc(q.prompt)+'</p>'+labels.map((label,j)=>'<label>'+label+' <input class="step" data-index="'+j+'" type="text"></label>').join(' ')+' <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>記錄圖、算式、單位及理由 <textarea aria-label="記錄圖、算式、單位及理由"></textarea></label><p class="note">可輸入整數、分數、帶分數或精確有限小數；網頁核對各步數值，圖、算式、單位與理由請成人確認。</p><div class="answer" hidden>參考答案：'+esc(q.answer)+'</div></article>'}
+function render(items,n){let sheet=$('#sheet'),pages=[];for(let start=0;start<items.length;start+=30)pages.push('<section class="page"><div class="page-head"><h2>第 9 單元：整分小數混合四則與計算規律</h2><span>練習編號 '+esc(n)+'　｜　'+items.length+' 題候選</span></div><div class="question-list">'+items.slice(start,start+30).map((q,i)=>question(q,start+i)).join('')+'</div></section>');sheet.innerHTML=pages.join('')+'<section class="page key" id="key" hidden><h2>家長參考答案</h2>'+items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'</p>').join('')+'</section>';sheet.querySelectorAll('article').forEach((card,i)=>{let q=items[i],f=card.querySelector('.feedback'),fields=[...card.querySelectorAll('article > label input')];fields.forEach(x=>x.oninput=()=>f.textContent='');card.querySelector('.check').onclick=()=>{if(fields.some(x=>!x.value.trim())){f.textContent='請先填寫所有步驟的數值。';return}let ok=fields.length===q.steps.length&&fields.every((x,j)=>same(x.value,q.steps[j]));f.textContent=ok?'各步數值等值；圖、算式、單位及理由請成人確認。':'請再檢查每一步對應的量與數值。'}});toggle()}
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let key=$('#key');if(key)key.hidden=!$('#showKey').checked}$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;$('#unit').onchange=()=>{let u=$('#unit').value;if(u==='08')location.href='g6-u08-sheet-draft-20261120.html';else if(u==='07')location.href='g6-u07-sheet-draft-20261120.html';else if(u==='06')location.href='g6-u06-sheet-draft-20261119.html';else if(['01','02','03','04','05'].includes(u))location.href='g6-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':u==='05'?'-sheet-draft-20261119.html':'-sheet-draft-20261113.html')};$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){alert('請輸入 1 至 2147483646 的練習編號。');return}$('#summary').textContent='';render(shuffle(SOURCE,n),n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(card=>{if([...card.querySelectorAll('article > label input,article > label textarea')].some(x=>x.value.trim())){n++;card.querySelector('.check').click()}});$('#summary').textContent='已處理 '+n+' 題填寫或紀錄；算式、單位及理由請成人確認。'};$('#show').click();
+</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="10")location.href="g6-u10-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="11")location.href="g6-u11-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="12")location.href="g6-u12-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="13")location.href="g6-u13-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="14")location.href="g6-u14-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="15")location.href="g6-u15-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="16")location.href="g6-u16-sheet-draft-20261123.html"});</script><!-- G6_U17_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='17')location.href='g6-u17-sheet-draft-20261203.html'});</script><!-- G6_U18_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='18')location.href='g6-u18-sheet-draft-20261203.html'});</script><!-- G6_U19_U33_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=19&&n<=33)location.href='g6-u'+n+'-sheet-draft-20261203.html'});</script></body></html>

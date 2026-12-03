@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五年級第7單元審查稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}.fraction-strip{display:flex;width:720px;max-width:none;margin:8px 0}.fraction-strip .part{flex:1 1 0;min-width:0;min-height:44px;font:inherit}.fraction-strip .part[aria-pressed="true"]{background:var(--accent);color:var(--bg)}.fraction-strip .part:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}article.item details{max-width:100%;overflow-x:auto}</style><style>.public-candidate-notice{max-width:880px;margin:0 auto 12px;padding:8px 12px;border-left:4px solid #32688e;background:#eef5fa;color:#17354b;font:14px/1.5 sans-serif}@media print{.public-candidate-notice{display:none}}@media screen and (max-width:600px){.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}}</style></head><body><aside class="public-candidate-notice">公開試用：題目持續補充與檢查，作圖、實作與理由請另行完成。</aside><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="https://shezi.org.tw/#resources">回學習入口</a>　｜　五年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元</option><option value="02">第 2 單元</option><option value="03">第 3 單元</option><option value="04">第 4 單元</option><option value="05">第 5 單元：因數、公因數與最大公因數（57題候選）</option><option value="06">第 6 單元：倍數、公倍數與最小公倍數（48題候選）</option><option value="07" selected>第 7 單元：約分擴分與異分母比較（54題候選）</option><option value="08">第 8 單元：通分與異分母加減（44題候選）</option><option value="09">第 9 單元：整數乘分數的意義（27題候選）</option><option value="10">第 10 單元：分數乘分數與約分策略（37題候選）</option><option value="11">第 11 單元：整數相除的分數商意義（43題候選）</option><option value="12">第 12 單元：分數除以整數的意義與計算（38題候選）</option><option value="13">第 13 單元：乘以0.1、0.01與小數乘法意義（44題候選）</option><option value="14">第 14 單元：小數乘法直式與乘積大小（20題候選）</option><option value="15">第 15 單元：整數小數除以整數與小數商（53題候選）</option><option value="16">第 16 單元：除不盡取概數與指定真分數對應小數（21題候選）</option><option value="17">第 17 單元：比率與百分率（36題候選）</option><option value="18">第 18 單元：折與成（18題候選）</option><option value="19">第 19 單元：小數四捨五入與生活概數（24題候選）</option><option value="20">第 20 單元：公畝、公頃與平方公里（18題候選）</option><option value="21">第 21 單元：公噸與公斤換算應用（24題候選）</option><option value="22">第 22 單元：立方公尺實測、量感與估測（16題候選）</option><option value="23">第 23 單元：容量容積與液體體積（16題候選）</option><option value="24">第 24 單元：不規則物體體積的操作（16題候選）</option><option value="25">第 25 單元：分數小數時間的乘除應用（32題候選）</option><option value="26">第 26 單元：三角形內角和、邊長關係與推理（14題候選）</option><option value="27">第 27 單元：四邊形性質與簡單推理（16題候選）</option><option value="28">第 28 單元：三角形面積切割重組與公式（12題候選）</option><option value="29">第 29 單元：平行四邊形梯形面積重組與公式（12題候選）</option><option value="30">第 30 單元：扇形圓心角與幾分之幾圓（12題候選）</option><option value="31">第 31 單元：指定半徑圓心角扇形作圖（12題候選）</option><option value="32">第 32 單元：線對稱觀察與操作（8題候選）</option><option value="33">第 33 單元：線對稱製圖與簡單推理（12題候選）</option><option value="34">第 34 單元：正長方體體積（12題候選）</option><option value="35">第 35 單元：正長方體表面積（不背公式）（12題候選）</option><option value="36">第 36 單元：面與面平行垂直的實作觀察（10題候選）</option><option value="37">第 37 單元：球與柱體錐體的操作辨認（12題候選）</option><option value="38">第 38 單元：柱錐構成要素與展開實作（12題候選）</option><option value="39">第 39 單元：分配律與乘除混合規律（12題候選）</option><option value="40">第 40 單元：生活折線圖製作與使用時機（12題候選）</option><option value="41">第 41 單元：全年綜合複習與必要操作確認（25題候選）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 54 題；切換或重新產生會清除作答。</p><strong>公開試用／審查中：24 題來源候選及 30 題改編變式，不是完整單元或精熟。</strong><p>共同分母可使用正的公倍數；真實紙帶、題意與理由尚待真人確認。</p></section><div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p><p>精熟尚未製作，候選題與來源仍待檢查。</p></section></main><script>const SOURCE=[{"id":"C01","facet":"reduce","prompt":"將8/12約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"2/3；分子分母同除4","a":8,"b":12,"factor":4,"resultNum":2,"resultDen":3},{"id":"C02","facet":"expand","prompt":"將1/4擴成分母12的分數；記每份再分幾份，說明分子變化。","answer":"3/12；分子分母同乘3","a":1,"b":4,"factor":3,"resultNum":3,"resultDen":12},{"id":"C03","facet":"compare","prompt":"比較1/2與2/5；選共同分母，寫等值分數、關係及理由。","answer":"1/2＞2/5；通成5/10與4/10","a":1,"b":2,"c":2,"d":5,"common":10,"relation":"＞"},{"id":"C04","facet":"model","prompt":"用同長紙帶代表相同的1。自行等分塗出1/3與1/6，疊合比較；再用通分核對，保留作品。","answer":"1/3＞1/6；通成2/6與1/6","a":1,"b":3,"c":1,"d":6,"common":6,"relation":"＞"},{"id":"G01","facet":"reduce","prompt":"把10/15分子分母都分成5的整組，再寫約分；以相同整體說明等量。","answer":"2/3；分子分母同除5","a":10,"b":15,"factor":5,"resultNum":2,"resultDen":3},{"id":"G02","facet":"expand","prompt":"每個五分之一再等分4份；寫原來2份成為幾小份，完成2/5的擴分。","answer":"8/20；分子分母同乘4","a":2,"b":5,"factor":4,"resultNum":8,"resultDen":20},{"id":"G03","facet":"compare","prompt":"先列8與4的倍數，選第一個正共同項；把3/8與1/4寫成同單位並比較。","answer":"3/8＞1/4；通成3/8與2/8","a":3,"b":8,"c":1,"d":4,"common":8,"relation":"＞"},{"id":"G04","facet":"model","prompt":"用同長紙帶代表相同的1。自行等分塗出2/5與3/10，疊合比較；再用通分核對，保留作品。","answer":"2/5＞3/10；通成4/10與3/10","a":2,"b":5,"c":3,"d":10,"common":10,"relation":"＞"},{"id":"A01","facet":"reduce","prompt":"將16/24約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"2/3；分子分母同除8","a":16,"b":24,"factor":8,"resultNum":2,"resultDen":3},{"id":"A02","facet":"expand","prompt":"將3/7擴成分母14的分數；記每份再分幾份，說明分子變化。","answer":"6/14；分子分母同乘2","a":3,"b":7,"factor":2,"resultNum":6,"resultDen":14},{"id":"A03","facet":"compare","prompt":"比較4/9與5/6；選共同分母，寫等值分數、關係及理由。","answer":"4/9＜5/6；通成8/18與15/18","a":4,"b":9,"c":5,"d":6,"common":18,"relation":"＜"},{"id":"A04","facet":"model","prompt":"用同長紙帶代表相同的1。自行等分塗出5/8與1/2，疊合比較；再用通分核對，保留作品。","answer":"5/8＞1/2；通成5/8與4/8","a":5,"b":8,"c":1,"d":2,"common":8,"relation":"＞"},{"id":"B01","facet":"reduce","prompt":"作品把18/30分子除6、分母除3，成3/10。判斷是否等量，再用同一除數約成最簡分數。","answer":"3/5；分子分母同除6","a":18,"b":30,"factor":6,"resultNum":3,"resultDen":5},{"id":"B02","facet":"expand","prompt":"一位同學只把5/8分母乘3，寫5/24。保留原表示，寫真正擴分並說明分子如何改。","answer":"15/24；分子分母同乘3","a":5,"b":8,"factor":3,"resultNum":15,"resultDen":24},{"id":"B03","facet":"compare","prompt":"比較7/10與13/20；選共同分母，寫等值分數、關係及理由。","answer":"7/10＞13/20；通成14/20與13/20","a":7,"b":10,"c":13,"d":20,"common":20,"relation":"＞"},{"id":"B04","facet":"model","prompt":"用同長紙帶代表相同的1。自行等分塗出1/4與3/8，疊合比較；再用通分核對，保留作品。","answer":"1/4＜3/8；通成2/8與3/8","a":1,"b":4,"c":3,"d":8,"common":8,"relation":"＜"},{"id":"V01","facet":"reduce","prompt":"把20/28分別同除2及4；兩條路徑哪個已最簡？寫最後相同量。","answer":"5/7；分子分母同除4","a":20,"b":28,"factor":4,"resultNum":5,"resultDen":7},{"id":"V02","facet":"expand","prompt":"將4/9擴成分母27的分數；記每份再分幾份，說明分子變化。","answer":"12/27；分子分母同乘3","a":4,"b":9,"factor":3,"resultNum":12,"resultDen":27},{"id":"V03","facet":"compare","prompt":"比較7/12與8/18；選共同分母，寫等值分數、關係及理由。","answer":"7/12＞8/18；通成21/36與16/36","a":7,"b":12,"c":8,"d":18,"common":36,"relation":"＞"},{"id":"V04","facet":"model","prompt":"用同長紙帶代表相同的1。自行等分塗出3/5與7/10，疊合比較；再用通分核對，保留作品。","answer":"3/5＜7/10；通成6/10與7/10","a":3,"b":5,"c":7,"d":10,"common":10,"relation":"＜"},{"id":"X01","facet":"reduce","prompt":"活動卡有30/42部分塗色。約到最簡，以原整體說明份數改變但塗色量不變。","answer":"5/7；分子分母同除6","a":30,"b":42,"factor":6,"resultNum":5,"resultDen":7},{"id":"X02","facet":"expand","prompt":"圖的五個十二分之一需改成二十四分之一作共同單位，寫份數並說每份如何細分。","answer":"10/24；分子分母同乘2","a":5,"b":12,"factor":2,"resultNum":10,"resultDen":24},{"id":"X03","facet":"compare","prompt":"甲完成11/15本、乙完成14/20本，兩本同量。選允許的共同分母比較完成量，記等值表示。","answer":"11/15＞14/20；通成44/60與42/60","a":11,"b":15,"c":14,"d":20,"common":60,"relation":"＞"},{"id":"X04","facet":"model","prompt":"用同長紙帶代表相同的1。自行等分塗出5/6與7/9，疊合比較；再用通分核對，保留作品。","answer":"5/6＞7/9；通成15/18與14/18","a":5,"b":6,"c":7,"d":9,"common":18,"relation":"＞"},{"id":"ADAPTED-01","facet":"reduce","a":3,"b":6,"factor":3,"resultNum":1,"resultDen":2,"prompt":"將3/6約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"1/2；分子分母同除3","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-02","facet":"reduce","a":5,"b":15,"factor":5,"resultNum":1,"resultDen":3,"prompt":"將5/15約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"1/3；分子分母同除5","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-03","facet":"reduce","a":8,"b":18,"factor":2,"resultNum":4,"resultDen":9,"prompt":"將8/18約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"4/9；分子分母同除2","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-04","facet":"reduce","a":9,"b":12,"factor":3,"resultNum":3,"resultDen":4,"prompt":"將9/12約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"3/4；分子分母同除3","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-05","facet":"reduce","a":6,"b":15,"factor":3,"resultNum":2,"resultDen":5,"prompt":"將6/15約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"2/5；分子分母同除3","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-06","facet":"reduce","a":12,"b":20,"factor":4,"resultNum":3,"resultDen":5,"prompt":"將12/20約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"3/5；分子分母同除4","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-07","facet":"reduce","a":8,"b":10,"factor":2,"resultNum":4,"resultDen":5,"prompt":"將8/10約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"4/5；分子分母同除2","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-08","facet":"reduce","a":9,"b":21,"factor":3,"resultNum":3,"resultDen":7,"prompt":"將9/21約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"3/7；分子分母同除3","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-09","facet":"reduce","a":8,"b":14,"factor":2,"resultNum":4,"resultDen":7,"prompt":"將8/14約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"4/7；分子分母同除2","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-10","facet":"reduce","a":15,"b":24,"factor":3,"resultNum":5,"resultDen":8,"prompt":"將15/24約成最簡分數；列同除的數，說明原量為何沒有變。","answer":"5/8；分子分母同除3","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-11","facet":"expand","a":1,"b":2,"factor":2,"resultNum":2,"resultDen":4,"prompt":"將1/2擴成分母4的分數；記每份再分幾份，說明分子變化。","answer":"2/4；分子分母同乘2","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-12","facet":"expand","a":1,"b":3,"factor":4,"resultNum":4,"resultDen":12,"prompt":"將1/3擴成分母12的分數；記每份再分幾份，說明分子變化。","answer":"4/12；分子分母同乘4","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-13","facet":"expand","a":2,"b":3,"factor":3,"resultNum":6,"resultDen":9,"prompt":"將2/3擴成分母9的分數；記每份再分幾份，說明分子變化。","answer":"6/9；分子分母同乘3","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-14","facet":"expand","a":1,"b":4,"factor":5,"resultNum":5,"resultDen":20,"prompt":"將1/4擴成分母20的分數；記每份再分幾份，說明分子變化。","answer":"5/20；分子分母同乘5","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-15","facet":"expand","a":3,"b":4,"factor":2,"resultNum":6,"resultDen":8,"prompt":"將3/4擴成分母8的分數；記每份再分幾份，說明分子變化。","answer":"6/8；分子分母同乘2","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-16","facet":"expand","a":2,"b":5,"factor":3,"resultNum":6,"resultDen":15,"prompt":"將2/5擴成分母15的分數；記每份再分幾份，說明分子變化。","answer":"6/15；分子分母同乘3","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-17","facet":"expand","a":3,"b":5,"factor":3,"resultNum":9,"resultDen":15,"prompt":"將3/5擴成分母15的分數；記每份再分幾份，說明分子變化。","answer":"9/15；分子分母同乘3","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-18","facet":"expand","a":1,"b":6,"factor":4,"resultNum":4,"resultDen":24,"prompt":"將1/6擴成分母24的分數；記每份再分幾份，說明分子變化。","answer":"4/24；分子分母同乘4","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-19","facet":"expand","a":5,"b":6,"factor":2,"resultNum":10,"resultDen":12,"prompt":"將5/6擴成分母12的分數；記每份再分幾份，說明分子變化。","answer":"10/12；分子分母同乘2","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-20","facet":"expand","a":3,"b":7,"factor":4,"resultNum":12,"resultDen":28,"prompt":"將3/7擴成分母28的分數；記每份再分幾份，說明分子變化。","answer":"12/28；分子分母同乘4","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-21","facet":"compare","a":1,"b":2,"c":2,"d":4,"common":4,"relation":"＝","prompt":"比較1/2與2/4；選共同分母，寫等值分數、關係及理由。","answer":"1/2＝2/4；可通成2/4與2/4","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-22","facet":"compare","a":1,"b":3,"c":2,"d":6,"common":6,"relation":"＝","prompt":"比較1/3與2/6；選共同分母，寫等值分數、關係及理由。","answer":"1/3＝2/6；可通成2/6與2/6","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-23","facet":"compare","a":2,"b":3,"c":3,"d":6,"common":6,"relation":"＞","prompt":"比較2/3與3/6；選共同分母，寫等值分數、關係及理由。","answer":"2/3＞3/6；可通成4/6與3/6","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-24","facet":"compare","a":1,"b":4,"c":2,"d":8,"common":8,"relation":"＝","prompt":"比較1/4與2/8；選共同分母，寫等值分數、關係及理由。","answer":"1/4＝2/8；可通成2/8與2/8","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-25","facet":"compare","a":3,"b":4,"c":6,"d":8,"common":8,"relation":"＝","prompt":"比較3/4與6/8；選共同分母，寫等值分數、關係及理由。","answer":"3/4＝6/8；可通成6/8與6/8","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-26","facet":"compare","a":1,"b":2,"c":1,"d":3,"common":6,"relation":"＞","prompt":"比較1/2與1/3；選共同分母，寫等值分數、關係及理由。","answer":"1/2＞1/3；可通成3/6與2/6","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-27","facet":"compare","a":1,"b":3,"c":1,"d":2,"common":6,"relation":"＜","prompt":"比較1/3與1/2；選共同分母，寫等值分數、關係及理由。","answer":"1/3＜1/2；可通成2/6與3/6","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-28","facet":"compare","a":2,"b":5,"c":1,"d":2,"common":10,"relation":"＜","prompt":"比較2/5與1/2；選共同分母，寫等值分數、關係及理由。","answer":"2/5＜1/2；可通成4/10與5/10","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-29","facet":"compare","a":3,"b":8,"c":2,"d":4,"common":8,"relation":"＜","prompt":"比較3/8與2/4；選共同分母，寫等值分數、關係及理由。","answer":"3/8＜2/4；可通成3/8與4/8","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-30","facet":"compare","a":5,"b":6,"c":3,"d":4,"common":12,"relation":"＞","prompt":"比較5/6與3/4；選共同分母，寫等值分數、關係及理由。","answer":"5/6＞3/4；可通成10/12與9/12","origin":"來源題改編變式（待審）","sourceReference":"C03"}];
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(items,seed){let a=items.slice(),s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}function integer(x){let s=String(x).normalize('NFKC').trim();return /^\d{1,5}$/.test(s)?Number(s):NaN}
+function strips(q){return '<details class="controls"><summary>線上等長紙帶標記（不取代實物）</summary><p>兩條紙帶代表相同的1；點格子標記，再點取消。</p>'+[q.b,q.d].map((den,j)=>'<div class="fraction-strip" role="group" aria-label="第 '+(j+1)+' 條紙帶，'+den+' 等分">'+Array.from({length:den},(_,i)=>'<button type="button" class="part" aria-label="第 '+(j+1)+' 條第 '+(i+1)+' 格" aria-pressed="false">'+(i+1)+'</button>').join('')+'</div>').join('')+'<p class="strip-state" data-marked="0" role="status">已標記 0 格。</p></details>'}function question(q,i){let compare=['compare','model'].includes(q.facet),fields=compare?'<label>共同分母 <input class="den" type="text" inputmode="numeric"></label> <label>第一個分子 <input class="n1" type="text" inputmode="numeric"></label> <label>第二個分子 <input class="n2" type="text" inputmode="numeric"></label> <label>比較符號 <select class="relation"><option value="">請選擇</option><option>＜</option><option>＝</option><option>＞</option></select></label>':'<label>分子 <input class="n1" type="text" inputmode="numeric"></label> <label>分母 <input class="den" type="text" inputmode="numeric"></label> <label>分子分母同'+(q.facet==='reduce'?'除':'乘')+'幾 <input class="factor" type="text" inputmode="numeric"></label>';return '<article class="item" data-id="'+esc(q.id)+'"><strong>'+(i+1)+'. </strong>'+(q.origin?'<span class="note">'+esc(q.origin)+'</span>':'')+'<p>'+esc(q.prompt)+'</p>'+fields+(compare?strips(q):'')+' <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>記錄等量、紙帶操作與理由 <textarea aria-label="記錄等量、紙帶操作與理由"></textarea></label><p class="note">網頁核對指定分數及數字；真實紙帶、其他步驟與理由請成人確認。</p><div class="answer" hidden>參考答案：'+esc(q.answer)+'</div></article>'}
+function render(items,n){let sheet=$('#sheet');let pages=[];for(let start=0;start<items.length;start+=30)pages.push('<section class="page"><div class="page-head"><h2>第 7 單元：約分擴分與異分母比較</h2><span>練習編號 '+esc(n)+'　｜　'+items.length+' 題候選</span></div><div class="question-list">'+items.slice(start,start+30).map((q,i)=>question(q,start+i)).join('')+'</div></section>');sheet.innerHTML=pages.join('')+'<section class="page key" id="key" hidden><h2>家長參考答案</h2>'+items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'</p>').join('')+'</section>';sheet.querySelectorAll('article').forEach((card,i)=>{let q=items[i],f=card.querySelector('.feedback'),fields=[...card.querySelectorAll('article > label input,article > label select')];if(['compare','model'].includes(q.facet)){let state=card.querySelector('.strip-state');card.querySelectorAll('.part').forEach(t=>t.onclick=()=>{t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true');let n=card.querySelectorAll('.part[aria-pressed="true"]').length;state.dataset.marked=n?'1':'0';state.textContent='已標記 '+n+' 格。';f.textContent=''})}fields.forEach(x=>{x.oninput=()=>f.textContent='';x.onchange=()=>f.textContent=''});card.querySelector('.check').onclick=()=>{if(fields.some(x=>!x.value.trim())){f.textContent='請先填寫數字並選擇符號。';return}let get=s=>integer(card.querySelector(s).value),den=get('.den'),n1=get('.n1'),ok;if(['compare','model'].includes(q.facet)){let n2=get('.n2'),relation=q.a*q.d<q.c*q.b?'＜':q.a*q.d>q.c*q.b?'＞':'＝';ok=den>0&&den%q.b===0&&den%q.d===0&&n1*q.b===q.a*den&&n2*q.d===q.c*den&&card.querySelector('.relation').value===relation}else ok=den===q.resultDen&&n1===q.resultNum&&get('.factor')===q.factor;f.textContent=ok?'填寫數字與符號正確；紙帶、其他步驟與理由請成人確認。':'請再檢查分子、分母或符號。'}});toggle()}
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let key=$('#key');if(key)key.hidden=!$('#showKey').checked}$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;$('#unit').onchange=()=>{let u=$('#unit').value;if(u==='06')location.href='g5-u06-sheet-draft-20261119.html';else if(['01','02','03','04','05'].includes(u))location.href='g5-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':u==='05'?'-sheet-draft-20261119.html':'-sheet-draft-20261113.html')};$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){alert('請輸入 1 至 2147483646 的練習編號。');return}$('#summary').textContent='';render(shuffle(SOURCE,n),n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(card=>{if([...card.querySelectorAll('article > label input,article > label select,article > label textarea')].some(x=>x.value.trim())||card.querySelector('.strip-state')?.dataset.marked==='1'){n++;card.querySelector('.check').click()}});$('#summary').textContent='已處理 '+n+' 題填寫或紀錄；紙帶及理由請成人確認。'};$('#show').click();
+</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="08")location.href="g5-u08-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="09")location.href="g5-u09-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="10")location.href="g5-u10-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="11")location.href="g5-u11-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="12")location.href="g5-u12-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="13")location.href="g5-u13-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="14")location.href="g5-u14-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="15")location.href="g5-u15-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="16")location.href="g5-u16-sheet-draft-20261123.html"});</script><!-- G5_U17_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='17')location.href='g5-u17-sheet-draft-20261130.html'});</script><!-- G5_U18_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='18')location.href='g5-u18-sheet-draft-20261130.html'});</script><!-- G5_U19_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='19')location.href='g5-u19-sheet-draft-20261130.html'});</script><!-- G5_U20_ROUTE_20261201 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='20')location.href='g5-u20-sheet-draft-20261201.html'});</script><!-- G5_U21_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='21')location.href='g5-u21-sheet-draft-20261202.html'});</script><!-- G5_U22_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='22')location.href='g5-u22-sheet-draft-20261202.html'});</script><!-- G5_U23_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='23')location.href='g5-u23-sheet-draft-20261202.html'});</script><!-- G5_U24_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='24')location.href='g5-u24-sheet-draft-20261202.html'});</script><!-- G5_U25_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='25')location.href='g5-u25-sheet-draft-20261203.html'});</script><!-- G5_U26_U30_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=26&&n<=30)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U31_U40_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=31&&n<=40)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U41_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='41')location.href='g5-u41-sheet-draft-20261203.html'});</script></body></html>

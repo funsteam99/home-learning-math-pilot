@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六年級第3單元審查稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.roleflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4px;align-items:center}.roleflow textarea{min-height:4em}.feedback{font-weight:bold}@media(max-width:600px){.roleflow{grid-template-columns:1fr}}@media print{.controls{display:none!important}}.key[hidden]{display:none!important}
+article.item>label>input[type="text"],article.item>label>input:not([type]),article.question>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.local-print-notice{display:none}@media print{.local-print-notice{display:block;font-size:10pt}}
+</style><style>.public-candidate-notice{max-width:880px;margin:0 auto 12px;padding:8px 12px;border-left:4px solid #32688e;background:#eef5fa;color:#17354b;font:14px/1.5 sans-serif}@media print{.public-candidate-notice{display:none}}@media screen and (max-width:600px){.wrap,.panel,.row{min-width:0}.row{flex-wrap:wrap}.row select{min-width:0;max-width:100%;width:100%}}</style></head><body><aside class="public-candidate-notice">公開試用：題目持續補充與檢查，作圖、實作與理由請另行完成。</aside><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="https://shezi.org.tw/#resources">回學習入口</a>　｜　六年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；口讀、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元</option><option value="02">第 2 單元（4題候選）</option><option value="03" selected>第 3 單元：兩數最大公因數與最簡分數（4題候選）</option><option value="04">第 4 單元（候選）</option><option value="05">第 5 單元：整數除以分數的意義（30題候選）</option><option value="06">第 6 單元：分數除以分數與倒數公式（42題候選）</option><option value="07">第 7 單元：整數除以小數的意義（26題候選）</option><option value="08">第 8 單元：小數除以小數與直式位值（42題候選）</option><option value="09">第 9 單元：整分小數混合四則與計算規律（44題候選）</option><option value="10">第 10 單元：二三步驟生活應用與概數（20題候選）</option><option value="11">第 11 單元：比與比值的意義（44題候選）</option><option value="12">第 12 單元：相等的比與兩種倍數關係（20題候選）</option><option value="13">第 13 單元：比的應用（20題候選）</option><option value="14">第 14 單元：等速與距離速度時間（42題候選）</option><option value="15">第 15 單元：速度單位的大到小換算（20題候選）</option><option value="16">第 16 單元：不同時間區段的平均速度（32題候選）</option><option value="17">第 17 單元：基準量比較量與交換基準（15題候選）</option><option value="18">第 18 單元：初步加法乘法計數原理（15題候選）</option><option value="19">第 19 單元：情境數量關係與列式解題（不強制併式）（12題候選）</option><option value="20">第 20 單元：放大縮小與對應邊角（12題候選）</option><option value="21">第 21 單元：比例尺意義與地圖長度（12題候選）</option><option value="22">第 22 單元：兩張地圖的比例尺關係（12題候選）</option><option value="23">第 23 單元：圓周率與圓周長（12題候選）</option><option value="24">第 24 單元：圓面積的分割說明與應用（12題候選）</option><option value="25">第 25 單元：扇形弧長面積的直接問題（18題候選）</option><option value="26">第 26 單元：柱體底面積乘高與兩形體體積（12題候選）</option><option value="27">第 27 單元：限定底面的柱體表面積（不複合）（12題候選）</option><option value="28">第 28 單元：具體情境與數量模式的觀察推理（12題候選）</option><option value="29">第 29 單元：文字與符號表示數量關係（非抽象演算）（12題候選）</option><option value="30">第 30 單元：生活圓形圖報讀說明（12題候選）</option><option value="31">第 31 單元：百格圓形圖製作（12題候選）</option><option value="32">第 32 單元：由統計資料說明可能性（非古典機率）（12題候選）</option><option value="33">第 33 單元：全年綜合複習與必要操作確認（12題候選）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 4 題；切換或重新產生會清除作答。</p><strong>公開試用／審查中：4 題來源候選，部分題型重複，不是完整單元或精熟。</strong><p>步驟、圖形、方法及理由均須成人核對。 題意與答案尚待教育審查。</p></section><div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p><p>精熟尚未製作，候選題與來源仍待檢查。</p></section></main><script>const SOURCE=[{"id":"C01","skill_id":"TW-MATH-G6-GCD-01","version":"0.1.0","facet":"compute","prompt":"以質因數分解法求28與42的最大公因數，再以共同短除步核對；逐項指出哪些質因數在兩邊都出現、最多取幾次。不能把只在一邊的因數也乘入。","answer":"最大公因數14；共同質因數取兩邊各自重複次數較少者，或短除共同質除數相乘，乘回／公因數最大性另核。","explanation":"最大公因數能同時整除兩數；質因數共有重複次數取較少，互質指共同因數只有1。","parameters":{"gcd_pair":[28,42,14],"gcd_facet":"compute"},"expected":14},{"id":"C02","skill_id":"TW-MATH-G6-GCD-01","version":"0.1.0","facet":"reduce","prompt":"將42/56化成最簡分數。先以質因數或短除法找共同因數，記最大公因數，再寫分子分母同除的完整步；用結果兩數互質說為何已最簡。","answer":"最大公因數14；同除14得3/4，結果分子分母最大公因數1。","explanation":"最大公因數能同時整除兩數；質因數共有重複次數取較少，互質指共同因數只有1。","parameters":{"gcd_pair":[42,56,14],"gcd_facet":"reduce","reduced":[3,4]},"expected":14,"reduced":[3,4]},{"id":"C03","skill_id":"TW-MATH-G6-GCD-01","version":"0.1.0","facet":"coprime","prompt":"10與21是否互質？以全部共同質因數或短除資料支持。有人由「互質」推成「兩數各是質數」，核對此推論；不要只用奇偶。","answer":"最大公因數1，互質；互質是兩數關係，不表示各數都是質數，依各數因數另判。","explanation":"最大公因數能同時整除兩數；質因數共有重複次數取較少，互質指共同因數只有1。","parameters":{"gcd_pair":[10,21,1],"gcd_facet":"coprime"},"expected":1},{"id":"C04","skill_id":"TW-MATH-G6-GCD-01","version":"0.1.0","facet":"application","prompt":"虛構材料有甲30張、乙50張，要分成最多份相同材料包，全部用完。用圖或表分清「份數」與「每份各幾張」，選恰當共同因數並說為何是最多，不要只算總張數。","answer":"最多10份，每份甲3張、乙5張；10為能同除兩量的最大數，乘回核對。","explanation":"最大公因數能同時整除兩數；質因數共有重複次數取較少，互質指共同因數只有1。","parameters":{"gcd_pair":[30,50,10],"gcd_facet":"application","package_counts":[3,5]},"expected":10,"package_counts":[3,5]}],GRADE=6,TITLE="兩數最大公因數與最簡分數";
+'use strict';const data=SOURCE,grade=GRADE,$=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a,seed){a=a.slice();let s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function numericValue(x){return String(x.value).normalize('NFKC').trim()}
+function question(q,i){let extra='';if(grade===6&&q.facet==='reduce')extra='<label>最簡分子 <input class="numerator" inputmode="numeric"></label> <label>最簡分母 <input class="denominator" inputmode="numeric"></label>';if(grade===6&&q.facet==='coprime')extra='<label>兩數是否互質 <select class="coprime"><option value="">請選擇</option><option value="yes">是</option><option value="no">否</option></select></label>';if(grade===6&&q.facet==='application')extra='<label>每份甲的數量 <input class="each-a" inputmode="numeric"></label> <label>每份乙的數量 <input class="each-b" inputmode="numeric"></label>';let role=grade===5?'<div class="roleflow"><label>已知的量<textarea aria-label="已知的量"></textarea></label><span aria-hidden="true">→</span><label>中間量<textarea aria-label="中間量"></textarea></label><span aria-hidden="true">→</span><label>結果<textarea aria-label="結果"></textarea></label></div><p class="note">量角色圖內容與關係由成人核對。</p>':'';return '<article class="item" data-id="'+esc(q.id)+'"><strong>'+(i+1)+'. </strong><p>'+esc(q.prompt)+'</p><label>'+(grade===6?'最大公因數':grade===4&&q.facet==='partial'?'總積（額外核對）':'結果數字')+' <input class="numeric" inputmode="numeric"></label> '+extra+'<button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p>'+role+'<label>記錄算式、部分積或中間量、步驟與理由 <textarea class="steps"></textarea></label><p class="note">系統只檢查指定數字；圖、步驟、方法、單位與理由請成人核對。</p><div class="answer" hidden>參考答案：'+esc(q.answer)+'<br>說明：'+esc(q.explanation)+'</div></article>'}
+function render(items,n){let sheet=$('#sheet');sheet.innerHTML='<section class="page"><div class="page-head"><h2>第 3 單元：'+esc(TITLE)+'</h2><span>練習編號 '+esc(n)+'　｜　4 題來源候選</span></div><div class="question-list">'+items.map(question).join('')+'</div></section><section class="page key" id="key" hidden><h2>家長參考答案</h2>'+items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'；'+esc(q.explanation)+'</p>').join('')+'</section>';sheet.querySelectorAll('article').forEach((card,i)=>{let q=items[i],f=card.querySelector('.feedback'),num=card.querySelector('.numeric'),nr=card.querySelector('.numerator'),dr=card.querySelector('.denominator'),cp=card.querySelector('.coprime'),a=card.querySelector('.each-a'),b=card.querySelector('.each-b');card.querySelectorAll('input,select').forEach(x=>{x.oninput=()=>f.textContent='';x.onchange=()=>f.textContent=''});card.querySelector('.check').onclick=()=>{let ns=[num,nr,dr,a,b].filter(Boolean);if(ns.some(x=>!/^\d+$/.test(numericValue(x)))||(cp&&!cp.value)){f.textContent='請完成所有數字與選擇欄位。';return}let ok=Number(numericValue(num))===q.expected&&(!nr||Number(numericValue(nr))===q.reduced[0])&&(!dr||Number(numericValue(dr))===q.reduced[1])&&(!cp||(cp.value==='yes')===(q.expected===1))&&(!a||Number(numericValue(a))===q.package_counts[0])&&(!b||Number(numericValue(b))===q.package_counts[1]);f.textContent=ok?'填寫的數字正確；步驟、單位與理由請成人確認。':'請再檢查填寫。'}});toggle()}
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let k=$('#key');if(k)k.hidden=!$('#showKey').checked}$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;$('#unit').onchange=()=>{let x=$('#unit').value;if(x==='01'||x==='02')location.href='g'+grade+'-u'+x+(x==='01'?'-full-sheet-draft-20261112.html':'-sheet-draft-20261112.html');else if(x==='04')location.href='g'+grade+'-u04-sheet-draft-20261113.html'};$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){alert('請輸入 1 至 2147483646 的練習編號。');return}$('#summary').textContent='';render(shuffle(data,n),n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(el=>{if([...el.querySelectorAll('input,select,textarea')].some(x=>x.value.trim())){n++;el.querySelector('.check').click()}});$('#summary').textContent='已檢查 '+n+' 題有填寫的欄位；其餘要求仍請成人確認。'};$('#show').click();
+
+</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="05")location.href="g6-u05-sheet-draft-20261119.html";else if(this.value==="06")location.href="g6-u06-sheet-draft-20261119.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="07")location.href="g6-u07-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="08")location.href="g6-u08-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="09")location.href="g6-u09-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="10")location.href="g6-u10-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="11")location.href="g6-u11-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="12")location.href="g6-u12-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="13")location.href="g6-u13-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="14")location.href="g6-u14-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="15")location.href="g6-u15-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="16")location.href="g6-u16-sheet-draft-20261123.html"});</script><!-- G6_U17_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='17')location.href='g6-u17-sheet-draft-20261203.html'});</script><!-- G6_U18_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='18')location.href='g6-u18-sheet-draft-20261203.html'});</script><!-- G6_U19_U33_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=19&&n<=33)location.href='g6-u'+n+'-sheet-draft-20261203.html'});</script></body></html>
