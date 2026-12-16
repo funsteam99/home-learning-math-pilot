@@ -52,6 +52,15 @@ h1{font-size:clamp(37px,10vw,57px)}
 .row span{font-size:14px}
 }
 @media(max-width:370px){nav a:first-child{display:none}.trial{padding-inline:8%}}
+.trial{container-type:inline-size}
+#sum{font-size:min(17cqi,66px);display:grid;align-items:center;line-height:1.3}
+#sum.story{font:700 clamp(16px,8cqi,25px)/1.5 "Microsoft JhengHei",sans-serif;white-space:normal;min-height:max(40cqi,4.5em);text-wrap:balance}
+#sum:not(.story){min-height:max(40cqi,72px)}
+
+#score{display:block;font-size:14px;color:#2148bd;font-weight:bold}
+#cheer{position:fixed;inset:12% 0 auto;margin:auto;width:fit-content;max-width:90%;padding:10px 20px;background:#ffda63;color:#182c53;border:2px solid;border-radius:24px;font-weight:bold;z-index:10;pointer-events:none;text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-24px;width:10px;height:17px}
 </style>
 <header id="top"><a class="brand" href="#top"><span>＋</span>數學練習室</a><nav><a href="#try">試做一題</a><a href="#grades">選年級 ↓</a></nav></header>
 <main>
@@ -61,10 +70,10 @@ h1{font-size:clamp(37px,10vw,57px)}
 <a class="start" href="#grades">選年級開始練習 <span>↓</span></a></div>
 <div class="trial" id="try">
 <strong>暖身題</strong>
-<div id="sum"></div>
+<div id="sum" aria-live="polite"></div>
 <div class="answers"></div>
 <output id="result" aria-live="polite"></output>
-<button id="next">換一題 ↻</button>
+<span id="score"></span><button id="next">換一題 ↻</button>
 <svg aria-hidden="true" viewBox="0 0 170 300" fill="none" stroke="#182c53" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <path d="M51 145Q15 159 14 124m0 0-9-6m9 6 1-13m-1 13 9-9M118 151q38 15 36 42"/>
 <path fill="#ff8879" d="M50 56V23Q50 9 65 9h40q15 0 15 14v33"/>
@@ -91,32 +100,126 @@ h1{font-size:clamp(37px,10vw,57px)}
 </section>
 </main>
 <footer><span>網站空間由 <a style="text-decoration:underline" href="https://shezi.org.tw/">社子文教基金會</a> 提供</span><a href="#top">回到頂端 ↑</a></footer>
-<script>
-const questions=[
- ['8 + 5',13,'把 5 拆成 2 和 3，先算 8＋2。'],
- ['16 − 7',9,'先減 6 到 10，再減 1。'],
- ['4 × 6',24,'想想看，4 個 6 加起來是多少？'],
- ['36 ÷ 6',6,'想想看，6 乘多少會是 36？']
+<div id="cheer" role="status" hidden></div><script>
+const banks=[
+ ['+',[[8,5],[6,7],[9,4],[12,8],[15,6],[18,7],[24,9],[13,14],[27,16],[35,8],[46,17],[29,23],[38,25],[57,14],[48,32],
+ [7,5],[9,8],[14,9],[26,7],[37,15],[4,6],[11,8],[17,6],[23,19],[36,28]]],
+ ['−',[[16,7],[13,5],[11,4],[20,8],[24,6],[32,9],[28,15],[45,18],[51,23],[60,26],[72,35],[83,27],[90,42],[64,16],[95,38],
+ [12,7],[19,6],[30,12],[42,8],[56,29],[10,3],[18,9],[25,7],[40,16],[75,28]]],
+ ['×',[[4,6],[2,7],[3,5],[8,4],[9,3],[6,6],[7,8],[5,9],[3,7],[8,8],[9,6],[7,7],[4,5],[9,8],[6,7],
+ [2,6],[3,4],[5,8],[7,9],[4,4],[3,3],[5,6],[8,3],[7,4],[9,9]]],
+ ['÷',[[36,6],[12,3],[18,2],[24,4],[35,5],[42,7],[56,8],[63,9],[27,3],[40,8],[54,6],[32,4],[45,9],[49,7],[72,8],
+ [16,4],[21,7],[30,5],[48,6],[81,9],[10,2],[15,3],[28,7],[64,8],[36,4]]]
 ];
-const answers=document.querySelector('.answers'), result=document.querySelector('#result');
-let index=0;
+const stories={
+ '+':['有 A 張貼紙，又拿到 B 張。現在有幾張？','紅隊得 A 分，藍隊得 B 分。合計幾分？','車上有 A 人，又上來 B 人。現在有幾人？','上午讀 A 頁，下午再讀 B 頁。共讀幾頁？','存了 A 元，又存 B 元。共有幾元？'],
+ '−':['有 A 顆糖，送出 B 顆。剩幾顆？','有 A 隻鳥，飛走 B 隻。剩幾隻？','有 A 元，買筆花了 B 元。剩幾元？','拼圖共 A 片，拼好 B 片。還差幾片？','小宇跳 A 下，小安跳 B 下。小宇多跳幾下？'],
+ '×':['每盒 A 顆蛋，B 盒共幾顆？','每朵花有 A 片花瓣，B 朵共幾片？','每排 A 個座位，B 排共幾個？','每天摺 A 隻紙鶴，B 天共摺幾隻？','每張票 A 元，買 B 張共幾元？'],
+ '÷':['A 顆球平分給 B 人，每人幾顆？','A 朵花，每 B 朵綁一束。能綁幾束？','A 張卡平分給 B 人，每人幾張？','A 塊餅乾，每 B 塊裝一袋。能裝幾袋？','A 元平分給 B 人，每人幾元？']
+};
+const questions=banks.flatMap(([op,pairs])=>pairs.map(([a,b],i)=>{
+ const value={'+':a+b,'−':a-b,'×':a*b,'÷':a/b}[op];
+ const equation=a+' '+op+' '+b+' = '+value;
+ const story=i>=20;
+ const blank=i>=15&&!story;
+ const pos=blank?i%2:2;
+ const terms=[a,b,value], correct=terms[pos];
+ terms[pos]='?';
+ const prompt=story?stories[op][i-20].replace('A',a).replace('B',b):
+   terms[0]+' '+op+' '+terms[1]+' = '+terms[2];
+ const hint=blank?{
+   '+':'用總和減掉已知的加數。','−':pos?'用原來的數減掉剩下的數。':'把剩下的和減掉的加回去。',
+   '×':'用乘積除以已知的數。','÷':pos?'用被除數除以商。':'把商和除數乘起來。'
+ }[op]:{
+   '+':a%10+b>10&&a%10?'先加 '+(10-a%10)+' 湊成整十，再加剩下的。':'先把個位相加，再算十位。',
+   '−':b%10===0?'從 '+a+' 開始，每次減 10，減 '+(b/10)+' 次。':b>10?'先減 '+(b-b%10)+'，再減 '+b%10+'。':'從 '+a+' 往回數 '+b+' 下。',
+   '×':'把 '+b+' 個 '+a+' 加起來。','÷':'想想看，'+b+' 乘幾會是 '+a+'？'
+ }[op];
+ return {op,story,prompt,correct,hint,equation};
+}));
+function shuffle(list){
+ for(let i=list.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [list[i],list[j]]=[list[j],list[i]];
+ }
+ return list;
+}
+const key='math-warmup-v1';
+let deck=[],previous=-1;
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved && questions[saved.previous] && Array.isArray(saved.deck) &&
+    saved.deck.every(id=>Number.isInteger(id)&&questions[id])){
+   deck=saved.deck;
+   previous=saved.previous;
+ }
+}catch{}
+const answers=document.querySelector('.answers'),result=document.querySelector('#result'),sum=document.querySelector('#sum');
+const score=document.querySelector('#score'),cheer=document.querySelector('#cheer');
+let total=0,hideCheer;
+try{
+ const stored=Number(localStorage.getItem(key+'-score'));
+ if(Number.isSafeInteger(stored)&&stored>0)total=stored;
+}catch{}
+function updateScore(){
+ score.textContent='累積答對 '+total+' 題';
+}
+updateScore();
+function celebrate(){
+ clearTimeout(hideCheer);
+ cheer.hidden=false;
+ cheer.textContent='太棒了！已經答對 '+total+' 題！';
+ hideCheer=setTimeout(()=>{cheer.hidden=true},2600);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+ const layer=document.createElement('div');
+ layer.className='confetti';
+ layer.setAttribute('aria-hidden','true');
+ document.body.append(layer);
+ const colors=['#ffbe24','#2357db','#ff675c','#159875','#a65ade'];
+ for(let i=0;i<85;i++){
+  const piece=document.createElement('i');
+  piece.style.left=Math.random()*100+'%';
+  piece.style.background=colors[i%colors.length];
+  layer.append(piece);
+  piece.animate([
+   {transform:'translateY(0) rotate(0deg)'},
+   {transform:'translate('+((Math.random()-.5)*36)+'vw,110vh) rotate('+(360+Math.random()*900)+'deg)'}
+  ],{duration:1450+Math.random()*1100,delay:Math.random()*550,easing:'ease-in'});
+ }
+ setTimeout(()=>layer.remove(),3200);
+}
 function show(){
- const [expression,correct,hint]=questions[index];
- document.querySelector('#sum').textContent=expression+' = ?';
+ let counted=false;
+ if(!deck.length){
+  deck=shuffle(questions.map((_,id)=>id));
+  if(deck.at(-1)===previous) deck.unshift(deck.pop());
+ }
+ previous=deck.pop();
+ try{localStorage.setItem(key,JSON.stringify({deck,previous}))}catch{}
+ const {story,prompt,correct,hint,equation}=questions[previous];
+ sum.classList.toggle('story',story);
+ sum.textContent=prompt;
  result.textContent='選一個答案試試看';
  answers.replaceChildren();
- const start=correct-[1,0,2,1][index];
- for(let n=start;n<start+3;n++){
+ const wrong=shuffle([-10,-5,-3,-2,-1,1,2,3,5,10].map(d=>correct+d).filter(n=>n>0&&n<=99&&Math.abs(n-correct)<=Math.max(3,correct/2)));
+ for(const n of shuffle([correct,...wrong.slice(0,2)])){
   const button=document.createElement('button');
   button.textContent=n;
   button.onclick=()=>{
+   if(n===correct&&!counted){
+    counted=true;
+    total++;
+    updateScore();
+    try{localStorage.setItem(key+'-score',String(total))}catch{}
+    if(total%10===0)celebrate();
+   }
    for(const item of answers.children)item.setAttribute('aria-pressed',String(item===button));
-   result.textContent=n===correct?'答對了！'+expression+' = '+correct:hint;
+   result.textContent=n===correct?'答對了！'+equation:hint;
   };
   answers.append(button);
  }
 }
-document.querySelector('#next').onclick=()=>{index=(index+1)%questions.length;show()};
+document.querySelector('#next').onclick=show;
 show();
 </script>
 </html>
