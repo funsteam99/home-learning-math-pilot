@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小學數學練習室｜一到四年級單元練習</title>
+<style>
+*{box-sizing:border-box}
+body{overflow-x:clip;margin:0;background:#fffbef;color:#182c53;font:17px/1.7 "Microsoft JhengHei","PingFang TC",sans-serif}
+header,section,footer{width:min(1120px,89%);margin:auto}
+header,nav,.hero,.answers,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid #dcdaca}
+a{color:inherit;text-decoration:none;font-weight:700}
+.brand{font-size:22px;letter-spacing:1px}
+.brand span{display:inline-block;background:#234cce;color:#fffbee;transform:rotate(-9deg);padding:0 8px;border-radius:9px;margin-right:10px}
+nav{gap:32px;font-size:16px}
+nav a:hover,footer a:hover{color:#244fcf;text-decoration:underline}
+.hero{padding:clamp(65px,8vw,118px) 0;gap:6%}
+h1{font-size:clamp(44px,5.1vw,74px);line-height:1.24;margin:0;letter-spacing:-.035em}
+em{font-style:normal;color:#234cce;position:relative;display:inline-block}
+em:after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:10px;border-top:6px solid #ffbc32;border-radius:50%;transform:rotate(-2deg)}
+p{margin:28px 0;color:#465677;font-size:18px}
+.start{display:inline-flex;align-items:center;gap:36px;background:#234cce;color:#fffdf6;padding:13px 25px;border-radius:40px;font-size:19px}
+.start:hover{background:#15389c}
+.trial{position:relative;width:44%;margin-right:4%;background-color:#fffef8;background-image:linear-gradient(#b5cff34d 1px,transparent 1px),linear-gradient(90deg,#b5cff34d 1px,transparent 1px);background-size:26px 26px;border:2px solid;border-radius:8px;box-shadow:8px 9px #b1d9ff,10px 11px #182c53;transform:rotate(3deg);text-align:center;padding:43px 8% 19px}
+.trial:before{content:"";position:absolute;width:32%;height:38px;background:#ffcf55db;top:-19px;left:34%;transform:rotate(-7deg);clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+strong{letter-spacing:3px}
+#sum{font:bold clamp(42px,5vw,72px)/1.6 Georgia;color:#2148bd;white-space:nowrap}
+button{font:inherit;font-weight:bold;color:inherit;cursor:pointer}
+.answers button{width:29%;background:#fffbed;border:2px solid;border-radius:14px;box-shadow:0 3px #182c53;font-size:26px;padding:6px 0}
+.answers button:hover,.answers button[aria-pressed=true]{background:#ffda63}
+#result{display:block;min-height:32px;font-size:15px;margin-top:17px;font-weight:bold}
+#next{border:0;background:transparent;color:#234cce;text-decoration:underline;text-underline-offset:5px;font-size:15px;padding:8px}
+svg{position:absolute;width:37%;right:-12%;top:7%;transform:rotate(14deg);pointer-events:none}
+#grades{border-top:2px solid;display:grid;grid-template-columns:40% 1fr;padding:55px 0 80px}
+h2{font-size:36px;margin:0}
+#grades p{margin:8px 0 26px;font-size:16px}
+.row{padding:15px 8px;border-bottom:1px solid #c7ccd1;font-size:22px;gap:20px}
+.row:hover{background:#ffedac}
+.row b{font:italic bold 30px Georgia;color:#234cce}
+.row span{margin-left:auto;font-size:16px}
+footer{flex-wrap:wrap;gap:12px;border-top:1px solid #dcdaca;padding:25px 0;font-size:14px}
+@media(max-width:850px){
+.hero{flex-direction:column;align-items:flex-start;gap:65px}
+.trial{width:min(88%,450px);align-self:center;margin-right:8%;padding:38px 12% 16px}
+svg{width:32%;right:-8%}
+#grades{display:block;padding:34px 0}
+.brand{font-size:17px;letter-spacing:0}
+nav{font-size:14px;gap:12px}
+p{font-size:16px}
+h1{font-size:clamp(37px,10vw,57px)}
+.row{gap:12px;font-size:19px}
+.row span{font-size:14px}
+}
+@media(max-width:370px){nav a:first-child{display:none}.trial{padding-inline:8%}}
+</style>
+<header id="top"><a class="brand" href="#top"><span>＋</span>數學練習室</a><nav><a href="#try">試做一題</a><a href="#grades">選年級 ↓</a></nav></header>
+<main>
+<section class="hero">
+<div><h1>每天一點點，<br><em>數學</em>慢慢懂。</h1>
+<p>國小一到四年級，跟著課本進度選單元。<br>今天學到哪，就從哪裡開始練。</p>
+<a class="start" href="#grades">選年級開始練習 <span>↓</span></a></div>
+<div class="trial" id="try">
+<strong>暖身題</strong>
+<div id="sum"></div>
+<div class="answers"></div>
+<output id="result" aria-live="polite"></output>
+<button id="next">換一題 ↻</button>
+<svg aria-hidden="true" viewBox="0 0 170 300" fill="none" stroke="#182c53" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M51 145Q15 159 14 124m0 0-9-6m9 6 1-13m-1 13 9-9M118 151q38 15 36 42"/>
+<path fill="#ff8879" d="M50 56V23Q50 9 65 9h40q15 0 15 14v33"/>
+<path fill="#ffd348" d="M50 51h70v158l-35 73-35-73Z"/>
+<path fill="#ffae31" stroke="none" d="M102 54h16v154l-16 7Z"/>
+<path fill="#b4dfed" d="M46 43h78v25H46Z"/>
+<path d="M55 55h60M66 76v21m36-21v21M66 167v39m36-39v39"/>
+<path fill="#ffe1b8" d="M50 209l17 9 18-9 17 9 18-9-35 73Z"/>
+<path fill="#182c53" d="M74 259h22l-11 23Z"/>
+<path d="M70 118v6m28-6v6m-21 12q7 11 15 0" stroke-width="5"/>
+<path stroke="#f77b5e" stroke-width="7" d="M59 134h5m40 0h5"/>
+<path d="M135 63l13-11m-10 26 21-1M33 76l-12-9"/>
+</svg>
+</div>
+</section>
+<section id="grades">
+<div><h2>今天練哪個年級？</h2><p>先選年級，進入練習頁後再挑單元。</p></div>
+<div>
+<a class="row" href="index.html"><b>01</b>一年級<span>進入練習　→</span></a>
+<a class="row" href="g2-learning-u01-u04-v1.html"><b>02</b>二年級<span>進入練習　→</span></a>
+<a class="row" href="g3-trial.html"><b>03</b>三年級<span>進入練習　→</span></a>
+<a class="row" href="g4-u01-full-sheet-draft-20261112.html"><b>04</b>四年級<span>進入練習　→</span></a>
+</div>
+</section>
+</main>
+<footer><span>網站空間由 <a style="text-decoration:underline" href="https://shezi.org.tw/">社子文教基金會</a> 提供</span><a href="#top">回到頂端 ↑</a></footer>
+<script>
+const questions=[
+ ['8 + 5',13,'把 5 拆成 2 和 3，先算 8＋2。'],
+ ['16 − 7',9,'先減 6 到 10，再減 1。'],
+ ['4 × 6',24,'想想看，4 個 6 加起來是多少？'],
+ ['36 ÷ 6',6,'想想看，6 乘多少會是 36？']
+];
+const answers=document.querySelector('.answers'), result=document.querySelector('#result');
+let index=0;
+function show(){
+ const [expression,correct,hint]=questions[index];
+ document.querySelector('#sum').textContent=expression+' = ?';
+ result.textContent='選一個答案試試看';
+ answers.replaceChildren();
+ const start=correct-[1,0,2,1][index];
+ for(let n=start;n<start+3;n++){
+  const button=document.createElement('button');
+  button.textContent=n;
+  button.onclick=()=>{
+   for(const item of answers.children)item.setAttribute('aria-pressed',String(item===button));
+   result.textContent=n===correct?'答對了！'+expression+' = '+correct:hint;
+  };
+  answers.append(button);
+ }
+}
+document.querySelector('#next').onclick=()=>{index=(index+1)%questions.length;show()};
+show();
+</script>
+</html>
+
+
+
