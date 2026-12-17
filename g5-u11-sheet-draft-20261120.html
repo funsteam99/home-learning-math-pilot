@@ -1,0 +1,299 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五年級第11單元審查稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}</style><style id="keep-question-together">@media print{#sheet .question-list>article.item{page-break-inside:avoid;break-inside:avoid}#sheet .page-head{break-after:avoid}}</style></head><body><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="landing.html#grades">回年級選單</a>　｜　五年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元　十進位系統：大數至千兆與三位小數（練習 150 題、精熟 10 題）</option><option value="02">第 2 單元　乘除10與大數簡便計算（練習 150 題、精熟 10 題）</option><option value="03">第 3 單元　三步驟情境併式與分配律連結（練習 150 題、精熟 10 題）</option><option value="04">第 4 單元　平均的意義與應用（練習 150 題、精熟 10 題）</option><option value="05">第 5 單元　因數、公因數與最大公因數（不短除）（練習 150 題、精熟 10 題）</option><option value="06">第 6 單元　倍數、公倍數與最小公倍數（不短除）（練習 150 題、精熟 10 題）</option><option value="07">第 7 單元　約分擴分與異分母比較（練習 150 題、精熟 10 題）</option><option value="08">第 8 單元　通分與異分母加減（練習 150 題、精熟 10 題）</option><option value="09">第 9 單元　整數乘分數的意義（練習 150 題、精熟 10 題）</option><option value="10">第 10 單元　分數乘分數與約分策略（練習 150 題、精熟 10 題）</option><option value="11" selected>第 11 單元　整數相除的分數商意義（練習 150 題、精熟 10 題）</option><option value="12">第 12 單元　分數除以整數的意義與計算（練習 150 題、精熟 10 題）</option><option value="13">第 13 單元　乘以0.1、0.01與小數乘法意義（練習 150 題、精熟 10 題）</option><option value="14">第 14 單元　小數乘法直式與乘積大小（練習 150 題、精熟 10 題）</option><option value="15">第 15 單元　整數小數除以整數與小數商（練習 150 題、精熟 10 題）</option><option value="16">第 16 單元　除不盡取概數與指定真分數對應小數（練習 150 題、精熟 10 題）</option><option value="17">第 17 單元　比率與百分率（不大於100%）（練習 150 題、精熟 10 題）</option><option value="18">第 18 單元　折與成的生活應用（練習 150 題、精熟 10 題）</option><option value="19">第 19 單元　小數四捨五入與生活概數（練習 150 題、精熟 10 題）</option><option value="20">第 20 單元　公畝公頃平方公里與量感換算（練習 150 題、精熟 10 題）</option><option value="21">第 21 單元　公噸與公斤換算應用（練習 150 題、精熟 10 題）</option><option value="22">第 22 單元　立方公尺實測、量感與估測（練習 150 題、精熟 10 題）</option><option value="23">第 23 單元　容量容積與液體體積（練習 150 題、精熟 10 題）</option><option value="24">第 24 單元　不規則物體體積的操作（練習 150 題、精熟 10 題）</option><option value="25">第 25 單元　分數小數時間的乘除應用（練習 150 題、精熟 10 題）</option><option value="26">第 26 單元　三角形內角和、邊長關係與推理（練習 150 題、精熟 10 題）</option><option value="27">第 27 單元　四邊形性質與簡單推理（練習 150 題、精熟 10 題）</option><option value="28">第 28 單元　三角形面積切割重組與公式（練習 150 題、精熟 10 題）</option><option value="29">第 29 單元　平行四邊形梯形面積重組與公式（練習 150 題、精熟 10 題）</option><option value="30">第 30 單元　扇形圓心角與幾分之幾圓（練習 150 題、精熟 10 題）</option><option value="31">第 31 單元　指定半徑圓心角扇形作圖（練習 150 題、精熟 10 題）</option><option value="32">第 32 單元　線對稱觀察與操作（練習 150 題、精熟 10 題）</option><option value="33">第 33 單元　線對稱製圖與簡單推理（練習 150 題、精熟 10 題）</option><option value="34">第 34 單元　正長方體體積（練習 150 題、精熟 10 題）</option><option value="35">第 35 單元　正長方體表面積（不背公式）（練習 150 題、精熟 10 題）</option><option value="36">第 36 單元　面與面平行垂直的實作觀察（練習 150 題、精熟 10 題）</option><option value="37">第 37 單元　球與柱體錐體的操作辨認（練習 150 題、精熟 10 題）</option><option value="38">第 38 單元　柱錐構成要素與展開實作（練習 150 題、精熟 10 題）</option><option value="39">第 39 單元　分配律與乘除混合規律（練習 150 題、精熟 10 題）</option><option value="40">第 40 單元　生活折線圖製作與使用時機（練習 150 題、精熟 10 題）</option><option value="41">第 41 單元　全年綜合複習與必要操作確認（練習 150 題、精熟 10 題）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 150 題；切換或重新產生會清除作答。</p><strong>試用／審查中：23 題來源候選及 127 題同型改編變式，精熟練習另列，教學待審。</strong><p>原量可繼續分；分配示意不取代真實材料，除數角色、單位與理由須真人確認。</p></section><section id="mastery-local" class="page controls" aria-label="精熟練習">
+<h2>精熟練習（10 題）</h2>
+<p>限時 5 分鐘。只填數值。分數可寫成 3/4，帶分數請先化成假分數。算式與理由另寫在紙上。交卷或時間到後可查看解法。重新整理會清除作答。</p>
+<button type="button" id="mastery-start">開始精熟練習</button>
+<span id="mastery-timer" role="timer"></span>
+<ol id="mastery-items"></ol>
+<button type="button" id="mastery-submit" hidden>交卷</button>
+<p role="status" id="mastery-result"></p>
+</section>
+<style>
+#mastery-local{overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+#mastery-local li{margin-block:1em}
+#mastery-local input{width:9em;max-width:80%;min-width:0;box-sizing:border-box;font-size:16px}
+#mastery-local [hidden]{display:none!important}
+#mastery-timer{margin-inline-start:1em;font-variant-numeric:tabular-nums}
+@media print{#mastery-local{display:none!important}}
+@media screen and (max-width:600px){select,input,textarea,.controls>*{min-width:0;max-width:100%;box-sizing:border-box}.controls,.item{overflow-wrap:anywhere}}</style>
+<script>
+const MASTERY=[{"id":"G5-U11-M1","prompt":"把5個同樣大的餅平分給8人，每人分得多少個餅？","expected":"5/8","unit":"個","explanation":"每個餅分8份，每人可得5個1/8。"},{"id":"G5-U11-M2","prompt":"13公升果汁平均倒入6個空桶，每桶有幾公升？","expected":"13/6","unit":"公升","explanation":"每桶先分2公升，剩下1公升再平分，合計2又1/6公升。"},{"id":"G5-U11-M3","prompt":"以4公尺作為一個標準份，11公尺相當於幾份？不足一份也要計入。","expected":"11/4","unit":"份","explanation":"先取2份後剩下3公尺，還有3/4份，共11/4份。"},{"id":"G5-U11-M4","prompt":"小青說7公斤米分成9等份，每份是9/7公斤。正確的每份重量是多少公斤？","expected":"7/9","unit":"公斤","explanation":"總量除以份數，7÷9＝7/9，每份少於1公斤。"},{"id":"G5-U11-M5","prompt":"一段17分鐘的音樂分成8段等長片段。每段幾分鐘？","expected":"17/8","unit":"分鐘","explanation":"17÷8＝17/8，乘回8正好是17分鐘。"},{"id":"G5-U11-M6","prompt":"將6公尺緞帶剪成10段等長的短帶，每段幾公尺？","expected":"3/5","unit":"公尺","explanation":"6÷10＝6/10＝3/5。"},{"id":"G5-U11-M7","prompt":"每盒標準容量為7公升。8公升相當於幾盒的容量？請計入不足一盒的部分。","expected":"8/7","unit":"盒","explanation":"8公升比1盒多1公升，多出的1公升是1/7盒。"},{"id":"G5-U11-M8","prompt":"一條全長19公里的步道，規劃為5段等長路線。每段長幾公里？","expected":"19/5","unit":"公里","explanation":"總距離平分為5份，19÷5＝19/5。"},{"id":"G5-U11-M9","prompt":"12個一樣重的包裹共重5公斤。每個包裹重幾公斤？","expected":"5/12","unit":"公斤","explanation":"每個重5÷12＝5/12公斤，12個合計5公斤。"},{"id":"G5-U11-M10","prompt":"14張相同大小的色紙平均分給9組，可以裁剪。每組分得幾張？","expected":"14/9","unit":"張","explanation":"每組先拿1張，剩5張再平分，共1又5/9張。"}];
+(()=>{
+ const get=id=>document.getElementById('mastery-'+id);
+ const start=get('start'),submit=get('submit'),timer=get('timer'),list=get('items'),result=get('result');
+ let deadline=0,interval;
+ function matches(s,q){
+  const t=s.normalize('NFKC').trim();
+  if(!/^[+-]?\d+(?:\.\d+)?(?:\/\d+)?$/.test(t))return false;
+  const [n,d='1']=t.split('/');
+  const [a,b='1']=String(q.expected).split('/');
+  const decimal=x=>[BigInt(x.replace('.','')),10n**BigInt((x.split('.')[1]||'').length)];
+  const [v,w]=decimal(n),[x,y]=decimal(a);
+  return BigInt(d)>0n&&v*y*BigInt(b)===x*w*BigInt(d);
+ }
+ function finish(){
+  if(!deadline)return;
+  const expired=Date.now()>=deadline;
+  clearInterval(interval);deadline=0;
+  let score=0;
+  [...list.children].forEach((li,i)=>{
+   const input=li.querySelector('input'),q=MASTERY[i],ok=matches(input.value,q);
+   input.disabled=true;
+   if(ok)score++;
+   const feedback=document.createElement('p');
+   feedback.textContent=(ok?'正確':input.value.trim()?'再想想':'未作答')+'。參考答案 '+q.expected+(q.unit||'')+'。'+q.explanation;
+   li.append(feedback);
+  });
+  result.textContent=(expired?'時間到':'已交卷')+'，數值答對 '+score+'／10 題。算式與理由請另行核對。';
+  timer.textContent='';start.textContent='重新練習';start.disabled=false;submit.hidden=true;
+  result.tabIndex=-1;result.focus();
+ }
+ function tick(){
+  const t=Math.ceil((deadline-Date.now())/1000);
+  if(t<=0)return finish();
+  timer.textContent='剩餘 '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ }
+ start.onclick=()=>{
+  if(deadline)return;
+  list.replaceChildren();result.textContent='';
+  MASTERY.forEach(q=>{
+   const li=document.createElement('li'),label=document.createElement('label'),input=document.createElement('input');
+   input.type='text';input.maxLength=40;input.autocomplete='off';
+   label.append(q.prompt,document.createElement('br'),input,' '+(q.unit||''));
+   li.append(label);list.append(li);
+  });
+  start.disabled=true;submit.hidden=false;deadline=Date.now()+300000;interval=setInterval(tick,250);tick();
+  list.querySelector('input').focus();
+ };
+ list.addEventListener('beforeinput',e=>{if(deadline&&Date.now()>=deadline){e.preventDefault();finish()}});
+ submit.onclick=finish;
+})();
+</script>
+
+
+<div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p></section></main><script>const SOURCE=[{"id":"C01","facet":"share","a":2,"b":3,"prompt":"取2張同大小紙餅，各代表1個，實際公平分給3人。剩餘量也要分完；寫每人餅數並把各份拼回核對。","answer":"2÷3＝2/3個餅／人"},{"id":"C02","facet":"measure","a":4,"b":3,"prompt":"取4條同長紙帶各代表1公尺，每3公尺模型長度作1份。實際排列圈份，將未滿一份的量與一完整份比較，說總共相當於幾份。","answer":"4÷3＝4/3份；1完整份，未滿部分為1/3份"},{"id":"C03","facet":"roles","a":2,"b":5,"prompt":"同是2÷5，分別模擬2公尺平分5人和每5公尺作1份。用兩套紙帶實際表示，各寫商、單位與除數角色。","answer":"2÷5＝2/5；平分是2/5公尺／人，包含除是2/5份；除數各為人數、每份公尺數"},{"id":"C04","facet":"verify","a":9,"b":2,"prompt":"新量9公升均分2杯。用分數表示每杯量，說明剩餘量如何繼續分，再寫各杯合回原量的乘式。","answer":"9÷2＝9/2公升／杯；9/2×2＝9"},{"id":"G01","facet":"share","a":4,"b":5,"prompt":"先標每張代表1、每一份或每人代表甚麼；再完成：取4張同大小紙餅，各代表1個，實際公平分給5人。剩餘量也要分完；寫每人餅數並把各份拼回核對。","answer":"4÷5＝4/5個餅／人"},{"id":"G02","facet":"measure","a":8,"b":3,"prompt":"先標每張代表1、每一份或每人代表甚麼；再完成：取8條同長紙帶各代表1公尺，每3公尺模型長度作1份。實際排列圈份，將未滿一份的量與一完整份比較，說總共相當於幾份。","answer":"8÷3＝8/3份；2完整份，未滿部分為2/3份"},{"id":"G03","facet":"roles","a":5,"b":3,"prompt":"先標每張代表1、每一份或每人代表甚麼；再完成：同是5÷3，分別模擬5公尺平分3人和每3公尺作1份。用兩套紙帶實際表示，各寫商、單位與除數角色。","answer":"5÷3＝5/3；平分是5/3公尺／人，包含除是5/3份；除數各為人數、每份公尺數"},{"id":"G04","facet":"verify","a":10,"b":3,"prompt":"先標每張代表1、每一份或每人代表甚麼；再完成：新量10公升均分3杯。用分數表示每杯量，說明剩餘量如何繼續分，再寫各杯合回原量的乘式。","answer":"10÷3＝10/3公升／杯；10/3×3＝10"},{"id":"A01","facet":"share","a":7,"b":4,"prompt":"取7張同大小紙餅，各代表1個，實際公平分給4人。剩餘量也要分完；寫每人餅數並把各份拼回核對。","answer":"7÷4＝7/4個餅／人"},{"id":"A02","facet":"measure","a":9,"b":5,"prompt":"取9條同長紙帶各代表1公尺，每5公尺模型長度作1份。實際排列圈份，將未滿一份的量與一完整份比較，說總共相當於幾份。","answer":"9÷5＝9/5份；1完整份，未滿部分為4/5份"},{"id":"A03","facet":"roles","a":8,"b":5,"prompt":"同是8÷5，分別模擬8公尺平分5人和每5公尺作1份。用兩套紙帶實際表示，各寫商、單位與除數角色。","answer":"8÷5＝8/5；平分是8/5公尺／人，包含除是8/5份；除數各為人數、每份公尺數"},{"id":"A04","facet":"verify","a":11,"b":3,"prompt":"新量11公升均分3杯。用分數表示每杯量，說明剩餘量如何繼續分，再寫各杯合回原量的乘式。","answer":"11÷3＝11/3公升／杯；11/3×3＝11"},{"id":"B01","facet":"share","a":6,"b":5,"prompt":"取6張同大小紙餅，各代表1個，實際公平分給5人。剩餘量也要分完；寫每人餅數並把各份拼回核對。","answer":"6÷5＝6/5個餅／人"},{"id":"B02","facet":"measure","a":10,"b":4,"prompt":"取10條同長紙帶各代表1公尺，每4公尺模型長度作1份。實際排列圈份，將未滿一份的量與一完整份比較，說總共相當於幾份。","answer":"10÷4＝5/2份；2完整份，未滿部分為2/4份"},{"id":"B03","facet":"roles","a":7,"b":5,"prompt":"同是7÷5，分別模擬7公尺平分5人和每5公尺作1份。用兩套紙帶實際表示，各寫商、單位與除數角色。","answer":"7÷5＝7/5；平分是7/5公尺／人，包含除是7/5份；除數各為人數、每份公尺數"},{"id":"B04","facet":"verify","a":13,"b":4,"prompt":"把13公升平分4杯，有人只記每杯3公升並留下1公升。原量允許繼續分，請修正每杯量，寫乘回驗證。","answer":"13÷4＝13/4公升／杯；13/4×4＝13"},{"id":"V01","facet":"share","a":8,"b":6,"prompt":"取8張同大小紙餅，各代表1個，實際公平分給6人。剩餘量也要分完；寫每人餅數並把各份拼回核對。","answer":"8÷6＝4/3個餅／人"},{"id":"V02","facet":"measure","a":2,"b":7,"prompt":"取2條同長紙帶各代表1公尺，每7公尺模型長度作1份。實際排列圈份，將未滿一份的量與一完整份比較，說總共相當於幾份。","answer":"2÷7＝2/7份；0完整份，未滿部分為2/7份"},{"id":"V03","facet":"roles","a":6,"b":4,"prompt":"同是6÷4，分別模擬6公尺平分4人和每4公尺作1份。用兩套紙帶實際表示，各寫商、單位與除數角色。","answer":"6÷4＝3/2；平分是3/2公尺／人，包含除是3/2份；除數各為人數、每份公尺數"},{"id":"X01","facet":"share","a":14,"b":5,"prompt":"取14張同大小紙餅，各代表1個，實際公平分給5人。剩餘量也要分完；寫每人餅數並把各份拼回核對。","answer":"14÷5＝14/5個餅／人"},{"id":"X02","facet":"measure","a":16,"b":3,"prompt":"取16條同長紙帶各代表1公尺，每3公尺模型長度作1份。實際排列圈份，將未滿一份的量與一完整份比較，說總共相當於幾份。","answer":"16÷3＝16/3份；5完整份，未滿部分為1/3份"},{"id":"X03","facet":"roles","a":9,"b":7,"prompt":"同是9÷7，分別模擬9公尺平分7人和每7公尺作1份。用兩套紙帶實際表示，各寫商、單位與除數角色。","answer":"9÷7＝9/7；平分是9/7公尺／人，包含除是9/7份；除數各為人數、每份公尺數"},{"id":"X04","facet":"verify","a":17,"b":4,"prompt":"工坊有17公尺可剪材料，平均做4條，長度可繼續細分。求每條長度，以乘式核對；不要只寫整數商與餘數。","answer":"17÷4＝17/4公尺／條；17/4×4＝17"},{"id":"ADAPTED-SHARE-01","facet":"share","a":15,"b":2,"prompt":"把15個一樣大的餅均分給2人。若每個餅都切成2等份，每人從每個餅拿一片，可得多少個餅？","answer":"15÷2＝15/2個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-SHARE-02","facet":"share","a":16,"b":3,"prompt":"有16個同大的餅，3人均分。小安說每人得3/16個餅。請用乘回法辨錯並填正確商。","answer":"16÷3＝16/3個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-SHARE-03","facet":"share","a":17,"b":4,"prompt":"將17個相同的餅公平分給4人。先比較餅數和人數，估一人能否得到一整個餅，再算每人的餅量。","answer":"17÷4＝17/4個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-SHARE-04","facet":"share","a":18,"b":5,"prompt":"用紙圓表示18個餅，平均分給5人。先分整個，再把剩下的切開分完。每人共分多少個餅？","answer":"18÷5＝18/5個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-SHARE-05","facet":"share","a":19,"b":6,"prompt":"6人分到等量的餅，合起來剛好是19個餅。畫出6列等長紙條表示各人所得，求每人餅量。","answer":"19÷6＝19/6個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-SHARE-06","facet":"share","a":20,"b":7,"prompt":"把20個一樣大的餅均分給7人。若每個餅都切成7等份，每人從每個餅拿一片，可得多少個餅？","answer":"20÷7＝20/7個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-SHARE-07","facet":"share","a":21,"b":2,"prompt":"有21個同大的餅，2人均分。小安說每人得2/21個餅。請用乘回法辨錯並填正確商。","answer":"21÷2＝21/2個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-SHARE-08","facet":"share","a":22,"b":3,"prompt":"將22個相同的餅公平分給3人。先比較餅數和人數，估一人能否得到一整個餅，再算每人的餅量。","answer":"22÷3＝22/3個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-SHARE-09","facet":"share","a":23,"b":4,"prompt":"用紙圓表示23個餅，平均分給4人。先分整個，再把剩下的切開分完。每人共分多少個餅？","answer":"23÷4＝23/4個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-SHARE-10","facet":"share","a":24,"b":5,"prompt":"5人分到等量的餅，合起來剛好是24個餅。畫出5列等長紙條表示各人所得，求每人餅量。","answer":"24÷5＝24/5個餅／人；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C01"},{"id":"ADAPTED-MEASURE-01","facet":"measure","a":20,"b":2,"prompt":"一段繩長20公尺，2公尺算1份。畫數線標出0、20和2，求這段繩相當於幾份。","answer":"20÷2＝20/2份；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-MEASURE-02","facet":"measure","a":21,"b":3,"prompt":"21公尺的紙帶，每3公尺算1份。有人只計完整份，請判斷是否漏算，填入包括不足1份的總份數。","answer":"21÷3＝21/3份；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-MEASURE-03","facet":"measure","a":22,"b":4,"prompt":"每4公尺的布做一套窗簾。現有22公尺，若把一套的用量看成1份，這批布相當於幾份？未滿一份也計入。","answer":"22÷4＝22/4份；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-MEASURE-04","facet":"measure","a":23,"b":5,"prompt":"用積木排成23公尺長的模型路段，5公尺記為1份。先想1公尺是幾分之一份，再求路段共幾份。","answer":"23÷5＝23/5份；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-MEASURE-05","facet":"measure","a":24,"b":6,"prompt":"一格代表6公尺。步道長24公尺，圖上應畫幾格？用分數份表示，並乘回檢查。","answer":"24÷6＝24/6格；等值分數或帶分數可表示相同量。。驗算：24/6×6＝24公尺。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-MEASURE-06","facet":"measure","a":25,"b":7,"prompt":"一段繩長25公尺，7公尺算1份。畫數線標出0、25和7，求這段繩相當於幾份。","answer":"25÷7＝25/7份；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-MEASURE-07","facet":"measure","a":26,"b":2,"prompt":"26公尺的紙帶，每2公尺算1份。有人只計完整份，請判斷是否漏算，填入包括不足1份的總份數。","answer":"26÷2＝26/2份；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-MEASURE-08","facet":"measure","a":27,"b":3,"prompt":"每3公尺的布做一套窗簾。現有27公尺，若把一套的用量看成1份，這批布相當於幾份？未滿一份也計入。","answer":"27÷3＝27/3份；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-MEASURE-09","facet":"measure","a":28,"b":4,"prompt":"用積木排成28公尺長的模型路段，4公尺記為1份。先想1公尺是幾分之一份，再求路段共幾份。","answer":"28÷4＝28/4份；等值分數或帶分數可表示相同量。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"ADAPTED-MEASURE-10","facet":"measure","a":29,"b":5,"prompt":"一格代表5公尺。步道長29公尺，圖上應畫幾格？用分數份表示，並乘回檢查。","answer":"29÷5＝29/5格；等值分數或帶分數可表示相同量。。驗算：29/5×5＝29公尺。","origin":"來源題改編變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-001","facet":"share","a":2,"b":4,"prompt":"把2個一樣大的餅均分給4人。若每個餅都切成4等份，每人從每個餅拿一片，可得多少個餅？","answer":"2÷4＝2/4個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-002","facet":"share","a":2,"b":5,"prompt":"有2個同大的餅，5人均分。小安說每人得5/2個餅。請用乘回法辨錯並填正確商。","answer":"2÷5＝2/5個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-003","facet":"share","a":2,"b":6,"prompt":"將2個相同的餅公平分給6人。先比較餅數和人數，估一人能否得到一整個餅，再算每人的餅量。","answer":"2÷6＝2/6個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-004","facet":"share","a":2,"b":7,"prompt":"用紙圓表示2個餅，平均分給7人。先分整個，再把剩下的切開分完。每人共分多少個餅？","answer":"2÷7＝2/7個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-005","facet":"share","a":2,"b":8,"prompt":"8人分到等量的餅，合起來剛好是2個餅。畫出8列等長紙條表示各人所得，求每人餅量。","answer":"2÷8＝2/8個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-006","facet":"share","a":2,"b":9,"prompt":"把2個一樣大的餅均分給9人。若每個餅都切成9等份，每人從每個餅拿一片，可得多少個餅？","answer":"2÷9＝2/9個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-007","facet":"share","a":2,"b":10,"prompt":"有2個同大的餅，10人均分。小安說每人得10/2個餅。請用乘回法辨錯並填正確商。","answer":"2÷10＝2/10個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-008","facet":"share","a":2,"b":11,"prompt":"將2個相同的餅公平分給11人。先比較餅數和人數，估一人能否得到一整個餅，再算每人的餅量。","answer":"2÷11＝2/11個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-009","facet":"share","a":2,"b":12,"prompt":"用紙圓表示2個餅，平均分給12人。先分整個，再把剩下的切開分完。每人共分多少個餅？","answer":"2÷12＝2/12個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-010","facet":"share","a":3,"b":2,"prompt":"2人分到等量的餅，合起來剛好是3個餅。畫出2列等長紙條表示各人所得，求每人餅量。","answer":"3÷2＝3/2個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-011","facet":"share","a":3,"b":4,"prompt":"把3個一樣大的餅均分給4人。若每個餅都切成4等份，每人從每個餅拿一片，可得多少個餅？","answer":"3÷4＝3/4個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-012","facet":"share","a":3,"b":5,"prompt":"有3個同大的餅，5人均分。小安說每人得5/3個餅。請用乘回法辨錯並填正確商。","answer":"3÷5＝3/5個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-013","facet":"share","a":3,"b":6,"prompt":"將3個相同的餅公平分給6人。先比較餅數和人數，估一人能否得到一整個餅，再算每人的餅量。","answer":"3÷6＝3/6個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-014","facet":"share","a":3,"b":7,"prompt":"用紙圓表示3個餅，平均分給7人。先分整個，再把剩下的切開分完。每人共分多少個餅？","answer":"3÷7＝3/7個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-015","facet":"share","a":3,"b":8,"prompt":"8人分到等量的餅，合起來剛好是3個餅。畫出8列等長紙條表示各人所得，求每人餅量。","answer":"3÷8＝3/8個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-016","facet":"share","a":3,"b":9,"prompt":"把3個一樣大的餅均分給9人。若每個餅都切成9等份，每人從每個餅拿一片，可得多少個餅？","answer":"3÷9＝3/9個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-017","facet":"share","a":3,"b":10,"prompt":"有3個同大的餅，10人均分。小安說每人得10/3個餅。請用乘回法辨錯並填正確商。","answer":"3÷10＝3/10個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-018","facet":"share","a":3,"b":11,"prompt":"將3個相同的餅公平分給11人。先比較餅數和人數，估一人能否得到一整個餅，再算每人的餅量。","answer":"3÷11＝3/11個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-019","facet":"share","a":3,"b":12,"prompt":"用紙圓表示3個餅，平均分給12人。先分整個，再把剩下的切開分完。每人共分多少個餅？","answer":"3÷12＝3/12個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-020","facet":"share","a":4,"b":2,"prompt":"2人分到等量的餅，合起來剛好是4個餅。畫出2列等長紙條表示各人所得，求每人餅量。","answer":"4÷2＝4/2個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-021","facet":"share","a":4,"b":3,"prompt":"將4張同樣大的餅疊起來，一起切成3等份。3人每人取一疊切好的餅，每人分到相當於幾張餅？","answer":"4÷3＝4/3張餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-022","facet":"share","a":4,"b":6,"prompt":"把4個同樣大的餅平均分給6人。有同學把人數當被除數，算出每人6/4個。將他的答案乘回人數，檢查並修正。","answer":"4÷6＝4/6個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-023","facet":"share","a":4,"b":7,"prompt":"將4個相同的餅公平分給7人。先比較餅數和人數，估一人能否得到一整個餅，再算每人的餅量。","answer":"4÷7＝4/7個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-024","facet":"share","a":4,"b":8,"prompt":"用紙圓表示4個餅，平均分給8人。先分整個，再把剩下的切開分完。每人共分多少個餅？","answer":"4÷8＝4/8個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-025","facet":"share","a":4,"b":9,"prompt":"9人分到等量的餅，合起來剛好是4個餅。畫出9列等長紙條表示各人所得，求每人餅量。","answer":"4÷9＝4/9個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-026","facet":"share","a":4,"b":10,"prompt":"將4張同樣大的餅疊起來，一起切成10等份。10人每人取一疊切好的餅，每人分到相當於幾張餅？","answer":"4÷10＝4/10張餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-027","facet":"share","a":4,"b":11,"prompt":"把4個同樣大的餅平均分給11人。有同學把人數當被除數，算出每人11/4個。將他的答案乘回人數，檢查並修正。","answer":"4÷11＝4/11個餅／人","origin":"來源題同型變式（待審）","sourceReference":"C01"},{"id":"DRAFT-G5-U11-028","facet":"measure","a":2,"b":3,"prompt":"一段繩長2公尺，3公尺算1份。畫數線標出0、2和3，求這段繩相當於幾份。","answer":"2÷3＝2/3份；0完整份，未滿部分為2/3份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-029","facet":"measure","a":2,"b":4,"prompt":"2公尺的紙帶，每4公尺算1份。有人只計完整份，請判斷是否漏算，填入包括不足1份的總份數。","answer":"2÷4＝2/4份；0完整份，未滿部分為2/4份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-030","facet":"measure","a":2,"b":5,"prompt":"每5公尺的布做一套窗簾。現有2公尺，若把一套的用量看成1份，這批布相當於幾份？未滿一份也計入。","answer":"2÷5＝2/5份；0完整份，未滿部分為2/5份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-031","facet":"measure","a":2,"b":6,"prompt":"用積木排成2公尺長的模型路段，6公尺記為1份。先想1公尺是幾分之一份，再求路段共幾份。","answer":"2÷6＝2/6份；0完整份，未滿部分為2/6份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-032","facet":"measure","a":2,"b":8,"prompt":"一格代表8公尺。步道長2公尺，圖上應畫幾格？用分數份表示，並乘回檢查。","answer":"2÷8＝2/8格；0完整格，未滿部分為2/8格。驗算：2/8×8＝2公尺。","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-033","facet":"measure","a":2,"b":9,"prompt":"一段繩長2公尺，9公尺算1份。畫數線標出0、2和9，求這段繩相當於幾份。","answer":"2÷9＝2/9份；0完整份，未滿部分為2/9份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-034","facet":"measure","a":2,"b":10,"prompt":"2公尺的紙帶，每10公尺算1份。有人只計完整份，請判斷是否漏算，填入包括不足1份的總份數。","answer":"2÷10＝2/10份；0完整份，未滿部分為2/10份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-035","facet":"measure","a":2,"b":11,"prompt":"每11公尺的布做一套窗簾。現有2公尺，若把一套的用量看成1份，這批布相當於幾份？未滿一份也計入。","answer":"2÷11＝2/11份；0完整份，未滿部分為2/11份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-036","facet":"measure","a":2,"b":12,"prompt":"用積木排成2公尺長的模型路段，12公尺記為1份。先想1公尺是幾分之一份，再求路段共幾份。","answer":"2÷12＝2/12份；0完整份，未滿部分為2/12份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-037","facet":"measure","a":3,"b":2,"prompt":"一格代表2公尺。步道長3公尺，圖上應畫幾格？用分數份表示，並乘回檢查。","answer":"3÷2＝3/2格；1完整格，未滿部分為1/2格。驗算：3/2×2＝3公尺。","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-038","facet":"measure","a":3,"b":4,"prompt":"一段繩長3公尺，4公尺算1份。畫數線標出0、3和4，求這段繩相當於幾份。","answer":"3÷4＝3/4份；0完整份，未滿部分為3/4份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-039","facet":"measure","a":3,"b":5,"prompt":"3公尺的紙帶，每5公尺算1份。有人只計完整份，請判斷是否漏算，填入包括不足1份的總份數。","answer":"3÷5＝3/5份；0完整份，未滿部分為3/5份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-040","facet":"measure","a":3,"b":6,"prompt":"每6公尺的布做一套窗簾。現有3公尺，若把一套的用量看成1份，這批布相當於幾份？未滿一份也計入。","answer":"3÷6＝3/6份；0完整份，未滿部分為3/6份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-041","facet":"measure","a":3,"b":7,"prompt":"用積木排成3公尺長的模型路段，7公尺記為1份。先想1公尺是幾分之一份，再求路段共幾份。","answer":"3÷7＝3/7份；0完整份，未滿部分為3/7份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-042","facet":"measure","a":3,"b":8,"prompt":"一格代表8公尺。步道長3公尺，圖上應畫幾格？用分數份表示，並乘回檢查。","answer":"3÷8＝3/8格；0完整格，未滿部分為3/8格。驗算：3/8×8＝3公尺。","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-043","facet":"measure","a":3,"b":9,"prompt":"一段繩長3公尺，9公尺算1份。畫數線標出0、3和9，求這段繩相當於幾份。","answer":"3÷9＝3/9份；0完整份，未滿部分為3/9份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-044","facet":"measure","a":3,"b":10,"prompt":"3公尺的紙帶，每10公尺算1份。有人只計完整份，請判斷是否漏算，填入包括不足1份的總份數。","answer":"3÷10＝3/10份；0完整份，未滿部分為3/10份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-045","facet":"measure","a":3,"b":11,"prompt":"每11公尺的布做一套窗簾。現有3公尺，若把一套的用量看成1份，這批布相當於幾份？未滿一份也計入。","answer":"3÷11＝3/11份；0完整份，未滿部分為3/11份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-046","facet":"measure","a":3,"b":12,"prompt":"用積木排成3公尺長的模型路段，12公尺記為1份。先想1公尺是幾分之一份，再求路段共幾份。","answer":"3÷12＝3/12份；0完整份，未滿部分為3/12份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-047","facet":"measure","a":4,"b":2,"prompt":"一格代表2公尺。步道長4公尺，圖上應畫幾格？用分數份表示，並乘回檢查。","answer":"4÷2＝4/2格；2完整格，未滿部分為0/2格。驗算：4/2×2＝4公尺。","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-048","facet":"measure","a":4,"b":5,"prompt":"用長5公尺的繩子當作一份。在數線上標出0、5與4公尺，從0量到4公尺相當於幾份？","answer":"4÷5＝4/5份；0完整份，未滿部分為4/5份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-049","facet":"measure","a":4,"b":6,"prompt":"手作課把6公尺紙帶當成一份。現有4公尺，若只登記整份數會漏掉紙帶嗎？寫出含零頭的份數。","answer":"4÷6＝4/6份；0完整份，未滿部分為4/6份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-050","facet":"measure","a":4,"b":7,"prompt":"每7公尺的布做一套窗簾。現有4公尺，若把一套的用量看成1份，這批布相當於幾份？未滿一份也計入。","answer":"4÷7＝4/7份；0完整份，未滿部分為4/7份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-051","facet":"measure","a":4,"b":8,"prompt":"用積木排成4公尺長的模型路段，8公尺記為1份。先想1公尺是幾分之一份，再求路段共幾份。","answer":"4÷8＝4/8份；0完整份，未滿部分為4/8份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-052","facet":"measure","a":4,"b":9,"prompt":"一格代表9公尺。步道長4公尺，圖上應畫幾格？用分數份表示，並乘回檢查。","answer":"4÷9＝4/9格；0完整格，未滿部分為4/9格。驗算：4/9×9＝4公尺。","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-053","facet":"measure","a":4,"b":10,"prompt":"用長10公尺的繩子當作一份。在數線上標出0、10與4公尺，從0量到4公尺相當於幾份？","answer":"4÷10＝4/10份；0完整份，未滿部分為4/10份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-054","facet":"measure","a":4,"b":11,"prompt":"手作課把11公尺紙帶當成一份。現有4公尺，若只登記整份數會漏掉紙帶嗎？寫出含零頭的份數。","answer":"4÷11＝4/11份；0完整份，未滿部分為4/11份","origin":"來源題同型變式（待審）","sourceReference":"C02"},{"id":"DRAFT-G5-U11-055","facet":"roles","a":2,"b":3,"prompt":"2公尺緞帶平分給3人，另一條同長緞帶每3公尺算一份。寫共同的商，並解釋兩個3各代表什麼。","answer":"2÷3＝2/3；平分是2/3公尺／人，包含除是2/3份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-056","facet":"roles","a":2,"b":4,"prompt":"同學將2公尺均分4人和2公尺每4公尺一份的答案都標成公尺。請寫出共同商，改正單位並區分除數。","answer":"2÷4＝2/4；平分是2/4公尺／人，包含除是2/4份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-057","facet":"roles","a":2,"b":6,"prompt":"算式2÷6用來分紙帶。若2表示公尺，請分別以6人均分、每份6公尺編題，填商並選除數角色。","answer":"2÷6＝2/6；平分是2/6公尺／人，包含除是2/6份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-058","facet":"roles","a":2,"b":7,"prompt":"畫兩條2公尺的線段，一條均分7人，另一條用7公尺為單位量。找出同一數值的商，再說明量的差別。","answer":"2÷7＝2/7；平分是2/7公尺／人，包含除是2/7份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-059","facet":"roles","a":2,"b":8,"prompt":"2公尺緞帶平分給8人，另一條同長緞帶每8公尺算一份。寫共同的商，並解釋兩個8各代表什麼。","answer":"2÷8＝2/8；平分是2/8公尺／人，包含除是2/8份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-060","facet":"roles","a":2,"b":9,"prompt":"同學將2公尺均分9人和2公尺每9公尺一份的答案都標成公尺。請寫出共同商，改正單位並區分除數。","answer":"2÷9＝2/9；平分是2/9公尺／人，包含除是2/9份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-061","facet":"roles","a":2,"b":10,"prompt":"算式2÷10用來分紙帶。若2表示公尺，請分別以10人均分、每份10公尺編題，填商並選除數角色。","answer":"2÷10＝2/10；平分是2/10公尺／人，包含除是2/10份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-062","facet":"roles","a":2,"b":11,"prompt":"畫兩條2公尺的線段，一條均分11人，另一條用11公尺為單位量。找出同一數值的商，再說明量的差別。","answer":"2÷11＝2/11；平分是2/11公尺／人，包含除是2/11份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-063","facet":"roles","a":2,"b":12,"prompt":"2公尺緞帶平分給12人，另一條同長緞帶每12公尺算一份。寫共同的商，並解釋兩個12各代表什麼。","answer":"2÷12＝2/12；平分是2/12公尺／人，包含除是2/12份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-064","facet":"roles","a":3,"b":2,"prompt":"同學將3公尺均分2人和3公尺每2公尺一份的答案都標成公尺。請寫出共同商，改正單位並區分除數。","answer":"3÷2＝3/2；平分是3/2公尺／人，包含除是3/2份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-065","facet":"roles","a":3,"b":4,"prompt":"算式3÷4用來分紙帶。若3表示公尺，請分別以4人均分、每份4公尺編題，填商並選除數角色。","answer":"3÷4＝3/4；平分是3/4公尺／人，包含除是3/4份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-066","facet":"roles","a":3,"b":5,"prompt":"畫兩條3公尺的線段，一條均分5人，另一條用5公尺為單位量。找出同一數值的商，再說明量的差別。","answer":"3÷5＝3/5；平分是3/5公尺／人，包含除是3/5份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-067","facet":"roles","a":3,"b":6,"prompt":"3公尺緞帶平分給6人，另一條同長緞帶每6公尺算一份。寫共同的商，並解釋兩個6各代表什麼。","answer":"3÷6＝3/6；平分是3/6公尺／人，包含除是3/6份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-068","facet":"roles","a":3,"b":7,"prompt":"同學將3公尺均分7人和3公尺每7公尺一份的答案都標成公尺。請寫出共同商，改正單位並區分除數。","answer":"3÷7＝3/7；平分是3/7公尺／人，包含除是3/7份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-069","facet":"roles","a":3,"b":8,"prompt":"算式3÷8用來分紙帶。若3表示公尺，請分別以8人均分、每份8公尺編題，填商並選除數角色。","answer":"3÷8＝3/8；平分是3/8公尺／人，包含除是3/8份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-070","facet":"roles","a":3,"b":9,"prompt":"畫兩條3公尺的線段，一條均分9人，另一條用9公尺為單位量。找出同一數值的商，再說明量的差別。","answer":"3÷9＝3/9；平分是3/9公尺／人，包含除是3/9份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-071","facet":"roles","a":3,"b":10,"prompt":"3公尺緞帶平分給10人，另一條同長緞帶每10公尺算一份。寫共同的商，並解釋兩個10各代表什麼。","answer":"3÷10＝3/10；平分是3/10公尺／人，包含除是3/10份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-072","facet":"roles","a":3,"b":11,"prompt":"同學將3公尺均分11人和3公尺每11公尺一份的答案都標成公尺。請寫出共同商，改正單位並區分除數。","answer":"3÷11＝3/11；平分是3/11公尺／人，包含除是3/11份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-073","facet":"roles","a":3,"b":12,"prompt":"算式3÷12用來分紙帶。若3表示公尺，請分別以12人均分、每份12公尺編題，填商並選除數角色。","answer":"3÷12＝3/12；平分是3/12公尺／人，包含除是3/12份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-074","facet":"roles","a":4,"b":2,"prompt":"畫兩條4公尺的線段，一條均分2人，另一條用2公尺為單位量。找出同一數值的商，再說明量的差別。","answer":"4÷2＝4/2；平分是4/2公尺／人，包含除是4/2份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-075","facet":"roles","a":4,"b":3,"prompt":"4公尺緞帶平分給3人，另一條同長緞帶每3公尺算一份。寫共同的商，並解釋兩個3各代表什麼。","answer":"4÷3＝4/3；平分是4/3公尺／人，包含除是4/3份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-076","facet":"roles","a":4,"b":5,"prompt":"同學將4公尺均分5人和4公尺每5公尺一份的答案都標成公尺。請寫出共同商，改正單位並區分除數。","answer":"4÷5＝4/5；平分是4/5公尺／人，包含除是4/5份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-077","facet":"roles","a":4,"b":6,"prompt":"算式4÷6用來分紙帶。若4表示公尺，請分別以6人均分、每份6公尺編題，填商並選除數角色。","answer":"4÷6＝4/6；平分是4/6公尺／人，包含除是4/6份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-078","facet":"roles","a":4,"b":7,"prompt":"畫兩條4公尺的線段，一條均分7人，另一條用7公尺為單位量。找出同一數值的商，再說明量的差別。","answer":"4÷7＝4/7；平分是4/7公尺／人，包含除是4/7份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-079","facet":"roles","a":4,"b":8,"prompt":"4公尺緞帶平分給8人，另一條同長緞帶每8公尺算一份。寫共同的商，並解釋兩個8各代表什麼。","answer":"4÷8＝4/8；平分是4/8公尺／人，包含除是4/8份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-080","facet":"roles","a":4,"b":9,"prompt":"同學將4公尺均分9人和4公尺每9公尺一份的答案都標成公尺。請寫出共同商，改正單位並區分除數。","answer":"4÷9＝4/9；平分是4/9公尺／人，包含除是4/9份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-081","facet":"roles","a":4,"b":10,"prompt":"算式4÷10用來分紙帶。若4表示公尺，請分別以10人均分、每份10公尺編題，填商並選除數角色。","answer":"4÷10＝4/10；平分是4/10公尺／人，包含除是4/10份；除數各為人數、每份公尺數","origin":"來源題同型變式（待審）","sourceReference":"C03"},{"id":"DRAFT-G5-U11-082","facet":"verify","a":2,"b":3,"prompt":"2公升果汁倒入3個等大的杯子，每杯一樣多且沒有剩餘。求每杯幾公升，再乘杯數驗算。","answer":"2÷3＝2/3公升／杯；2/3×3＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-083","facet":"verify","a":2,"b":4,"prompt":"每杯裝水量相同，4杯倒回量桶正好有2公升。填出乘式「□×4＝2」中每杯的公升數。","answer":"2÷4＝2/4公升／杯；2/4×4＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-084","facet":"verify","a":2,"b":5,"prompt":"把2公升茶平分成5杯。小美填成5/2公升，請檢查她的分子和分母，再填每杯正確容量。","answer":"2÷5＝2/5公升／杯；2/5×5＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-085","facet":"verify","a":2,"b":6,"prompt":"2公升牛奶平均倒成6杯。先畫出1公升分成6杯時每杯的量，再算原題每杯有幾公升。","answer":"2÷6＝2/6公升／杯；2/6×6＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-086","facet":"verify","a":2,"b":7,"prompt":"2公升果汁倒入7個等大的杯子，每杯一樣多且沒有剩餘。求每杯幾公升，再乘杯數驗算。","answer":"2÷7＝2/7公升／杯；2/7×7＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-087","facet":"verify","a":2,"b":8,"prompt":"每杯裝水量相同，8杯倒回量桶正好有2公升。填出乘式「□×8＝2」中每杯的公升數。","answer":"2÷8＝2/8公升／杯；2/8×8＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-088","facet":"verify","a":2,"b":9,"prompt":"把2公升茶平分成9杯。小美填成9/2公升，請檢查她的分子和分母，再填每杯正確容量。","answer":"2÷9＝2/9公升／杯；2/9×9＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-089","facet":"verify","a":2,"b":10,"prompt":"2公升牛奶平均倒成10杯。先畫出1公升分成10杯時每杯的量，再算原題每杯有幾公升。","answer":"2÷10＝2/10公升／杯；2/10×10＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-090","facet":"verify","a":2,"b":11,"prompt":"2公升果汁倒入11個等大的杯子，每杯一樣多且沒有剩餘。求每杯幾公升，再乘杯數驗算。","answer":"2÷11＝2/11公升／杯；2/11×11＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-091","facet":"verify","a":2,"b":12,"prompt":"每杯裝水量相同，12杯倒回量桶正好有2公升。填出乘式「□×12＝2」中每杯的公升數。","answer":"2÷12＝2/12公升／杯；2/12×12＝2","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-092","facet":"verify","a":3,"b":2,"prompt":"把3公升茶平分成2杯。小美填成2/3公升，請檢查她的分子和分母，再填每杯正確容量。","answer":"3÷2＝3/2公升／杯；3/2×2＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-093","facet":"verify","a":3,"b":4,"prompt":"3公升牛奶平均倒成4杯。先畫出1公升分成4杯時每杯的量，再算原題每杯有幾公升。","answer":"3÷4＝3/4公升／杯；3/4×4＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-094","facet":"verify","a":3,"b":5,"prompt":"3公升果汁倒入5個等大的杯子，每杯一樣多且沒有剩餘。求每杯幾公升，再乘杯數驗算。","answer":"3÷5＝3/5公升／杯；3/5×5＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-095","facet":"verify","a":3,"b":6,"prompt":"每杯裝水量相同，6杯倒回量桶正好有3公升。填出乘式「□×6＝3」中每杯的公升數。","answer":"3÷6＝3/6公升／杯；3/6×6＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-096","facet":"verify","a":3,"b":7,"prompt":"把3公升茶平分成7杯。小美填成7/3公升，請檢查她的分子和分母，再填每杯正確容量。","answer":"3÷7＝3/7公升／杯；3/7×7＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-097","facet":"verify","a":3,"b":8,"prompt":"3公升牛奶平均倒成8杯。先畫出1公升分成8杯時每杯的量，再算原題每杯有幾公升。","answer":"3÷8＝3/8公升／杯；3/8×8＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-098","facet":"verify","a":3,"b":9,"prompt":"3公升果汁倒入9個等大的杯子，每杯一樣多且沒有剩餘。求每杯幾公升，再乘杯數驗算。","answer":"3÷9＝3/9公升／杯；3/9×9＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-099","facet":"verify","a":3,"b":10,"prompt":"每杯裝水量相同，10杯倒回量桶正好有3公升。填出乘式「□×10＝3」中每杯的公升數。","answer":"3÷10＝3/10公升／杯；3/10×10＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-100","facet":"verify","a":3,"b":11,"prompt":"把3公升茶平分成11杯。小美填成11/3公升，請檢查她的分子和分母，再填每杯正確容量。","answer":"3÷11＝3/11公升／杯；3/11×11＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-101","facet":"verify","a":3,"b":12,"prompt":"3公升牛奶平均倒成12杯。先畫出1公升分成12杯時每杯的量，再算原題每杯有幾公升。","answer":"3÷12＝3/12公升／杯；3/12×12＝3","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-102","facet":"verify","a":4,"b":2,"prompt":"4公升果汁倒入2個等大的杯子，每杯一樣多且沒有剩餘。求每杯幾公升，再乘杯數驗算。","answer":"4÷2＝4/2公升／杯；4/2×2＝4","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-103","facet":"verify","a":4,"b":3,"prompt":"每杯裝水量相同，3杯倒回量桶正好有4公升。填出乘式「□×3＝4」中每杯的公升數。","answer":"4÷3＝4/3公升／杯；4/3×3＝4","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-104","facet":"verify","a":4,"b":5,"prompt":"把4公升茶平分成5杯。小美填成5/4公升，請檢查她的分子和分母，再填每杯正確容量。","answer":"4÷5＝4/5公升／杯；4/5×5＝4","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-105","facet":"verify","a":4,"b":6,"prompt":"4公升牛奶平均倒成6杯。先畫出1公升分成6杯時每杯的量，再算原題每杯有幾公升。","answer":"4÷6＝4/6公升／杯；4/6×6＝4","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-106","facet":"verify","a":4,"b":7,"prompt":"4公升果汁倒入7個等大的杯子，每杯一樣多且沒有剩餘。求每杯幾公升，再乘杯數驗算。","answer":"4÷7＝4/7公升／杯；4/7×7＝4","origin":"來源題同型變式（待審）","sourceReference":"C04"},{"id":"DRAFT-G5-U11-107","facet":"verify","a":4,"b":8,"prompt":"每杯裝水量相同，8杯倒回量桶正好有4公升。填出乘式「□×8＝4」中每杯的公升數。","answer":"4÷8＝4/8公升／杯；4/8×8＝4","origin":"來源題同型變式（待審）","sourceReference":"C04"}];
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(items,seed){let a=items.slice(),s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}function fraction(value){let s=String(value).normalize('NFKC').trim(),m=s.match(/^(\d{1,10})(?:又|\s+)(\d{1,10})\s*\/\s*(\d{1,10})$/);if(m){let w=BigInt(m[1]),n=BigInt(m[2]),d=BigInt(m[3]);return d===0n||n>=d?null:[w*d+n,d]}m=s.match(/^(\d{1,10})\s*\/\s*(\d{1,10})$/);if(m)return BigInt(m[2])===0n?null:[BigInt(m[1]),BigInt(m[2])];m=s.match(/^(\d{1,10})(?:\.(\d{1,6}))?$/);if(!m)return null;let d=10n**BigInt(m[2]?.length||0);return[BigInt(m[1])*d+BigInt(m[2]||0),d]}function model(q){if(!['share','measure'].includes(q.facet))return '';return '<details class="controls"><summary>線上分配示意（不取代實物）</summary><p>'+(q.facet==='share'?'每次讓每人各取一個等份，直到分完；每張都切成題目人數的等份。':'每次取一個完整標準份；不足一份時，將未滿的量與完整份比較。')+'</p><button type="button" class="take">'+(q.facet==='share'?'每人各取一小份':'取一個完整份')+'</button> <button type="button" class="reset-model">清空</button><p class="model-state" data-touched="0" role="status">尚未操作。</p></details>'}
+function question(q,i){let roles=q.facet==='roles'?'<label>平分時除數表示 <select class="share-role"><option value="">請選擇</option><option>人數</option><option>每份長度</option></select></label> <label>包含除時除數表示 <select class="measure-role"><option value="">請選擇</option><option>人數</option><option>每份長度</option></select></label>':'';return '<article class="item" data-id="'+esc(q.id)+'"><strong>'+(i+1)+'. </strong>'+(q.origin?'<span class="note">'+esc(q.origin)+'</span>':'')+'<p>'+esc(q.prompt)+'</p><label>商（整數、分數或帶分數） <input class="result" type="text"></label>'+roles+model(q)+' <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>記錄分配、單位、乘回與理由 <textarea aria-label="記錄分配、單位、乘回與理由"></textarea></label><p class="note">網頁核對商及指定角色；真實紙餅、紙帶、單位、乘回與理由由成人確認。</p><div class="answer" hidden>參考答案：'+esc(q.answer)+'</div></article>'}
+function render(items,n){let sheet=$('#sheet'),pages=[];for(let start=0;start<items.length;start+=30)pages.push('<section class="page"><div class="page-head"><h2>第 11 單元：整數相除的分數商意義</h2><span>練習編號 '+esc(n)+'　｜　'+items.length+' 題候選</span></div><div class="question-list">'+items.slice(start,start+30).map((q,i)=>question(q,start+i)).join('')+'</div></section>');sheet.innerHTML=pages.join('')+'<section class="page key" id="key" hidden><h2>家長參考答案</h2>'+items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'</p>').join('')+'</section>';sheet.querySelectorAll('article').forEach((card,i)=>{let q=items[i],f=card.querySelector('.feedback'),fields=[...card.querySelectorAll('article > label input,article > label select')];if(['share','measure'].includes(q.facet)){let taken=0,touched=false,state=card.querySelector('.model-state');function show(msg){state.dataset.touched=touched?'1':'0';if(q.facet==='share')state.textContent=msg+'每人已得 '+taken+'/'+q.b+' 個；還有 '+(q.a-taken)+' 張的等量未分。';else{let remaining=q.a-taken*q.b;state.textContent=msg+'已取 '+taken+' 個完整份，尚有 '+remaining+' 公尺。'+(remaining>0&&remaining<q.b?'不足一份，相當於 '+remaining+'/'+q.b+' 份。':'')}}card.querySelector('.take').onclick=()=>{touched=true;if(q.facet==='share'?taken>=q.a:(taken+1)*q.b>q.a){show('不能再取完整份。');return}taken++;show('')};card.querySelector('.reset-model').onclick=()=>{taken=0;touched=false;show('已清空。')}}fields.forEach(x=>{x.oninput=()=>f.textContent='';x.onchange=()=>f.textContent=''});card.querySelector('.check').onclick=()=>{if(fields.some(x=>!x.value.trim())){f.textContent='請先填寫商並選擇所需角色。';return}let v=fraction(card.querySelector('.result').value),ok=v!==null&&v[0]*BigInt(q.b)===BigInt(q.a)*v[1]&&(q.facet!=='roles'||card.querySelector('.share-role').value==='人數'&&card.querySelector('.measure-role').value==='每份長度');f.textContent=ok?'商與角色正確；真實材料、單位及理由請成人確認。':'請再檢查商、分母或除數角色。'}});toggle()}
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let key=$('#key');if(key)key.hidden=!$('#showKey').checked}$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;$('#unit').onchange=()=>{let u=$('#unit').value;if(u==='10')location.href='g5-u10-sheet-draft-20261120.html';else if(u==='09')location.href='g5-u09-sheet-draft-20261120.html';else if(u==='08')location.href='g5-u08-sheet-draft-20261120.html';else if(u==='07')location.href='g5-u07-sheet-draft-20261120.html';else if(u==='06')location.href='g5-u06-sheet-draft-20261119.html';else if(['01','02','03','04','05'].includes(u))location.href='g5-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':u==='05'?'-sheet-draft-20261119.html':'-sheet-draft-20261113.html')};$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){alert('請輸入 1 至 2147483646 的練習編號。');return}$('#summary').textContent='';render(shuffle(SOURCE,n),n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(card=>{if([...card.querySelectorAll('article > label input,article > label select,article > label textarea')].some(x=>x.value.trim())||card.querySelector('.model-state')?.dataset.touched==='1'){n++;card.querySelector('.check').click()}});$('#summary').textContent='已處理 '+n+' 題填寫或操作；實物、單位與理由請成人確認。'};$('#show').click();
+</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="12")location.href="g5-u12-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="13")location.href="g5-u13-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="14")location.href="g5-u14-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="15")location.href="g5-u15-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="16")location.href="g5-u16-sheet-draft-20261123.html"});</script><!-- G5_U17_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='17')location.href='g5-u17-sheet-draft-20261130.html'});</script><!-- G5_U18_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='18')location.href='g5-u18-sheet-draft-20261130.html'});</script><!-- G5_U19_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='19')location.href='g5-u19-sheet-draft-20261130.html'});</script><!-- G5_U20_ROUTE_20261201 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='20')location.href='g5-u20-sheet-draft-20261201.html'});</script><!-- G5_U21_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='21')location.href='g5-u21-sheet-draft-20261202.html'});</script><!-- G5_U22_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='22')location.href='g5-u22-sheet-draft-20261202.html'});</script><!-- G5_U23_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='23')location.href='g5-u23-sheet-draft-20261202.html'});</script><!-- G5_U24_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='24')location.href='g5-u24-sheet-draft-20261202.html'});</script><!-- G5_U25_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='25')location.href='g5-u25-sheet-draft-20261203.html'});</script><!-- G5_U26_U30_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=26&&n<=30)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U31_U40_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=31&&n<=40)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U41_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='41')location.href='g5-u41-sheet-draft-20261203.html'});</script><style id="paper-choices">
+.paper-options{display:none!important}
+@media print{
+  select.has-paper-options{display:none!important}
+  .paper-options{display:inline!important;white-space:normal;color:#111;font-size:11pt;line-height:1.65}
+  .paper-options span{display:inline-block;max-width:100%;margin-right:.75em;overflow-wrap:anywhere}
+}
+</style>
+<script>
+(()=>{
+  function clearChoices(){
+    document.querySelectorAll('.paper-options').forEach(node=>node.remove());
+    document.querySelectorAll('select.has-paper-options').forEach(node=>node.classList.remove('has-paper-options'));
+  }
+  window.addEventListener('beforeprint',()=>{
+    clearChoices();
+    for(const field of document.querySelectorAll('article select, #mList select')){
+      if(field.options.length<2 || !field.options[0].text.includes('請選擇'))continue;
+      const choices=document.createElement('span');
+      choices.className='paper-options';
+      for(const option of Array.from(field.options).slice(1)){
+        const item=document.createElement('span');
+        item.textContent=(option.selected?'● ':'○ ')+option.text;
+        choices.append(item);
+      }
+      field.after(choices);
+      field.classList.add('has-paper-options');
+    }
+  });
+  window.addEventListener('afterprint',clearChoices);
+})();
+</script>
+</body></html>

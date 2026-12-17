@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五年級第14單元審查稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}.grid-scroll{max-width:100%;overflow-x:auto}.fraction-grid{display:grid;grid-template-columns:repeat(var(--cols),44px);width:max-content}.fraction-grid .cell{width:44px;height:44px;font:inherit;border:1px solid var(--line)}.fraction-grid .cell[data-state="1"]{background:#ffe9a8}.fraction-grid .cell[data-state="2"]{background:#cde6ff}.fraction-grid .cell[data-state="3"]{background:#b9dbb5}.fraction-grid .cell:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}@media screen and (max-width:600px){select,input,textarea,.controls>*{min-width:0;max-width:100%;box-sizing:border-box}.controls,.item{overflow-wrap:anywhere}}</style><style id="keep-question-together">@media print{#sheet .question-list>article.item{page-break-inside:avoid;break-inside:avoid}#sheet .page-head{break-after:avoid}}</style></head><body><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="landing.html#grades">回年級選單</a>　｜　五年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元　十進位系統：大數至千兆與三位小數（練習 150 題、精熟 10 題）</option><option value="02">第 2 單元　乘除10與大數簡便計算（練習 150 題、精熟 10 題）</option><option value="03">第 3 單元　三步驟情境併式與分配律連結（練習 150 題、精熟 10 題）</option><option value="04">第 4 單元　平均的意義與應用（練習 150 題、精熟 10 題）</option><option value="05">第 5 單元　因數、公因數與最大公因數（不短除）（練習 150 題、精熟 10 題）</option><option value="06">第 6 單元　倍數、公倍數與最小公倍數（不短除）（練習 150 題、精熟 10 題）</option><option value="07">第 7 單元　約分擴分與異分母比較（練習 150 題、精熟 10 題）</option><option value="08">第 8 單元　通分與異分母加減（練習 150 題、精熟 10 題）</option><option value="09">第 9 單元　整數乘分數的意義（練習 150 題、精熟 10 題）</option><option value="10">第 10 單元　分數乘分數與約分策略（練習 150 題、精熟 10 題）</option><option value="11">第 11 單元　整數相除的分數商意義（練習 150 題、精熟 10 題）</option><option value="12">第 12 單元　分數除以整數的意義與計算（練習 150 題、精熟 10 題）</option><option value="13">第 13 單元　乘以0.1、0.01與小數乘法意義（練習 150 題、精熟 10 題）</option><option value="14" selected>第 14 單元　小數乘法直式與乘積大小（練習 150 題、精熟 10 題）</option><option value="15">第 15 單元　整數小數除以整數與小數商（練習 150 題、精熟 10 題）</option><option value="16">第 16 單元　除不盡取概數與指定真分數對應小數（練習 150 題、精熟 10 題）</option><option value="17">第 17 單元　比率與百分率（不大於100%）（練習 150 題、精熟 10 題）</option><option value="18">第 18 單元　折與成的生活應用（練習 150 題、精熟 10 題）</option><option value="19">第 19 單元　小數四捨五入與生活概數（練習 150 題、精熟 10 題）</option><option value="20">第 20 單元　公畝公頃平方公里與量感換算（練習 150 題、精熟 10 題）</option><option value="21">第 21 單元　公噸與公斤換算應用（練習 150 題、精熟 10 題）</option><option value="22">第 22 單元　立方公尺實測、量感與估測（練習 150 題、精熟 10 題）</option><option value="23">第 23 單元　容量容積與液體體積（練習 150 題、精熟 10 題）</option><option value="24">第 24 單元　不規則物體體積的操作（練習 150 題、精熟 10 題）</option><option value="25">第 25 單元　分數小數時間的乘除應用（練習 150 題、精熟 10 題）</option><option value="26">第 26 單元　三角形內角和、邊長關係與推理（練習 150 題、精熟 10 題）</option><option value="27">第 27 單元　四邊形性質與簡單推理（練習 150 題、精熟 10 題）</option><option value="28">第 28 單元　三角形面積切割重組與公式（練習 150 題、精熟 10 題）</option><option value="29">第 29 單元　平行四邊形梯形面積重組與公式（練習 150 題、精熟 10 題）</option><option value="30">第 30 單元　扇形圓心角與幾分之幾圓（練習 150 題、精熟 10 題）</option><option value="31">第 31 單元　指定半徑圓心角扇形作圖（練習 150 題、精熟 10 題）</option><option value="32">第 32 單元　線對稱觀察與操作（練習 150 題、精熟 10 題）</option><option value="33">第 33 單元　線對稱製圖與簡單推理（練習 150 題、精熟 10 題）</option><option value="34">第 34 單元　正長方體體積（練習 150 題、精熟 10 題）</option><option value="35">第 35 單元　正長方體表面積（不背公式）（練習 150 題、精熟 10 題）</option><option value="36">第 36 單元　面與面平行垂直的實作觀察（練習 150 題、精熟 10 題）</option><option value="37">第 37 單元　球與柱體錐體的操作辨認（練習 150 題、精熟 10 題）</option><option value="38">第 38 單元　柱錐構成要素與展開實作（練習 150 題、精熟 10 題）</option><option value="39">第 39 單元　分配律與乘除混合規律（練習 150 題、精熟 10 題）</option><option value="40">第 40 單元　生活折線圖製作與使用時機（練習 150 題、精熟 10 題）</option><option value="41">第 41 單元　全年綜合複習與必要操作確認（練習 150 題、精熟 10 題）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 150 題；切換或重新產生會清除作答。</p><strong>試用／審查中：20 題來源改編變式與 130 題自編練習，精熟練習另列，教學待審。</strong><p>含乘積大小、直式、位值與應用；精熟已接入，直式與理由待真人確認。</p></section><section id="mastery-local" class="page controls" aria-label="精熟練習">
+<h2>精熟練習（10 題）</h2>
+<p>限時 5 分鐘。只填數值。分數可寫成 3/4，帶分數請先化成假分數。算式與理由另寫在紙上。交卷或時間到後可查看解法。重新整理會清除作答。</p>
+<button type="button" id="mastery-start">開始精熟練習</button>
+<span id="mastery-timer" role="timer"></span>
+<ol id="mastery-items"></ol>
+<button type="button" id="mastery-submit" hidden>交卷</button>
+<p role="status" id="mastery-result"></p>
+</section>
+<style>
+#mastery-local{overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+#mastery-local li{margin-block:1em}
+#mastery-local input{width:9em;max-width:80%;min-width:0;box-sizing:border-box;font-size:16px}
+#mastery-local [hidden]{display:none!important}
+#mastery-timer{margin-inline-start:1em;font-variant-numeric:tabular-nums}
+@media print{#mastery-local{display:none!important}}
+@media screen and (max-width:600px){select,input,textarea,.controls>*{min-width:0;max-width:100%;box-sizing:border-box}.controls,.item{overflow-wrap:anywhere}}</style>
+<script>
+const MASTERY=[{"id":"G5-U14-M1","prompt":"算出 3.7 × 0.6。","expected":2.22,"unit":"","explanation":"37 × 6 ＝ 222，積要點出兩位小數。"},{"id":"G5-U14-M2","prompt":"8 個百分之一的 0.7 倍是多少？","expected":0.056,"unit":"","explanation":"0.08 × 0.7 ＝ 0.056，即 56 個千分之一。"},{"id":"G5-U14-M3","prompt":"長方形地墊長 2.35 公尺，寬 1.2 公尺，面積是多少平方公尺？","expected":2.82,"unit":"平方公尺","explanation":"長乘寬，2.35 × 1.2 ＝ 2.82。"},{"id":"G5-U14-M4","prompt":"6.4 公升的果汁用去總量的 0.25 倍，用去多少公升？","expected":1.6,"unit":"公升","explanation":"6.4 × 0.25 ＝ 1.6，剛好是原量的四分之一。"},{"id":"G5-U14-M5","prompt":"已知 42 × 36 ＝ 1512，則 0.42 × 0.36 是多少？","expected":0.1512,"unit":"","explanation":"兩數都縮為百分之一，積縮為萬分之一，得到 0.1512。"},{"id":"G5-U14-M6","prompt":"有人把 4.85 × 0.9 算成 43.65，請填正確的積。","expected":4.365,"unit":"","explanation":"乘數小於 1，積應小於 4.85。485 × 9 ＝ 4365，積是 4.365。"},{"id":"G5-U14-M7","prompt":"電線每公尺重 0.65 公斤，2.4 公尺重多少公斤？","expected":1.56,"unit":"公斤","explanation":"0.65 × 2.4 ＝ 1.56。"},{"id":"G5-U14-M8","prompt":"原長 7.2 公分的彈簧拉長到原長的 1.05 倍，現在長幾公分？","expected":7.56,"unit":"公分","explanation":"7.2 × 1.05 ＝ 7.2 ＋ 0.36 ＝ 7.56。"},{"id":"G5-U14-M9","prompt":"邊長 0.34 公尺的正方形，面積是多少平方公尺？","expected":0.1156,"unit":"平方公尺","explanation":"邊長相乘，0.34 × 0.34 ＝ 0.1156。"},{"id":"G5-U14-M10","prompt":"從 8.5 × 0.12 和 8.5 × 1.2 中，選出積比 8.5 小的算式，填入它的積。","expected":1.02,"unit":"","explanation":"0.12 小於 1，選 8.5 × 0.12 ＝ 1.02。"}];
+(()=>{
+ const get=id=>document.getElementById('mastery-'+id);
+ const start=get('start'),submit=get('submit'),timer=get('timer'),list=get('items'),result=get('result');
+ let deadline=0,interval;
+ function matches(s,q){
+  const t=s.normalize('NFKC').trim();
+  if(!/^[+-]?\d+(?:\.\d+)?(?:\/\d+)?$/.test(t))return false;
+  const [n,d='1']=t.split('/');
+  const [a,b='1']=String(q.expected).split('/');
+  const decimal=x=>[BigInt(x.replace('.','')),10n**BigInt((x.split('.')[1]||'').length)];
+  const [v,w]=decimal(n),[x,y]=decimal(a);
+  return BigInt(d)>0n&&v*y*BigInt(b)===x*w*BigInt(d);
+ }
+ function finish(){
+  if(!deadline)return;
+  const expired=Date.now()>=deadline;
+  clearInterval(interval);deadline=0;
+  let score=0;
+  [...list.children].forEach((li,i)=>{
+   const input=li.querySelector('input'),q=MASTERY[i],ok=matches(input.value,q);
+   input.disabled=true;
+   if(ok)score++;
+   const feedback=document.createElement('p');
+   feedback.textContent=(ok?'正確':input.value.trim()?'再想想':'未作答')+'。參考答案 '+q.expected+(q.unit||'')+'。'+q.explanation;
+   li.append(feedback);
+  });
+  result.textContent=(expired?'時間到':'已交卷')+'，數值答對 '+score+'／10 題。算式與理由請另行核對。';
+  timer.textContent='';start.textContent='重新練習';start.disabled=false;submit.hidden=true;
+  result.tabIndex=-1;result.focus();
+ }
+ function tick(){
+  const t=Math.ceil((deadline-Date.now())/1000);
+  if(t<=0)return finish();
+  timer.textContent='剩餘 '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ }
+ start.onclick=()=>{
+  if(deadline)return;
+  list.replaceChildren();result.textContent='';
+  MASTERY.forEach(q=>{
+   const li=document.createElement('li'),label=document.createElement('label'),input=document.createElement('input');
+   input.type='text';input.maxLength=40;input.autocomplete='off';
+   label.append(q.prompt,document.createElement('br'),input,' '+(q.unit||''));
+   li.append(label);list.append(li);
+  });
+  start.disabled=true;submit.hidden=false;deadline=Date.now()+300000;interval=setInterval(tick,250);tick();
+  list.querySelector('input').focus();
+ };
+ list.addEventListener('beforeinput',e=>{if(deadline&&Date.now()>=deadline){e.preventDefault();finish()}});
+ submit.onclick=finish;
+})();
+</script>
+
+
+<div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p></section></main><script>const SOURCE=[{"id":"ADAPTED-01","facet":"scale","a":11,"b":10,"c":5,"d":10,"prompt":"先判斷1.1×0.5的乘積與原量1.1相比變大、變小或不變，說明理由，再用直式計算並檢查小數位值。","answer":"1.1×0.5＝0.55；變小。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-02","facet":"scale","a":12,"b":10,"c":10,"d":10,"prompt":"先判斷1.2×1.0的乘積與原量1.2相比變大、變小或不變，說明理由，再用直式計算並檢查小數位值。","answer":"1.2×1.0＝1.20；不變。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-03","facet":"scale","a":13,"b":10,"c":15,"d":10,"prompt":"先判斷1.3×1.5的乘積與原量1.3相比變大、變小或不變，說明理由，再用直式計算並檢查小數位值。","answer":"1.3×1.5＝1.95；變大。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-04","facet":"scale","a":14,"b":10,"c":5,"d":10,"prompt":"先判斷1.4×0.5的乘積與原量1.4相比變大、變小或不變，說明理由，再用直式計算並檢查小數位值。","answer":"1.4×0.5＝0.70；變小。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-05","facet":"scale","a":15,"b":10,"c":10,"d":10,"prompt":"先判斷1.5×1.0的乘積與原量1.5相比變大、變小或不變，說明理由，再用直式計算並檢查小數位值。","answer":"1.5×1.0＝1.50；不變。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-06","facet":"scale","a":16,"b":10,"c":15,"d":10,"prompt":"在數線上標出1.6。預測1.6×1.5的積落在標記左邊、右邊或與標記重合，說明理由。列直式核對小數點。","answer":"1.6×1.5＝2.40；變大。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-07","facet":"scale","a":17,"b":10,"c":5,"d":10,"prompt":"在數線上標出1.7。預測1.7×0.5的積落在標記左邊、右邊或與標記重合，說明理由。列直式核對小數點。","answer":"1.7×0.5＝0.85；變小。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-08","facet":"scale","a":18,"b":10,"c":10,"d":10,"prompt":"在數線上標出1.8。預測1.8×1.0的積落在標記左邊、右邊或與標記重合，說明理由。列直式核對小數點。","answer":"1.8×1.0＝1.80；不變。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-09","facet":"scale","a":19,"b":10,"c":15,"d":10,"prompt":"在數線上標出1.9。預測1.9×1.5的積落在標記左邊、右邊或與標記重合，說明理由。列直式核對小數點。","answer":"1.9×1.5＝2.85；變大。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-10","facet":"scale","a":20,"b":10,"c":5,"d":10,"prompt":"在數線上標出2。預測2.0×0.5的積落在標記左邊、右邊或與標記重合，說明理由。列直式核對小數點。","answer":"2.0×0.5＝1.00；變小。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-11","facet":"scale","a":21,"b":10,"c":10,"d":10,"prompt":"把長2.1公尺的線段改畫成原長的1倍。先判斷新長和原長相比有何變化並解釋，再列直式算出新長，檢查小數位值。","answer":"2.1×1.0＝2.10公尺；不變。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-12","facet":"scale","a":22,"b":10,"c":15,"d":10,"prompt":"把長2.2公尺的線段改畫成原長的1.5倍。先判斷新長和原長相比有何變化並解釋，再列直式算出新長，檢查小數位值。","answer":"2.2×1.5＝3.30公尺；變大。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-13","facet":"scale","a":23,"b":10,"c":5,"d":10,"prompt":"把長2.3公尺的線段改畫成原長的0.5倍。先判斷新長和原長相比有何變化並解釋，再列直式算出新長，檢查小數位值。","answer":"2.3×0.5＝1.15公尺；變小。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-14","facet":"scale","a":24,"b":10,"c":10,"d":10,"prompt":"把長2.4公尺的線段改畫成原長的1倍。先判斷新長和原長相比有何變化並解釋，再列直式算出新長，檢查小數位值。","answer":"2.4×1.0＝2.40公尺；不變。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-15","facet":"scale","a":25,"b":10,"c":15,"d":10,"prompt":"把長2.5公尺的線段改畫成原長的1.5倍。先判斷新長和原長相比有何變化並解釋，再列直式算出新長，檢查小數位值。","answer":"2.5×1.5＝3.75公尺；變大。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-16","facet":"scale","a":26,"b":10,"c":5,"d":10,"prompt":"比較2.6×0.5與2.6×1，先從乘數看出積比原量大、小或相等，說出理由。用直式求前一式的積，核對小數位值。","answer":"2.6×0.5＝1.30；變小。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-17","facet":"scale","a":27,"b":10,"c":10,"d":10,"prompt":"比較2.7×1.0與2.7×1，先從乘數看出積比原量大、小或相等，說出理由。用直式求前一式的積，核對小數位值。","answer":"2.7×1.0＝2.70；不變。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-18","facet":"scale","a":28,"b":10,"c":15,"d":10,"prompt":"比較2.8×1.5與2.8×1，先從乘數看出積比原量大、小或相等，說出理由。用直式求前一式的積，核對小數位值。","answer":"2.8×1.5＝4.20；變大。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-19","facet":"scale","a":29,"b":10,"c":5,"d":10,"prompt":"比較2.9×0.5與2.9×1，先從乘數看出積比原量大、小或相等，說出理由。用直式求前一式的積，核對小數位值。","answer":"2.9×0.5＝1.45；變小。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-20","facet":"scale","a":30,"b":10,"c":10,"d":10,"prompt":"比較3.0×1.0與3×1，先從乘數看出積比原量大、小或相等，說出理由。用直式求前一式的積，核對小數位值。","answer":"3.0×1.0＝3.00；不變。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"a":13,"b":10,"c":100,"d":100,"id":"LOCAL-101","facet":"scale","prompt":"原圖寬1.3公分，影印後寬度為原來的1倍。預測寬度怎麼變，說明理由，再用直式算出印後寬度。","answer":"1.3×1＝1.3公分；乘數等於1，不變。","origin":"本機自編（待審）"},{"a":56,"b":100,"c":16,"d":10,"id":"LOCAL-102","facet":"vertical","prompt":"計算0.56×1.6。先把兩個因數各取到整數位估算，再列直式，用估算結果檢查小數點。","answer":"0.56×1.6＝0.896；先算56×16＝896，再除以1000。","origin":"本機自編（待審）"},{"a":99,"b":100,"c":29,"d":10,"id":"LOCAL-103","facet":"vertical","prompt":"把0.99×2.9的兩個因數分別乘以100和10，用整數乘法計算。要還原原式的積，小數點要往哪裡移幾位？填原式的積。","answer":"0.99×2.9＝2.871；以99×29計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":52,"b":10,"c":12,"d":10,"id":"LOCAL-104","facet":"vertical","prompt":"小明寫下5.2×1.2＝62.4。用估算檢查，再用直式算出正確的積，說明錯誤答案是正確值的幾倍。","answer":"5.2×1.2＝6.24；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":185,"b":100,"c":6,"d":10,"id":"LOCAL-105","facet":"vertical","prompt":"每公尺電線重1.85公斤，0.6公尺重多少公斤？請列直式，填入數值。","answer":"1.85×0.6＝1.11公斤。","origin":"本機自編（待審）"},{"a":228,"b":100,"c":8,"d":10,"id":"LOCAL-106","facet":"scale","prompt":"把2.28公升視為一份，要準備0.8份。先比較總量與一份的大小，再列直式求總公升數。","answer":"2.28×0.8＝1.824公升；乘數小於1，變小。","origin":"本機自編（待審）"},{"a":91,"b":10,"c":21,"d":10,"id":"LOCAL-107","facet":"vertical","prompt":"長方形卡片長、寬分別為9.1和2.1公分。先估面積，再列直式求精確面積，檢查小數點位置。","answer":"9.1×2.1＝19.11平方公分；先算91×21＝1911，再除以100。","origin":"本機自編（待審）"},{"a":314,"b":100,"c":4,"d":10,"id":"LOCAL-108","facet":"vertical","prompt":"已知314×4＝1256。用這項資料算出3.14×0.4，解釋怎樣把整數乘積還原成小數。","answer":"3.14×0.4＝1.256；以314×4計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":357,"b":100,"c":107,"d":100,"id":"LOCAL-109","facet":"vertical","prompt":"小明將3.57放大10倍後乘以1.07，得到38.199。若要算原式3.57×1.07，還需哪一步？用直式確認正確的積。","answer":"3.57×1.07＝3.8199；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":40,"b":10,"c":3,"d":10,"id":"LOCAL-110","facet":"vertical","prompt":"長方形花圃長4公尺、寬0.3公尺，面積是多少平方公尺？請列直式，填入數值。","answer":"4×0.3＝1.2平方公尺。","origin":"本機自編（待審）"},{"a":443,"b":100,"c":13,"d":10,"id":"LOCAL-111","facet":"scale","prompt":"算式4.43×1.3中，若把第二個因數和1比較，可以預測積和4.43的關係嗎？寫下預測，再用直式驗證。","answer":"4.43×1.3＝5.759；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":486,"b":100,"c":26,"d":10,"id":"LOCAL-112","facet":"vertical","prompt":"每分鐘流出4.86公升水。水流速度固定，2.6分鐘流出多少公升？先估計，再用直式計算並核對。","answer":"4.86×2.6＝12.636公升；先算486×26＝12636，再除以1000。","origin":"本機自編（待審）"},{"a":79,"b":10,"c":159,"d":100,"id":"LOCAL-113","facet":"vertical","prompt":"將7.9×1.59的兩個因數分別寫成分母是10和100的分數。用分母的乘積解釋小數點的位置，再填小數乘積。","answer":"7.9×1.59＝12.561；以79×159計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":572,"b":100,"c":22,"d":10,"id":"LOCAL-114","facet":"vertical","prompt":"小明說5.72×2.2的積是125.84。把兩個因數先改寫成分數，核對位值，再用直式求正確的積。","answer":"5.72×2.2＝12.584；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":615,"b":100,"c":8,"d":10,"id":"LOCAL-115","facet":"vertical","prompt":"每公斤水果售價為6.15元，買0.8公斤，未取概數前是多少元？請列直式，填入數值。","answer":"6.15×0.8＝4.92元。","origin":"本機自編（待審）"},{"a":28,"b":10,"c":18,"d":10,"id":"LOCAL-116","facet":"scale","prompt":"一條繩長2.8公尺，另一條是它的1.8倍。先說第二條比第一條長、短或一樣長，再用直式求第二條的長度。","answer":"2.8×1.8＝5.04公尺；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":701,"b":100,"c":211,"d":100,"id":"LOCAL-117","facet":"vertical","prompt":"用直式求7.01×2.11的積。交換兩因數再算一次，檢查兩次的小數點是否放在相同位置。","answer":"7.01×2.11＝14.7911；先算701×211＝147911，再除以10000。","origin":"本機自編（待審）"},{"a":744,"b":100,"c":14,"d":10,"id":"LOCAL-118","facet":"vertical","prompt":"用直式算7.44×1.4。先按整數乘法算，標出兩個因數各有幾位小數，說明怎麼決定積的小數點位置。","answer":"7.44×1.4＝10.416；以744×14計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":67,"b":10,"c":27,"d":10,"id":"LOCAL-119","facet":"vertical","prompt":"小明把6.7公尺和2.7公尺相乘，記下面積180.9平方公尺。列直式重算長方形面積，解釋位值錯誤。","answer":"6.7×2.7＝18.09平方公尺；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":830,"b":100,"c":5,"d":10,"id":"LOCAL-120","facet":"vertical","prompt":"每分鐘注入8.3公升水，照這個速度，0.5分鐘注入幾公升？請列直式，填入數值。","answer":"8.3×0.5＝4.15公升。","origin":"本機自編（待審）"},{"a":873,"b":100,"c":263,"d":100,"id":"LOCAL-121","facet":"scale","prompt":"指針起初指向8.73，調整後的讀數是原來的2.63倍。先判斷讀數如何變化，再列直式求新讀數。","answer":"8.73×2.63＝22.9599；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":16,"b":10,"c":6,"d":10,"id":"LOCAL-122","facet":"vertical","prompt":"一公尺纜線重1.6公斤。用好算的數估計0.6公尺的重量，再列直式求精確重量。","answer":"1.6×0.6＝0.96公斤；先算16×6＝96，再除以100。","origin":"本機自編（待審）"},{"a":59,"b":100,"c":19,"d":10,"id":"LOCAL-123","facet":"vertical","prompt":"計算機顯示1121，這是把0.59×1.9的兩個小數點都拿掉後算出的積。說明它是原積的幾倍，求正確的積。","answer":"0.59×1.9＝1.121；以59×19計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":102,"b":100,"c":32,"d":10,"id":"LOCAL-124","facet":"vertical","prompt":"小明算1.02×3.2時把正確的積多乘了10，寫成32.64。先將錯誤結果還原，再用直式驗算。","answer":"1.02×3.2＝3.264；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":55,"b":10,"c":2,"d":10,"id":"LOCAL-125","facet":"vertical","prompt":"步道全長5.5公里，小文走了全長的0.2倍，走了多少公里？請列直式，填入數值。","answer":"5.5×0.2＝1.1公里。","origin":"本機自編（待審）"},{"a":188,"b":100,"c":10,"d":10,"id":"LOCAL-126","facet":"scale","prompt":"原圖寬1.88公分，影印後寬度為原來的1倍。預測寬度怎麼變，說明理由，再用直式算出印後寬度。","answer":"1.88×1＝1.88公分；乘數等於1，不變。","origin":"本機自編（待審）"},{"a":231,"b":100,"c":11,"d":10,"id":"LOCAL-127","facet":"vertical","prompt":"計算2.31×1.1。先把兩個因數各取到整數位估算，再列直式，用估算結果檢查小數點。","answer":"2.31×1.1＝2.541；先算231×11＝2541，再除以1000。","origin":"本機自編（待審）"},{"a":94,"b":10,"c":24,"d":10,"id":"LOCAL-128","facet":"vertical","prompt":"把9.4×2.4的兩個因數分別乘以10和10，用整數乘法計算。要還原原式的積，小數點要往哪裡移幾位？填原式的積。","answer":"9.4×2.4＝22.56；以94×24計算後，小數點左移2位。","origin":"本機自編（待審）"},{"a":317,"b":100,"c":67,"d":100,"id":"LOCAL-129","facet":"vertical","prompt":"小明寫下3.17×0.67＝21.239。用估算檢查，再用直式算出正確的積，說明錯誤答案是正確值的幾倍。","answer":"3.17×0.67＝2.1239；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":360,"b":100,"c":7,"d":10,"id":"LOCAL-130","facet":"vertical","prompt":"每公尺電線重3.6公斤，0.7公尺重多少公斤？請列直式，填入數值。","answer":"3.6×0.7＝2.52公斤。","origin":"本機自編（待審）"},{"a":43,"b":10,"c":3,"d":10,"id":"LOCAL-131","facet":"scale","prompt":"把4.3公升視為一份，要準備0.3份。先比較總量與一份的大小，再列直式求總公升數。","answer":"4.3×0.3＝1.29公升；乘數小於1，變小。","origin":"本機自編（待審）"},{"a":446,"b":100,"c":16,"d":10,"id":"LOCAL-132","facet":"vertical","prompt":"長方形卡片長、寬分別為4.46和1.6公分。先估面積，再列直式求精確面積，檢查小數點位置。","answer":"4.46×1.6＝7.136平方公分；先算446×16＝7136，再除以1000。","origin":"本機自編（待審）"},{"a":489,"b":100,"c":119,"d":100,"id":"LOCAL-133","facet":"vertical","prompt":"已知489×119＝58191。用這項資料算出4.89×1.19，解釋怎樣把整數乘積還原成小數。","answer":"4.89×1.19＝5.8191；以489×119計算後，小數點左移4位。","origin":"本機自編（待審）"},{"a":82,"b":10,"c":12,"d":10,"id":"LOCAL-134","facet":"vertical","prompt":"小明將8.2放大10倍後乘以1.2，得到98.4。若要算原式8.2×1.2，還需哪一步？用直式確認正確的積。","answer":"8.2×1.2＝9.84；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":575,"b":100,"c":4,"d":10,"id":"LOCAL-135","facet":"vertical","prompt":"長方形花圃長5.75公尺、寬0.4公尺，面積是多少平方公尺？請列直式，填入數值。","answer":"5.75×0.4＝2.3平方公尺。","origin":"本機自編（待審）"},{"a":618,"b":100,"c":8,"d":10,"id":"LOCAL-136","facet":"scale","prompt":"算式6.18×0.8中，若把第二個因數和1比較，可以預測積和6.18的關係嗎？寫下預測，再用直式驗證。","answer":"6.18×0.8＝4.944；乘數小於1，變小。","origin":"本機自編（待審）"},{"a":31,"b":10,"c":171,"d":100,"id":"LOCAL-137","facet":"vertical","prompt":"每分鐘流出3.1公升水。水流速度固定，1.71分鐘流出多少公升？先估計，再用直式計算並核對。","answer":"3.1×1.71＝5.301公升；先算31×171＝5301，再除以1000。","origin":"本機自編（待審）"},{"a":704,"b":100,"c":4,"d":10,"id":"LOCAL-138","facet":"vertical","prompt":"將7.04×0.4的兩個因數分別寫成分母是100和10的分數。用分母的乘積解釋小數點的位置，再填小數乘積。","answer":"7.04×0.4＝2.816；以704×4計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":747,"b":100,"c":17,"d":10,"id":"LOCAL-139","facet":"vertical","prompt":"小明說7.47×1.7的積是126.99。把兩個因數先改寫成分數，核對位值，再用直式求正確的積。","answer":"7.47×1.7＝12.699；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":70,"b":10,"c":9,"d":10,"id":"LOCAL-140","facet":"vertical","prompt":"每公斤水果售價為7元，買0.9公斤，未取概數前是多少元？請列直式，填入數值。","answer":"7×0.9＝6.3元。","origin":"本機自編（待審）"},{"a":833,"b":100,"c":223,"d":100,"id":"LOCAL-141","facet":"scale","prompt":"一條繩長8.33公尺，另一條是它的2.23倍。先說第二條比第一條長、短或一樣長，再用直式求第二條的長度。","answer":"8.33×2.23＝18.5759公尺；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":876,"b":100,"c":26,"d":10,"id":"LOCAL-142","facet":"vertical","prompt":"用直式求8.76×2.6的積。交換兩因數再算一次，檢查兩次的小數點是否放在相同位置。","answer":"8.76×2.6＝22.776；先算876×26＝22776，再除以1000。","origin":"本機自編（待審）"},{"a":19,"b":10,"c":9,"d":10,"id":"LOCAL-143","facet":"vertical","prompt":"用直式算1.9×0.9。先按整數乘法算，標出兩個因數各有幾位小數，說明怎麼決定積的小數點位置。","answer":"1.9×0.9＝1.71；以19×9計算後，小數點左移2位。","origin":"本機自編（待審）"},{"a":62,"b":100,"c":22,"d":10,"id":"LOCAL-144","facet":"vertical","prompt":"小明把0.62公尺和2.2公尺相乘，記下面積13.64平方公尺。列直式重算長方形面積，解釋位值錯誤。","answer":"0.62×2.2＝1.364平方公尺；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":105,"b":100,"c":6,"d":10,"id":"LOCAL-145","facet":"vertical","prompt":"每分鐘注入1.05公升水，照這個速度，0.6分鐘注入幾公升？請列直式，填入數值。","answer":"1.05×0.6＝0.63公升。","origin":"本機自編（待審）"},{"a":58,"b":10,"c":18,"d":10,"id":"LOCAL-146","facet":"scale","prompt":"指針起初指向5.8，調整後的讀數是原來的1.8倍。先判斷讀數如何變化，再列直式求新讀數。","answer":"5.8×1.8＝10.44；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":191,"b":100,"c":31,"d":10,"id":"LOCAL-147","facet":"vertical","prompt":"一公尺纜線重1.91公斤。用好算的數估計3.1公尺的重量，再列直式求精確重量。","answer":"1.91×3.1＝5.921公斤；先算191×31＝5921，再除以1000。","origin":"本機自編（待審）"},{"a":234,"b":100,"c":14,"d":10,"id":"LOCAL-148","facet":"vertical","prompt":"計算機顯示3276，這是把2.34×1.4的兩個小數點都拿掉後算出的積。說明它是原積的幾倍，求正確的積。","answer":"2.34×1.4＝3.276；以234×14計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":97,"b":10,"c":27,"d":100,"id":"LOCAL-149","facet":"vertical","prompt":"小明算9.7×0.27時把正確的積多乘了10，寫成26.19。先將錯誤結果還原，再用直式驗算。","answer":"9.7×0.27＝2.619；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":320,"b":100,"c":3,"d":10,"id":"LOCAL-150","facet":"vertical","prompt":"步道全長3.2公里，小文走了全長的0.3倍，走了多少公里？請列直式，填入數值。","answer":"3.2×0.3＝0.96公里。","origin":"本機自編（待審）"},{"a":363,"b":100,"c":10,"d":10,"id":"LOCAL-151","facet":"scale","prompt":"原圖寬3.63公分，影印後寬度為原來的1倍。預測寬度怎麼變，說明理由，再用直式算出印後寬度。","answer":"3.63×1＝3.63公分；乘數等於1，不變。","origin":"本機自編（待審）"},{"a":46,"b":10,"c":6,"d":10,"id":"LOCAL-152","facet":"vertical","prompt":"計算4.6×0.6。先把兩個因數各取到整數位估算，再列直式，用估算結果檢查小數點。","answer":"4.6×0.6＝2.76；先算46×6＝276，再除以100。","origin":"本機自編（待審）"},{"a":449,"b":100,"c":79,"d":100,"id":"LOCAL-153","facet":"vertical","prompt":"把4.49×0.79的兩個因數分別乘以100和100，用整數乘法計算。要還原原式的積，小數點要往哪裡移幾位？填原式的積。","answer":"4.49×0.79＝3.5471；以449×79計算後，小數點左移4位。","origin":"本機自編（待審）"},{"a":492,"b":100,"c":32,"d":10,"id":"LOCAL-154","facet":"vertical","prompt":"小明寫下4.92×3.2＝157.44。用估算檢查，再用直式算出正確的積，說明錯誤答案是正確值的幾倍。","answer":"4.92×3.2＝15.744；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":85,"b":10,"c":8,"d":10,"id":"LOCAL-155","facet":"vertical","prompt":"每公尺電線重8.5公斤，0.8公尺重多少公斤？請列直式，填入數值。","answer":"8.5×0.8＝6.8公斤。","origin":"本機自編（待審）"},{"a":578,"b":100,"c":28,"d":10,"id":"LOCAL-156","facet":"scale","prompt":"把5.78公升視為一份，要準備2.8份。先比較總量與一份的大小，再列直式求總公升數。","answer":"5.78×2.8＝16.184公升；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":621,"b":100,"c":131,"d":100,"id":"LOCAL-157","facet":"vertical","prompt":"長方形卡片長、寬分別為6.21和1.31公分。先估面積，再列直式求精確面積，檢查小數點位置。","answer":"6.21×1.31＝8.1351平方公分；先算621×131＝81351，再除以10000。","origin":"本機自編（待審）"},{"a":34,"b":10,"c":24,"d":10,"id":"LOCAL-158","facet":"vertical","prompt":"已知34×24＝816。用這項資料算出3.4×2.4，解釋怎樣把整數乘積還原成小數。","answer":"3.4×2.4＝8.16；以34×24計算後，小數點左移2位。","origin":"本機自編（待審）"},{"a":707,"b":100,"c":7,"d":10,"id":"LOCAL-159","facet":"vertical","prompt":"小明將7.07放大10倍後乘以0.7，得到49.49。若要算原式7.07×0.7，還需哪一步？用直式確認正確的積。","answer":"7.07×0.7＝4.949；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":750,"b":100,"c":5,"d":10,"id":"LOCAL-160","facet":"vertical","prompt":"長方形花圃長7.5公尺、寬0.5公尺，面積是多少平方公尺？請列直式，填入數值。","answer":"7.5×0.5＝3.75平方公尺。","origin":"本機自編（待審）"},{"a":73,"b":10,"c":183,"d":100,"id":"LOCAL-161","facet":"scale","prompt":"算式7.3×1.83中，若把第二個因數和1比較，可以預測積和7.3的關係嗎？寫下預測，再用直式驗證。","answer":"7.3×1.83＝13.359；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":836,"b":100,"c":16,"d":10,"id":"LOCAL-162","facet":"vertical","prompt":"每分鐘流出8.36公升水。水流速度固定，1.6分鐘流出多少公升？先估計，再用直式計算並核對。","answer":"8.36×1.6＝13.376公升；先算836×16＝13376，再除以1000。","origin":"本機自編（待審）"},{"a":879,"b":100,"c":29,"d":10,"id":"LOCAL-163","facet":"vertical","prompt":"將8.79×2.9的兩個因數分別寫成分母是100和10的分數。用分母的乘積解釋小數點的位置，再填小數乘積。","answer":"8.79×2.9＝25.491；以879×29計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":22,"b":10,"c":12,"d":10,"id":"LOCAL-164","facet":"vertical","prompt":"小明說2.2×1.2的積是26.4。把兩個因數先改寫成分數，核對位值，再用直式求正確的積。","answer":"2.2×1.2＝2.64；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":65,"b":100,"c":2,"d":10,"id":"LOCAL-165","facet":"vertical","prompt":"每公斤水果售價為0.65元，買0.2公斤，未取概數前是多少元？請列直式，填入數值。","answer":"0.65×0.2＝0.13元。","origin":"本機自編（待審）"},{"a":108,"b":100,"c":8,"d":10,"id":"LOCAL-166","facet":"scale","prompt":"一條繩長1.08公尺，另一條是它的0.8倍。先說第二條比第一條長、短或一樣長，再用直式求第二條的長度。","answer":"1.08×0.8＝0.864公尺；乘數小於1，變小。","origin":"本機自編（待審）"},{"a":61,"b":10,"c":21,"d":10,"id":"LOCAL-167","facet":"vertical","prompt":"用直式求6.1×2.1的積。交換兩因數再算一次，檢查兩次的小數點是否放在相同位置。","answer":"6.1×2.1＝12.81；先算61×21＝1281，再除以100。","origin":"本機自編（待審）"},{"a":194,"b":100,"c":4,"d":10,"id":"LOCAL-168","facet":"vertical","prompt":"用直式算1.94×0.4。先按整數乘法算，標出兩個因數各有幾位小數，說明怎麼決定積的小數點位置。","answer":"1.94×0.4＝0.776；以194×4計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":237,"b":100,"c":287,"d":100,"id":"LOCAL-169","facet":"vertical","prompt":"小明把2.37公尺和2.87公尺相乘，記下面積68.019平方公尺。列直式重算長方形面積，解釋位值錯誤。","answer":"2.37×2.87＝6.8019平方公尺；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":100,"b":10,"c":7,"d":10,"id":"LOCAL-170","facet":"vertical","prompt":"每分鐘注入10公升水，照這個速度，0.7分鐘注入幾公升？請列直式，填入數值。","answer":"10×0.7＝7公升。","origin":"本機自編（待審）"},{"a":323,"b":100,"c":13,"d":10,"id":"LOCAL-171","facet":"scale","prompt":"指針起初指向3.23，調整後的讀數是原來的1.3倍。先判斷讀數如何變化，再列直式求新讀數。","answer":"3.23×1.3＝4.199；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":366,"b":100,"c":26,"d":10,"id":"LOCAL-172","facet":"vertical","prompt":"一公尺纜線重3.66公斤。用好算的數估計2.6公尺的重量，再列直式求精確重量。","answer":"3.66×2.6＝9.516公斤；先算366×26＝9516，再除以1000。","origin":"本機自編（待審）"},{"a":49,"b":10,"c":39,"d":100,"id":"LOCAL-173","facet":"vertical","prompt":"計算機顯示1911，這是把4.9×0.39的兩個小數點都拿掉後算出的積。說明它是原積的幾倍，求正確的積。","answer":"4.9×0.39＝1.911；以49×39計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":452,"b":100,"c":22,"d":10,"id":"LOCAL-174","facet":"vertical","prompt":"小明算4.52×2.2時把正確的積多乘了10，寫成99.44。先將錯誤結果還原，再用直式驗算。","answer":"4.52×2.2＝9.944；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":495,"b":100,"c":4,"d":10,"id":"LOCAL-175","facet":"vertical","prompt":"步道全長4.95公里，小文走了全長的0.4倍，走了多少公里？請列直式，填入數值。","answer":"4.95×0.4＝1.98公里。","origin":"本機自編（待審）"},{"a":88,"b":10,"c":10,"d":10,"id":"LOCAL-176","facet":"scale","prompt":"原圖寬8.8公分，影印後寬度為原來的1倍。預測寬度怎麼變，說明理由，再用直式算出印後寬度。","answer":"8.8×1＝8.8公分；乘數等於1，不變。","origin":"本機自編（待審）"},{"a":581,"b":100,"c":91,"d":100,"id":"LOCAL-177","facet":"vertical","prompt":"計算5.81×0.91。先把兩個因數各取到整數位估算，再列直式，用估算結果檢查小數點。","answer":"5.81×0.91＝5.2871；先算581×91＝52871，再除以10000。","origin":"本機自編（待審）"},{"a":624,"b":100,"c":14,"d":10,"id":"LOCAL-178","facet":"vertical","prompt":"把6.24×1.4的兩個因數分別乘以100和10，用整數乘法計算。要還原原式的積，小數點要往哪裡移幾位？填原式的積。","answer":"6.24×1.4＝8.736；以624×14計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":37,"b":10,"c":27,"d":10,"id":"LOCAL-179","facet":"vertical","prompt":"小明寫下3.7×2.7＝99.9。用估算檢查，再用直式算出正確的積，說明錯誤答案是正確值的幾倍。","answer":"3.7×2.7＝9.99；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":710,"b":100,"c":9,"d":10,"id":"LOCAL-180","facet":"vertical","prompt":"每公尺電線重7.1公斤，0.9公尺重多少公斤？請列直式，填入數值。","answer":"7.1×0.9＝6.39公斤。","origin":"本機自編（待審）"},{"a":753,"b":100,"c":143,"d":100,"id":"LOCAL-181","facet":"scale","prompt":"把7.53公升視為一份，要準備1.43份。先比較總量與一份的大小，再列直式求總公升數。","answer":"7.53×1.43＝10.7679公升；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":76,"b":10,"c":6,"d":10,"id":"LOCAL-182","facet":"vertical","prompt":"長方形卡片長、寬分別為7.6和0.6公分。先估面積，再列直式求精確面積，檢查小數點位置。","answer":"7.6×0.6＝4.56平方公分；先算76×6＝456，再除以100。","origin":"本機自編（待審）"},{"a":839,"b":100,"c":19,"d":10,"id":"LOCAL-183","facet":"vertical","prompt":"已知839×19＝15941。用這項資料算出8.39×1.9，解釋怎樣把整數乘積還原成小數。","answer":"8.39×1.9＝15.941；以839×19計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":882,"b":100,"c":32,"d":10,"id":"LOCAL-184","facet":"vertical","prompt":"小明將8.82放大10倍後乘以3.2，得到282.24。若要算原式8.82×3.2，還需哪一步？用直式確認正確的積。","answer":"8.82×3.2＝28.224；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":25,"b":10,"c":6,"d":10,"id":"LOCAL-185","facet":"vertical","prompt":"長方形花圃長2.5公尺、寬0.6公尺，面積是多少平方公尺？請列直式，填入數值。","answer":"2.5×0.6＝1.5平方公尺。","origin":"本機自編（待審）"},{"a":68,"b":100,"c":28,"d":10,"id":"LOCAL-186","facet":"scale","prompt":"算式0.68×2.8中，若把第二個因數和1比較，可以預測積和0.68的關係嗎？寫下預測，再用直式驗證。","answer":"0.68×2.8＝1.904；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":111,"b":100,"c":11,"d":10,"id":"LOCAL-187","facet":"vertical","prompt":"每分鐘流出1.11公升水。水流速度固定，1.1分鐘流出多少公升？先估計，再用直式計算並核對。","answer":"1.11×1.1＝1.221公升；先算111×11＝1221，再除以1000。","origin":"本機自編（待審）"},{"a":64,"b":10,"c":24,"d":10,"id":"LOCAL-188","facet":"vertical","prompt":"將6.4×2.4的兩個因數分別寫成分母是10和10的分數。用分母的乘積解釋小數點的位置，再填小數乘積。","answer":"6.4×2.4＝15.36；以64×24計算後，小數點左移2位。","origin":"本機自編（待審）"},{"a":197,"b":100,"c":247,"d":100,"id":"LOCAL-189","facet":"vertical","prompt":"小明說1.97×2.47的積是48.659。把兩個因數先改寫成分數，核對位值，再用直式求正確的積。","answer":"1.97×2.47＝4.8659；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":240,"b":100,"c":3,"d":10,"id":"LOCAL-190","facet":"vertical","prompt":"每公斤水果售價為2.4元，買0.3公斤，未取概數前是多少元？請列直式，填入數值。","answer":"2.4×0.3＝0.72元。","origin":"本機自編（待審）"},{"a":13,"b":10,"c":3,"d":10,"id":"LOCAL-191","facet":"scale","prompt":"一條繩長1.3公尺，另一條是它的0.3倍。先說第二條比第一條長、短或一樣長，再用直式求第二條的長度。","answer":"1.3×0.3＝0.39公尺；乘數小於1，變小。","origin":"本機自編（待審）"},{"a":326,"b":100,"c":16,"d":10,"id":"LOCAL-192","facet":"vertical","prompt":"用直式求3.26×1.6的積。交換兩因數再算一次，檢查兩次的小數點是否放在相同位置。","answer":"3.26×1.6＝5.216；先算326×16＝5216，再除以1000。","origin":"本機自編（待審）"},{"a":369,"b":100,"c":299,"d":100,"id":"LOCAL-193","facet":"vertical","prompt":"用直式算3.69×2.99。先按整數乘法算，標出兩個因數各有幾位小數，說明怎麼決定積的小數點位置。","answer":"3.69×2.99＝11.0331；以369×299計算後，小數點左移4位。","origin":"本機自編（待審）"},{"a":455,"b":100,"c":25,"d":10,"id":"LOCAL-194","facet":"vertical","prompt":"小明把4.55公尺和2.5公尺相乘，記下面積113.75平方公尺。列直式重算長方形面積，解釋位值錯誤。","answer":"4.55×2.5＝11.375平方公尺；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":498,"b":100,"c":9,"d":10,"id":"LOCAL-195","facet":"vertical","prompt":"每分鐘注入4.98公升水，照這個速度，0.9分鐘注入幾公升？請列直式，填入數值。","answer":"4.98×0.9＝4.482公升。","origin":"本機自編（待審）"},{"a":91,"b":10,"c":51,"d":100,"id":"LOCAL-196","facet":"scale","prompt":"指針起初指向9.1，調整後的讀數是原來的0.51倍。先判斷讀數如何變化，再列直式求新讀數。","answer":"9.1×0.51＝4.641；乘數小於1，變小。","origin":"本機自編（待審）"},{"a":584,"b":100,"c":4,"d":10,"id":"LOCAL-197","facet":"vertical","prompt":"一公尺纜線重5.84公斤。用好算的數估計0.4公尺的重量，再列直式求精確重量。","answer":"5.84×0.4＝2.336公斤；先算584×4＝2336，再除以1000。","origin":"本機自編（待審）"},{"a":627,"b":100,"c":17,"d":10,"id":"LOCAL-198","facet":"vertical","prompt":"計算機顯示10659，這是把6.27×1.7的兩個小數點都拿掉後算出的積。說明它是原積的幾倍，求正確的積。","answer":"6.27×1.7＝10.659；以627×17計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":40,"b":10,"c":30,"d":10,"id":"LOCAL-199","facet":"vertical","prompt":"小明算4×3時把正確的積多乘了10，寫成120。先將錯誤結果還原，再用直式驗算。","answer":"4×3＝12；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":713,"b":100,"c":6,"d":10,"id":"LOCAL-200","facet":"vertical","prompt":"步道全長7.13公里，小文走了全長的0.6倍，走了多少公里？請列直式，填入數值。","answer":"7.13×0.6＝4.278公里。","origin":"本機自編（待審）"},{"a":756,"b":100,"c":10,"d":10,"id":"LOCAL-201","facet":"scale","prompt":"原圖寬7.56公分，影印後寬度為原來的1倍。預測寬度怎麼變，說明理由，再用直式算出印後寬度。","answer":"7.56×1＝7.56公分；乘數等於1，不變。","origin":"本機自編（待審）"},{"a":79,"b":10,"c":9,"d":10,"id":"LOCAL-202","facet":"vertical","prompt":"計算7.9×0.9。先把兩個因數各取到整數位估算，再列直式，用估算結果檢查小數點。","answer":"7.9×0.9＝7.11；先算79×9＝711，再除以100。","origin":"本機自編（待審）"},{"a":842,"b":100,"c":22,"d":10,"id":"LOCAL-203","facet":"vertical","prompt":"把8.42×2.2的兩個因數分別乘以100和10，用整數乘法計算。要還原原式的積，小數點要往哪裡移幾位？填原式的積。","answer":"8.42×2.2＝18.524；以842×22計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":885,"b":100,"c":155,"d":100,"id":"LOCAL-204","facet":"vertical","prompt":"小明寫下8.85×1.55＝137.175。用估算檢查，再用直式算出正確的積，說明錯誤答案是正確值的幾倍。","answer":"8.85×1.55＝13.7175；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":28,"b":10,"c":3,"d":10,"id":"LOCAL-205","facet":"vertical","prompt":"每公尺電線重2.8公斤，0.3公尺重多少公斤？請列直式，填入數值。","answer":"2.8×0.3＝0.84公斤。","origin":"本機自編（待審）"},{"a":71,"b":100,"c":31,"d":10,"id":"LOCAL-206","facet":"scale","prompt":"把0.71公升視為一份，要準備3.1份。先比較總量與一份的大小，再列直式求總公升數。","answer":"0.71×3.1＝2.201公升；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":114,"b":100,"c":14,"d":10,"id":"LOCAL-207","facet":"vertical","prompt":"長方形卡片長、寬分別為1.14和1.4公分。先估面積，再列直式求精確面積，檢查小數點位置。","answer":"1.14×1.4＝1.596平方公分；先算114×14＝1596，再除以1000。","origin":"本機自編（待審）"},{"a":67,"b":10,"c":207,"d":100,"id":"LOCAL-208","facet":"vertical","prompt":"已知67×207＝13869。用這項資料算出6.7×2.07，解釋怎樣把整數乘積還原成小數。","answer":"6.7×2.07＝13.869；以67×207計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":200,"b":100,"c":10,"d":10,"id":"LOCAL-209","facet":"vertical","prompt":"小明將2放大10倍後乘以1，得到20。若要算原式2×1，還需哪一步？用直式確認正確的積。","answer":"2×1＝2；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":243,"b":100,"c":8,"d":10,"id":"LOCAL-210","facet":"vertical","prompt":"長方形花圃長2.43公尺、寬0.8公尺，面積是多少平方公尺？請列直式，填入數值。","answer":"2.43×0.8＝1.944平方公尺。","origin":"本機自編（待審）"},{"a":329,"b":100,"c":259,"d":100,"id":"LOCAL-211","facet":"scale","prompt":"算式3.29×2.59中，若把第二個因數和1比較，可以預測積和3.29的關係嗎？寫下預測，再用直式驗證。","answer":"3.29×2.59＝8.5211；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":372,"b":100,"c":32,"d":10,"id":"LOCAL-212","facet":"vertical","prompt":"每分鐘流出3.72公升水。水流速度固定，3.2分鐘流出多少公升？先估計，再用直式計算並核對。","answer":"3.72×3.2＝11.904公升；先算372×32＝11904，再除以1000。","origin":"本機自編（待審）"},{"a":55,"b":10,"c":15,"d":10,"id":"LOCAL-213","facet":"vertical","prompt":"將5.5×1.5的兩個因數分別寫成分母是10和10的分數。用分母的乘積解釋小數點的位置，再填小數乘積。","answer":"5.5×1.5＝8.25；以55×15計算後，小數點左移2位。","origin":"本機自編（待審）"},{"a":458,"b":100,"c":28,"d":10,"id":"LOCAL-214","facet":"vertical","prompt":"小明說4.58×2.8的積是128.24。把兩個因數先改寫成分數，核對位值，再用直式求正確的積。","answer":"4.58×2.8＝12.824；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":501,"b":100,"c":6,"d":10,"id":"LOCAL-215","facet":"vertical","prompt":"每公斤水果售價為5.01元，買0.6公斤，未取概數前是多少元？請列直式，填入數值。","answer":"5.01×0.6＝3.006元。","origin":"本機自編（待審）"},{"a":587,"b":100,"c":7,"d":10,"id":"LOCAL-216","facet":"scale","prompt":"一條繩長5.87公尺，另一條是它的0.7倍。先說第二條比第一條長、短或一樣長，再用直式求第二條的長度。","answer":"5.87×0.7＝4.109公尺；乘數小於1，變小。","origin":"本機自編（待審）"},{"a":630,"b":100,"c":20,"d":10,"id":"LOCAL-217","facet":"vertical","prompt":"用直式求6.3×2的積。交換兩因數再算一次，檢查兩次的小數點是否放在相同位置。","answer":"6.3×2＝12.6；先算630×20＝12600，再除以1000。","origin":"本機自編（待審）"},{"a":43,"b":10,"c":63,"d":100,"id":"LOCAL-218","facet":"vertical","prompt":"用直式算4.3×0.63。先按整數乘法算，標出兩個因數各有幾位小數，說明怎麼決定積的小數點位置。","answer":"4.3×0.63＝2.709；以43×63計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":716,"b":100,"c":16,"d":10,"id":"LOCAL-219","facet":"vertical","prompt":"小明把7.16公尺和1.6公尺相乘，記下面積114.56平方公尺。列直式重算長方形面積，解釋位值錯誤。","answer":"7.16×1.6＝11.456平方公尺；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":759,"b":100,"c":4,"d":10,"id":"LOCAL-220","facet":"vertical","prompt":"每分鐘注入7.59公升水，照這個速度，0.4分鐘注入幾公升？請列直式，填入數值。","answer":"7.59×0.4＝3.036公升。","origin":"本機自編（待審）"},{"a":845,"b":100,"c":115,"d":100,"id":"LOCAL-221","facet":"scale","prompt":"指針起初指向8.45，調整後的讀數是原來的1.15倍。先判斷讀數如何變化，再列直式求新讀數。","answer":"8.45×1.15＝9.7175；乘數大於1，變大。","origin":"本機自編（待審）"},{"a":888,"b":100,"c":8,"d":10,"id":"LOCAL-222","facet":"vertical","prompt":"一公尺纜線重8.88公斤。用好算的數估計0.8公尺的重量，再列直式求精確重量。","answer":"8.88×0.8＝7.104公斤；先算888×8＝7104，再除以1000。","origin":"本機自編（待審）"},{"a":31,"b":10,"c":21,"d":10,"id":"LOCAL-223","facet":"vertical","prompt":"計算機顯示651，這是把3.1×2.1的兩個小數點都拿掉後算出的積。說明它是原積的幾倍，求正確的積。","answer":"3.1×2.1＝6.51；以31×21計算後，小數點左移2位。","origin":"本機自編（待審）"},{"a":74,"b":100,"c":4,"d":10,"id":"LOCAL-224","facet":"vertical","prompt":"小明算0.74×0.4時把正確的積多乘了10，寫成2.96。先將錯誤結果還原，再用直式驗算。","answer":"0.74×0.4＝0.296；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":117,"b":100,"c":2,"d":10,"id":"LOCAL-225","facet":"vertical","prompt":"步道全長1.17公里，小文走了全長的0.2倍，走了多少公里？請列直式，填入數值。","answer":"1.17×0.2＝0.234公里。","origin":"本機自編（待審）"},{"a":70,"b":10,"c":10,"d":10,"id":"LOCAL-226","facet":"scale","prompt":"原圖寬7公分，影印後寬度為原來的1倍。預測寬度怎麼變，說明理由，再用直式算出印後寬度。","answer":"7×1＝7公分；乘數等於1，不變。","origin":"本機自編（待審）"},{"a":203,"b":100,"c":13,"d":10,"id":"LOCAL-227","facet":"vertical","prompt":"計算2.03×1.3。先把兩個因數各取到整數位估算，再列直式，用估算結果檢查小數點。","answer":"2.03×1.3＝2.639；先算203×13＝2639，再除以1000。","origin":"本機自編（待審）"},{"a":246,"b":100,"c":26,"d":10,"id":"LOCAL-228","facet":"vertical","prompt":"把2.46×2.6的兩個因數分別乘以100和10，用整數乘法計算。要還原原式的積，小數點要往哪裡移幾位？填原式的積。","answer":"2.46×2.6＝6.396；以246×26計算後，小數點左移3位。","origin":"本機自編（待審）"},{"a":19,"b":10,"c":219,"d":100,"id":"LOCAL-229","facet":"vertical","prompt":"小明寫下1.9×2.19＝41.61。用估算檢查，再用直式算出正確的積，說明錯誤答案是正確值的幾倍。","answer":"1.9×2.19＝4.161；小明的答案是正確值的10倍。","origin":"本機自編（待審）"},{"a":332,"b":100,"c":7,"d":10,"id":"LOCAL-230","facet":"vertical","prompt":"每公尺電線重3.32公斤，0.7公尺重多少公斤？請列直式，填入數值。","answer":"3.32×0.7＝2.324公斤。","origin":"本機自編（待審）"}];
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(items,seed){let a=items.slice(),s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}function integer(x){let s=String(x).normalize('NFKC').trim();return /^\d{1,5}$/.test(s)?Number(s):NaN}
+function decimal(x){let m=String(x).normalize('NFKC').trim().match(/^(\d{1,5})(?:\.(\d{1,6}))?$/);if(!m)return null;let scale=10n**BigInt((m[2]||'').length);return [BigInt(m[1])*scale+BigInt(m[2]||0),scale]}
+function model(q){if(q.facet!=='model')return '';return '<details class="controls"><summary>線上雙方向標記示意（不取代實物）</summary><p>每格依序點選「空、一、二、交」；一和二代表兩次方向，交代表重疊。自行核對完整塗色規則。</p><div class="grid-scroll" role="region" tabindex="0" aria-label="可水平捲動的方格"><div class="fraction-grid" style="--cols:'+q.b+'">'+Array.from({length:q.b*q.d},(_,i)=>'<button type="button" class="cell" data-state="0" aria-label="第 '+(Math.floor(i/q.b)+1)+' 列第 '+(i%q.b+1)+' 格，空">空</button>').join('')+'</div></div><button type="button" class="clear-grid">清空標記</button><p class="grid-state" data-marked="0" role="status">尚未標記。</p></details>'}
+function question(q,i){return '<article class="item" data-id="'+esc(q.id)+'"><strong>'+(i+1)+'. </strong>'+(q.origin?'<span class="note">'+esc(q.origin)+'</span>':'')+'<p>'+esc(q.prompt)+'</p><label>乘積小數 <input class="product" type="text" inputmode="decimal"></label>'+(q.facet==='scale'?'<label>結果和原量相比 <select class="relation"><option value="">請選擇</option><option>變小</option><option>不變</option><option>變大</option></select></label>':'')+model(q)+' <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>記錄圖、位值、直式、單位與理由 <textarea aria-label="記錄圖、約分、算式與理由"></textarea></label><p class="note">網頁核對小數結果；真實雙色圖、位值、直式、單位與理由由成人確認。</p><div class="answer" hidden>參考答案：'+esc(q.answer)+'</div></article>'}
+function render(items,n){let sheet=$('#sheet'),pages=[];for(let start=0;start<items.length;start+=30)pages.push('<section class="page"><div class="page-head"><h2>第 14 單元：小數乘法直式與乘積大小</h2><span>練習編號 '+esc(n)+'　｜　'+items.length+' 題候選</span></div><div class="question-list">'+items.slice(start,start+30).map((q,i)=>question(q,start+i)).join('')+'</div></section>');sheet.innerHTML=pages.join('')+'<section class="page key" id="key" hidden><h2>家長參考答案</h2>'+items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'</p>').join('')+'</section>';sheet.querySelectorAll('article').forEach((card,i)=>{let q=items[i],f=card.querySelector('.feedback'),fields=[...card.querySelectorAll('article > label input,article > label select')];if(q.facet==='model'){let cells=[...card.querySelectorAll('.cell')],state=card.querySelector('.grid-state'),labels=['空','一','二','交'];function update(){let n=cells.filter(t=>t.dataset.state!=='0').length;state.dataset.marked=n?'1':'0';state.textContent='已標記 '+n+' 格；請核對兩方向及重疊。'}cells.forEach((t,j)=>t.onclick=()=>{let k=(Number(t.dataset.state)+1)%4;t.dataset.state=String(k);t.textContent=labels[k];t.setAttribute('aria-label','第 '+(Math.floor(j/q.b)+1)+' 列第 '+(j%q.b+1)+' 格，'+labels[k]);update()});card.querySelector('.clear-grid').onclick=()=>{cells.forEach((t,j)=>{t.dataset.state='0';t.textContent='空';t.setAttribute('aria-label','第 '+(Math.floor(j/q.b)+1)+' 列第 '+(j%q.b+1)+' 格，空')});update()}}fields.forEach(x=>{x.oninput=()=>f.textContent='';x.onchange=()=>f.textContent=''});card.querySelector('.check').onclick=()=>{if(fields.some(x=>!x.value.trim())){f.textContent='請先填寫數字並選擇選項。';return}let v=decimal(card.querySelector('.product').value),relation=q.c<q.d?'變小':q.c>q.d?'變大':'不變',ok=v!==null&&v[0]*BigInt(q.b*q.d)===v[1]*BigInt(q.a*q.c)&&(q.facet!=='scale'||card.querySelector('.relation').value===relation);f.textContent=ok?'結果等值；圖、位值及理由請成人確認。':'請再檢查因數、結果或比較。'}});toggle()}
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let key=$('#key');if(key)key.hidden=!$('#showKey').checked}$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;$('#unit').onchange=()=>{let u=$('#unit').value;if(u==='13')location.href='g5-u13-sheet-draft-20261120.html';else if(u==='12')location.href='g5-u12-sheet-draft-20261120.html';else if(u==='11')location.href='g5-u11-sheet-draft-20261120.html';else if(u==='10')location.href='g5-u10-sheet-draft-20261120.html';else if(u==='09')location.href='g5-u09-sheet-draft-20261120.html';else if(u==='08')location.href='g5-u08-sheet-draft-20261120.html';else if(u==='07')location.href='g5-u07-sheet-draft-20261120.html';else if(u==='06')location.href='g5-u06-sheet-draft-20261119.html';else if(['01','02','03','04','05'].includes(u))location.href='g5-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':u==='05'?'-sheet-draft-20261119.html':'-sheet-draft-20261113.html')};$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){alert('請輸入 1 至 2147483646 的練習編號。');return}$('#summary').textContent='';render(shuffle(SOURCE,n),n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(card=>{if([...card.querySelectorAll('article > label input,article > label select,article > label textarea')].some(x=>x.value.trim())||card.querySelector('.grid-state')?.dataset.marked==='1'){n++;card.querySelector('.check').click()}});$('#summary').textContent='已處理 '+n+' 題填寫或標記；圖、約分及理由請成人確認。'};$('#show').click();
+</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="15")location.href="g5-u15-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="16")location.href="g5-u16-sheet-draft-20261123.html"});</script><!-- G5_U17_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='17')location.href='g5-u17-sheet-draft-20261130.html'});</script><!-- G5_U18_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='18')location.href='g5-u18-sheet-draft-20261130.html'});</script><!-- G5_U19_ROUTE_20261130 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='19')location.href='g5-u19-sheet-draft-20261130.html'});</script><!-- G5_U20_ROUTE_20261201 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='20')location.href='g5-u20-sheet-draft-20261201.html'});</script><!-- G5_U21_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='21')location.href='g5-u21-sheet-draft-20261202.html'});</script><!-- G5_U22_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='22')location.href='g5-u22-sheet-draft-20261202.html'});</script><!-- G5_U23_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='23')location.href='g5-u23-sheet-draft-20261202.html'});</script><!-- G5_U24_ROUTE_20261202 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='24')location.href='g5-u24-sheet-draft-20261202.html'});</script><!-- G5_U25_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='25')location.href='g5-u25-sheet-draft-20261203.html'});</script><!-- G5_U26_U30_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=26&&n<=30)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U31_U40_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=31&&n<=40)location.href='g5-u'+n+'-sheet-draft-20261203.html'});</script><!-- G5_U41_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='41')location.href='g5-u41-sheet-draft-20261203.html'});</script><style id="paper-choices">
+.paper-options{display:none!important}
+@media print{
+  select.has-paper-options{display:none!important}
+  .paper-options{display:inline!important;white-space:normal;color:#111;font-size:11pt;line-height:1.65}
+  .paper-options span{display:inline-block;max-width:100%;margin-right:.75em;overflow-wrap:anywhere}
+}
+</style>
+<script>
+(()=>{
+  function clearChoices(){
+    document.querySelectorAll('.paper-options').forEach(node=>node.remove());
+    document.querySelectorAll('select.has-paper-options').forEach(node=>node.classList.remove('has-paper-options'));
+  }
+  window.addEventListener('beforeprint',()=>{
+    clearChoices();
+    for(const field of document.querySelectorAll('article select, #mList select')){
+      if(field.options.length<2 || !field.options[0].text.includes('請選擇'))continue;
+      const choices=document.createElement('span');
+      choices.className='paper-options';
+      for(const option of Array.from(field.options).slice(1)){
+        const item=document.createElement('span');
+        item.textContent=(option.selected?'● ':'○ ')+option.text;
+        choices.append(item);
+      }
+      field.after(choices);
+      field.classList.add('has-paper-options');
+    }
+  });
+  window.addEventListener('afterprint',clearChoices);
+})();
+</script>
+</body></html>

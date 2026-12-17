@@ -1,0 +1,299 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六年級第8單元審查稿</title><style>
+/* Layout: controls on top; each practice sheet is a paper-like card of two question columns.
+   Palette: warm paper neutrals with one deep-blue accent; red reserved for answers. */
+:root {
+  --bg: #f4f2ec;
+  --fg: #1c2330;
+  --muted: #5f6772;
+  --card: #ffffff;
+  --line: #d6d0c2;
+  --accent: #2d5b86;
+  --on-accent: #ffffff;
+  --ans: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+    --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171d; --fg: #e7e4dc; --muted: #9ba4af; --card: #1c212a;
+  --line: #3b434f; --accent: #8db8e0; --on-accent: #10151c; --ans: #ff9b8f;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+h1 { font-size: 22px; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0 0 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.row[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label { font-size: 14px; color: var(--muted); }
+select, input[type="number"] {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  min-width: 0;
+}
+select { flex: 1 1 220px; max-width: 100%; }
+input[type="number"] { width: 150px; max-width: 100%; }
+.btn {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+.page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-head h2 { grid-column: 1 / -1; margin: 0 0 2px; }
+.fill { display: inline-block; min-width: 4em; border-bottom: 1px solid var(--line); }
+.page-foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 22px;
+  row-gap: 2px;
+}
+.q { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; font-size: 16px; }
+.no { width: 2.2em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.pt { min-width: 0; overflow-wrap: anywhere; }
+.blank { flex: 1 1 36px; min-width: 36px; border-bottom: 1px solid var(--line); height: 1.2em; }
+.ans { display: none; color: var(--ans); font-weight: 700; flex: none; }
+.show-ans .ans { display: inline; }
+.pic .q { min-height: 84px; }
+.pic svg { flex: none; width: 96px; height: 80px; color: var(--fg); }
+
+.key {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mastery li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; }
+.mastery li .q { min-height: 0; }
+.mastery input {
+  font: inherit;
+  width: 96px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.fix { color: var(--ans); font-weight: 700; display: none; }
+.mastery li.wrong .fix { display: inline; }
+.result { font-weight: 700; font-size: 16px; }
+
+@media (max-width: 480px) {
+  .page-head { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+}
+
+@media print {
+  :root:root {
+    --bg: #ffffff; --fg: #000000; --muted: #333333; --card: #ffffff;
+    --line: #777777; --accent: #000000; --on-accent: #ffffff; --ans: #000000;
+    color-scheme: light;
+  }
+  @page { size: A4; margin: 12mm; }
+  body { padding: 0; background: #ffffff; color: #000000; }
+  .wrap > h1, .lede, .panel, .mastery, .note { display: none !important; }
+  .page { border: 0; border-radius: 0; margin: 0; padding: 0; break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .page-head { margin-bottom: 6px; padding-bottom: 6px; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); row-gap: 0; }
+  .text .q { height: 5.9mm; min-height: 0; font-size: 12pt; }
+  .pic .q { height: 25mm; min-height: 0; font-size: 12pt; }
+  .pic svg { width: 26mm; height: 22mm; }
+  .page-foot { font-size: 9pt; }
+  .answers { break-before: page; }
+  .answers[hidden] { display: block !important; }
+  .show-ans .ans { display: inline !important; }
+}
+
+.group-0 .smallbtn.selected{background:#a13a2a;color:#fff}.group-1 .smallbtn.selected{background:#245b92;color:#fff}.pair-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(18px,1fr));max-width:360px}.pair-col{display:grid;text-align:center;line-height:1.3}.place-table{border-collapse:collapse;margin:12px 0}.place-table th,.place-table td{border:1px solid var(--line);padding:4px;text-align:center}.place-table input[type=number]{width:65px}.stack-front{display:flex;align-items:end;gap:4px;min-height:100px}.stack-col{display:flex;flex-direction:column;gap:2px}.stack-block{display:block;width:24px;height:24px;border:1px solid var(--fg);background:var(--bg)}.stack-top{display:flex;gap:4px}.stack-input input[type=number]{width:70px}.classify-list{display:flex;flex-wrap:wrap;gap:8px}.class-object{border:1px solid var(--line);padding:8px;border-radius:6px}.class-object select{display:block;width:95px;min-height:38px}.compare-bars{max-width:240px}.compare-line{display:flex;align-items:center;gap:8px;margin:7px 0}.compare-track{width:200px}.compare-bar{height:16px;background:var(--accent)}.compare-bar.second{margin-left:32px}.compare-bars.aligned .compare-bar.second{margin-left:0}.measure-scroll{overflow-x:auto}.measure-strip{height:22px;background:var(--accent);margin-bottom:5px}.measure-slots{display:flex;width:max-content}.measure-slot{width:24px;height:24px;min-width:24px;padding:0;border:1px dashed var(--line);background:var(--card);color:var(--fg);cursor:pointer}.measure-slot.selected{background:var(--accent);color:var(--on-accent)}.coin{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:2px solid var(--fg);border-radius:50%;font-weight:bold}.cointray input[type=number]{width:65px}.tenbar{display:inline-flex;border:1px solid var(--fg)}.unit-square{display:inline-block;width:9px;height:9px;border:1px solid var(--fg);background:var(--card)}.duration-row{display:flex;align-items:center;gap:8px}.duration-name{width:6em;flex:none}.duration-bar{display:inline-block;height:12px;background:var(--accent);vertical-align:middle}.dot.square{border-radius:0}.dot.crossed{position:relative}.dot.crossed:after{content:"×";position:absolute;font-size:27px;line-height:18px;color:var(--ans);left:1px;top:0}[hidden]{display:none!important}.question-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.item{border-bottom:1px solid var(--line);padding:10px 0;min-width:0}.item p{margin:5px 0}.item input[type=number]{width:75px;min-height:40px}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dot{width:18px;height:18px;border-radius:50%;background:var(--fg);display:inline-block}.options{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{font:inherit;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}.smallbtn.selected{background:var(--accent);color:var(--on-accent)}.drawbtn{border-radius:50%;padding:0;width:40px}.feedback{color:var(--ans);font-weight:bold}.pair{display:flex;align-items:center;gap:6px;margin:4px 0}.pair select{flex:0 1 95px;min-height:38px}.resultbox{padding:12px;background:var(--bg);border-radius:6px}.mastery input[type=radio],.mastery input[type=checkbox]{width:18px;min-height:0;height:18px}.mastery fieldset{border:0;padding:0}.mastery label{color:var(--fg)}.item label{color:var(--fg)}.page-head{display:block}.note{line-height:1.6}@media(max-width:600px){.question-list{grid-template-columns:1fr}}@media print{.question-list{grid-template-columns:1fr 1fr}.panel.mastery{display:none!important}}
+
+.u1-print{display:none}.u1-key-draw svg{vertical-align:middle;margin:1px}.u1-key-draw{display:block}
+@media print{.u1-item>*:not(.u1-print){display:none!important}.u1-item .u1-print{display:block}.u1-item{break-inside:avoid;page-break-inside:avoid}.u1-print p{margin:3px 0}.u1-dots{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.u1-drawbox{border:1px solid #000;height:21mm;margin:4px 0}.u1-options{display:flex;gap:14mm;margin:4mm 0;font-size:14pt}.u1-key-draw{break-inside:avoid}.page:has(.u1-item){break-after:auto}.page:has(.u1-item) .page-head span{display:none}}
+.progress-notice{margin:0 0 16px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}.progress-notice h2{margin:0 0 2px}.progress-notice p{margin:6px 0}.progress-date{font-size:13px;color:var(--muted)}.progress-notice summary{cursor:pointer;color:var(--accent);font-weight:700;padding:6px 0}.progress-notice li{margin:6px 0}.progress-notice ul{padding-left:1.4em;margin:6px 0}@media print{.progress-notice{display:none!important}}
+
+.key[hidden]{display:none!important}.item textarea{display:block;width:100%;min-height:5em;box-sizing:border-box;font:inherit}.feedback{font-weight:bold}article.item>label>input[type="text"]{font:inherit;box-sizing:border-box;width:min(100%,10em);min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}article.item>button.check{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}article.item>button.check:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.local-print-notice{display:none}@media print{.controls{display:none!important}.local-print-notice{display:block;font-size:10pt}}@media screen and (max-width:600px){select,input,textarea,.controls>*{min-width:0;max-width:100%;box-sizing:border-box}.controls,.item,.key{overflow-wrap:anywhere}}</style><style id="keep-question-together">@media print{#sheet .question-list>article.item{page-break-inside:avoid;break-inside:avoid}#sheet .page-head{break-after:avoid}}</style></head><body><main class="wrap"><h1>數學自動學習系統</h1><p class="lede"><a href="landing.html#grades">回年級選單</a>　｜　六年級：選擇單元，產生練習單。同一個編號可以重現同一份題目。</p><p class="local-print-notice">試用／審查中：本單元為候選內容，題意、答案、教學及列印仍待確認；方法、理由與實物操作請成人核對。</p><section class="panel controls"><div class="row"><label for="unit">單元</label><select id="unit"><option value="01">第 1 單元　小於20的質數合數及2、3、5判別（練習 150 題、精熟 10 題）</option><option value="02">第 2 單元　短除質因數分解與官方殘餘因數範圍（練習 150 題、精熟 10 題）</option><option value="03">第 3 單元　兩數最大公因數與最簡分數（練習 150 題、精熟 10 題）</option><option value="04">第 4 單元　兩數最小公倍數與通分（練習 150 題、精熟 10 題）</option><option value="05">第 5 單元　整數除以分數的意義（練習 150 題、精熟 10 題）</option><option value="06">第 6 單元　分數除以分數與倒數公式（練習 150 題、精熟 10 題）</option><option value="07">第 7 單元　整數除以小數的意義（練習 150 題、精熟 10 題）</option><option value="08" selected>第 8 單元　小數除以小數與直式位值（練習 150 題、精熟 10 題）</option><option value="09">第 9 單元　整分小數混合四則與計算規律（練習 150 題、精熟 10 題）</option><option value="10">第 10 單元　二三步驟生活應用與概數（練習 150 題、精熟 10 題）</option><option value="11">第 11 單元　比與比值的意義（練習 150 題、精熟 10 題）</option><option value="12">第 12 單元　相等的比與兩種倍數關係（練習 150 題、精熟 10 題）</option><option value="13">第 13 單元　比的應用（練習 150 題、精熟 10 題）</option><option value="14">第 14 單元　等速與距離速度時間（練習 150 題、精熟 10 題）</option><option value="15">第 15 單元　速度單位的大到小換算（練習 150 題、精熟 10 題）</option><option value="16">第 16 單元　不同時間區段的平均速度（練習 150 題、精熟 10 題）</option><option value="17">第 17 單元　基準量比較量與交換基準（練習 150 題、精熟 10 題）</option><option value="18">第 18 單元　初步加法乘法計數原理（練習 150 題、精熟 10 題）</option><option value="19">第 19 單元　情境數量關係與列式解題（不強制併式）（練習 150 題、精熟 10 題）</option><option value="20">第 20 單元　放大縮小與對應邊角（練習 150 題、精熟 10 題）</option><option value="21">第 21 單元　比例尺意義與地圖長度（練習 150 題、精熟 10 題）</option><option value="22">第 22 單元　兩張地圖的比例尺關係（練習 150 題、精熟 10 題）</option><option value="23">第 23 單元　圓周率與圓周長（練習 150 題、精熟 10 題）</option><option value="24">第 24 單元　圓面積的分割說明與應用（練習 150 題、精熟 10 題）</option><option value="25">第 25 單元　扇形弧長面積的直接問題（練習 150 題、精熟 10 題）</option><option value="26">第 26 單元　柱體底面積乘高與兩形體體積（練習 150 題、精熟 10 題）</option><option value="27">第 27 單元　限定底面的柱體表面積（不複合）（練習 150 題、精熟 10 題）</option><option value="28">第 28 單元　具體情境與數量模式的觀察推理（練習 150 題、精熟 10 題）</option><option value="29">第 29 單元　文字與符號表示數量關係（非抽象演算）（練習 150 題、精熟 10 題）</option><option value="30">第 30 單元　生活圓形圖報讀說明（練習 150 題、精熟 10 題）</option><option value="31">第 31 單元　百格圓形圖製作（練習 150 題、精熟 10 題）</option><option value="32">第 32 單元　由統計資料說明可能性（非古典機率）（練習 150 題、精熟 10 題）</option><option value="33">第 33 單元　全年綜合複習與必要操作確認（練習 150 題、精熟 10 題）</option></select></div><div class="row"><label for="seed">練習編號</label><input id="seed" type="number" min="1" max="2147483646" value="1"><button class="btn" id="new" type="button">產生新練習單</button><button class="btn ghost" id="show" type="button">依編號重新產生</button></div><div class="row"><label class="check"><input id="showAns" type="checkbox">顯示答案</label><label class="check"><input id="showKey" type="checkbox">顯示答案頁</label></div><p>編號只重排現有 150 題；切換或重新產生會清除作答。</p><strong>試用／審查中：12 題來源候選、30 題改編變式及 108 題自編練習，精熟練習另列，教學待審。</strong><p>含等值式、估商、大小比較、辨錯與應用；直式、乘回與理由尚待真人確認。</p></section><section id="mastery-local" class="page controls" aria-label="精熟練習">
+<h2>精熟練習（10 題）</h2>
+<p>限時 5 分鐘。只填數值。分數可寫成 3/4，帶分數請先化成假分數。算式與理由另寫在紙上。交卷或時間到後可查看解法。重新整理會清除作答。</p>
+<button type="button" id="mastery-start">開始精熟練習</button>
+<span id="mastery-timer" role="timer"></span>
+<ol id="mastery-items"></ol>
+<button type="button" id="mastery-submit" hidden>交卷</button>
+<p role="status" id="mastery-result"></p>
+</section>
+<style>
+#mastery-local{overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+#mastery-local li{margin-block:1em}
+#mastery-local input{width:9em;max-width:80%;min-width:0;box-sizing:border-box;font-size:16px}
+#mastery-local [hidden]{display:none!important}
+#mastery-timer{margin-inline-start:1em;font-variant-numeric:tabular-nums}
+@media print{#mastery-local{display:none!important}}
+@media screen and (max-width:600px){select,input,textarea,.controls>*{min-width:0;max-width:100%;box-sizing:border-box}.controls,.item{overflow-wrap:anywhere}}</style>
+<script>
+const MASTERY=[{"id":"G6-U08-M01","prompt":"將 4.62÷0.07 的兩數同乘 100，改寫後的被除數是多少？","expected":462,"unit":"","explanation":"4.62 與 0.07 同乘 100，得到 462÷7。"},{"id":"G6-U08-M02","prompt":"0.36 公斤的茶葉，每袋裝 0.045 公斤，能裝滿幾袋？","expected":8,"unit":"袋","explanation":"以公克計算，360÷45＝8。"},{"id":"G6-U08-M03","prompt":"用直式算 8.37÷2.7，商是多少？","expected":3.1,"unit":"","explanation":"同乘 10，83.7÷27＝3.1。"},{"id":"G6-U08-M04","prompt":"2.52÷0.4＝25.2÷□。方框內填多少？","expected":4,"unit":"","explanation":"被除數變成 10 倍，除數也要變成 10 倍。"},{"id":"G6-U08-M05","prompt":"小星算 5.46÷1.3 得 42。用乘法檢查後，寫出正確的商。","expected":4.2,"unit":"","explanation":"42×1.3＝54.6，積大了 10 倍。4.2×1.3＝5.46。"},{"id":"G6-U08-M06","prompt":"一條 0.42 公尺的繩子相當於 1.2 公尺的幾倍？","expected":0.35,"unit":"倍","explanation":"0.42÷1.2＝42÷120＝0.35。"},{"id":"G6-U08-M07","prompt":"長方形面積 3.24 平方公尺，一邊長 0.9 公尺，另一邊長幾公尺？","expected":3.6,"unit":"公尺","explanation":"面積除以已知邊長，3.24÷0.9＝3.6。"},{"id":"G6-U08-M08","prompt":"□×0.16＝0.28。請填出方框內的數。","expected":1.75,"unit":"","explanation":"用積除以已知因數，0.28÷0.16＝28÷16＝1.75。"},{"id":"G6-U08-M09","prompt":"9.45÷0.5 的商比被除數多多少？","expected":9.45,"unit":"","explanation":"除以 0.5 等於乘 2，18.9－9.45＝9.45。"},{"id":"G6-U08-M10","prompt":"每次取 0.06 公升溶液，從 1.23 公升中最多能完整取幾次？","expected":20,"unit":"次","explanation":"1.23÷0.06＝20.5。剩下的 0.03 公升不足一次。"}];
+(()=>{
+ const get=id=>document.getElementById('mastery-'+id);
+ const start=get('start'),submit=get('submit'),timer=get('timer'),list=get('items'),result=get('result');
+ let deadline=0,interval;
+ function matches(s,q){
+  const t=s.normalize('NFKC').trim();
+  if(!/^[+-]?\d+(?:\.\d+)?(?:\/\d+)?$/.test(t))return false;
+  const [n,d='1']=t.split('/');
+  const [a,b='1']=String(q.expected).split('/');
+  const decimal=x=>[BigInt(x.replace('.','')),10n**BigInt((x.split('.')[1]||'').length)];
+  const [v,w]=decimal(n),[x,y]=decimal(a);
+  return BigInt(d)>0n&&v*y*BigInt(b)===x*w*BigInt(d);
+ }
+ function finish(){
+  if(!deadline)return;
+  const expired=Date.now()>=deadline;
+  clearInterval(interval);deadline=0;
+  let score=0;
+  [...list.children].forEach((li,i)=>{
+   const input=li.querySelector('input'),q=MASTERY[i],ok=matches(input.value,q);
+   input.disabled=true;
+   if(ok)score++;
+   const feedback=document.createElement('p');
+   feedback.textContent=(ok?'正確':input.value.trim()?'再想想':'未作答')+'。參考答案 '+q.expected+(q.unit||'')+'。'+q.explanation;
+   li.append(feedback);
+  });
+  result.textContent=(expired?'時間到':'已交卷')+'，數值答對 '+score+'／10 題。算式與理由請另行核對。';
+  timer.textContent='';start.textContent='重新練習';start.disabled=false;submit.hidden=true;
+  result.tabIndex=-1;result.focus();
+ }
+ function tick(){
+  const t=Math.ceil((deadline-Date.now())/1000);
+  if(t<=0)return finish();
+  timer.textContent='剩餘 '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ }
+ start.onclick=()=>{
+  if(deadline)return;
+  list.replaceChildren();result.textContent='';
+  MASTERY.forEach(q=>{
+   const li=document.createElement('li'),label=document.createElement('label'),input=document.createElement('input');
+   input.type='text';input.maxLength=40;input.autocomplete='off';
+   label.append(q.prompt,document.createElement('br'),input,' '+(q.unit||''));
+   li.append(label);list.append(li);
+  });
+  start.disabled=true;submit.hidden=false;deadline=Date.now()+300000;interval=setInterval(tick,250);tick();
+  list.querySelector('input').focus();
+ };
+ list.addEventListener('beforeinput',e=>{if(deadline&&Date.now()>=deadline){e.preventDefault();finish()}});
+ submit.onclick=finish;
+})();
+</script>
+
+
+<div id="sheet"></div><section class="page controls"><button class="btn" id="checkAnswered" type="button">批改已作答題目</button><p id="summary" role="status"></p></section></main><script>const SOURCE=[{"id":"C03","facet":"scale","a100":672,"b100":14,"prompt":"把6.72÷0.14改寫成整數除數的等值式，再用直式求商。每移一位都記兩量同乘多少，說為何只改除數會改變份數；用位值單位核對。","answer":"兩量同乘100：672÷14，商48；等值份數比不變，不能只改除數。"},{"id":"C04","facet":"magnitude","a100":210,"b100":70,"prompt":"以直式算2.1÷0.7，先預測商和被除數比較，再核結果。根據除數與1的關係說明「除法商一定變小」是否成立，不靠符號判斷。","answer":"商3，大於被除數2.1；除數0.7小於1故商變大。"},{"id":"G03","facet":"scale","a100":864,"b100":16,"prompt":"先讓兩量改用同一更小單位，再對照直式小數點位置：把8.64÷0.16改寫成整數除數的等值式，再用直式求商。每移一位都記兩量同乘多少，說為何只改除數會改變份數；用位值單位核對。","answer":"兩量同乘100：864÷16，商54；等值份數比不變，不能只改除數。"},{"id":"G04","facet":"magnitude","a100":240,"b100":320,"prompt":"先讓兩量改用同一更小單位，再對照直式小數點位置：以直式算2.4÷3.2，先預測商和被除數比較，再核結果。根據除數與1的關係說明「除法商一定變小」是否成立，不靠符號判斷。","answer":"商0.75，小於被除數2.4；除數3.2大於1故商變小。"},{"id":"A03","facet":"scale","a100":945,"b100":21,"prompt":"把9.45÷0.21改寫成整數除數的等值式，再用直式求商。每移一位都記兩量同乘多少，說為何只改除數會改變份數；用位值單位核對。","answer":"兩量同乘100：945÷21，商45；等值份數比不變，不能只改除數。"},{"id":"A04","facet":"magnitude","a100":315,"b100":45,"prompt":"以直式算3.15÷0.45，先預測商和被除數比較，再核結果。根據除數與1的關係說明「除法商一定變小」是否成立，不靠符號判斷。","answer":"商7，大於被除數3.15；除數0.45小於1故商變大。"},{"id":"B03","facet":"scale","a100":1248,"b100":24,"prompt":"把12.48÷0.24改寫成整數除數的等值式，再用直式求商。每移一位都記兩量同乘多少，說為何只改除數會改變份數；用位值單位核對。另用分數表示原兩量核同一商，原始量與所求單位不變。","answer":"兩量同乘100：1248÷24，商52；等值份數比不變，不能只改除數。"},{"id":"B04","facet":"magnitude","a100":360,"b100":480,"prompt":"以直式算3.6÷4.8，先預測商和被除數比較，再核結果。根據除數與1的關係說明「除法商一定變小」是否成立，不靠符號判斷。另用分數表示原兩量核同一商，原始量與所求單位不變。","answer":"商0.75，小於被除數3.6；除數4.8大於1故商變小。"},{"id":"V03","facet":"scale","a100":1375,"b100":25,"prompt":"把13.75÷0.25改寫成整數除數的等值式，再用直式求商。每移一位都記兩量同乘多少，說為何只改除數會改變份數；用位值單位核對。用乘回與預估商核對直式位置，若不符保留原稿再查。","answer":"兩量同乘100：1375÷25，商55；等值份數比不變，不能只改除數。"},{"id":"V04","facet":"magnitude","a100":420,"b100":60,"prompt":"以直式算4.2÷0.6，先預測商和被除數比較，再核結果。根據除數與1的關係說明「除法商一定變小」是否成立，不靠符號判斷。用乘回與預估商核對直式位置，若不符保留原稿再查。","answer":"商7，大於被除數4.2；除數0.6小於1故商變大。"},{"id":"X03","facet":"scale","a100":1914,"b100":29,"prompt":"把19.14÷0.29改寫成整數除數的等值式，再用直式求商。每移一位都記兩量同乘多少，說為何只改除數會改變份數；用位值單位核對。","answer":"兩量同乘100：1914÷29，商66；等值份數比不變，不能只改除數。"},{"id":"X04","facet":"magnitude","a100":630,"b100":840,"prompt":"以直式算6.3÷8.4，先預測商和被除數比較，再核結果。根據除數與1的關係說明「除法商一定變小」是否成立，不靠符號判斷。","answer":"商0.75，小於被除數6.3；除數8.4大於1故商變小。"},{"id":"ADAPTED-01","facet":"scale","a100":33,"b100":11,"prompt":"把0.33公尺和0.11公尺都換成公分。用直式求第一段是第二段的幾倍，說明為何要同時換單位。","answer":"兩量同乘100：33÷11，商3；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-02","facet":"scale","a100":48,"b100":12,"prompt":"計算0.48÷0.12。小晴只把除數改成12，被除數要怎麼改才能保持商不變？請列直式。","answer":"兩量同乘100：48÷12，商4；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-03","facet":"scale","a100":65,"b100":13,"prompt":"果汁有0.65公升，以0.13公升為一份。把兩個數都化成百分之一公升的個數，用直式算有幾份，不足一份也計入。","answer":"兩量同乘100：65÷13，商5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-04","facet":"scale","a100":84,"b100":14,"prompt":"把0.84÷0.14寫成□÷14，找出方格中的數。說明你把兩數同乘多少，再用直式求商。","answer":"兩量同乘100：84÷14，商6；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-05","facet":"scale","a100":105,"b100":15,"prompt":"用乘法驗算1.05÷0.15。先以直式求商，再檢查商乘以0.15能否得到1.05，寫出等值式。","answer":"兩量同乘100：105÷15，商7；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-06","facet":"scale","a100":128,"b100":16,"prompt":"一條繩長1.28公尺，拿0.16公尺當作一個長度單位。用直式求這條繩有幾個這樣的單位，含不足一單位的部分。","answer":"兩量同乘100：128÷16，商8；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-07","facet":"scale","a100":153,"b100":17,"prompt":"把1.53公尺和0.17公尺都換成公分。用直式求第一段是第二段的幾倍，說明為何要同時換單位。","answer":"兩量同乘100：153÷17，商9；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-08","facet":"scale","a100":180,"b100":18,"prompt":"計算1.8÷0.18。小晴只把除數改成18，被除數要怎麼改才能保持商不變？請列直式。","answer":"兩量同乘100：180÷18，商10；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-09","facet":"scale","a100":57,"b100":19,"prompt":"果汁有0.57公升，以0.19公升為一份。把兩個數都化成百分之一公升的個數，用直式算有幾份，不足一份也計入。","answer":"兩量同乘100：57÷19，商3；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-10","facet":"scale","a100":80,"b100":20,"prompt":"把0.8÷0.2寫成□÷20，找出方格中的數。說明你把兩數同乘多少，再用直式求商。","answer":"兩量同乘100：80÷20，商4；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-11","facet":"scale","a100":105,"b100":21,"prompt":"用乘法驗算1.05÷0.21。先以直式求商，再檢查商乘以0.21能否得到1.05，寫出等值式。","answer":"兩量同乘100：105÷21，商5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-12","facet":"scale","a100":132,"b100":22,"prompt":"一條繩長1.32公尺，拿0.22公尺當作一個長度單位。用直式求這條繩有幾個這樣的單位，含不足一單位的部分。","answer":"兩量同乘100：132÷22，商6；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-13","facet":"scale","a100":161,"b100":23,"prompt":"把1.61公尺和0.23公尺都換成公分。用直式求第一段是第二段的幾倍，說明為何要同時換單位。","answer":"兩量同乘100：161÷23，商7；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-14","facet":"scale","a100":192,"b100":24,"prompt":"計算1.92÷0.24。小晴只把除數改成24，被除數要怎麼改才能保持商不變？請列直式。","answer":"兩量同乘100：192÷24，商8；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-15","facet":"scale","a100":225,"b100":25,"prompt":"果汁有2.25公升，以0.25公升為一份。把兩個數都化成百分之一公升的個數，用直式算有幾份，不足一份也計入。","answer":"兩量同乘100：225÷25，商9；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-16","facet":"scale","a100":260,"b100":26,"prompt":"把2.6÷0.26寫成□÷26，找出方格中的數。說明你把兩數同乘多少，再用直式求商。","answer":"兩量同乘100：260÷26，商10；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-17","facet":"scale","a100":81,"b100":27,"prompt":"用乘法驗算0.81÷0.27。先以直式求商，再檢查商乘以0.27能否得到0.81，寫出等值式。","answer":"兩量同乘100：81÷27，商3；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-18","facet":"scale","a100":112,"b100":28,"prompt":"一條繩長1.12公尺，拿0.28公尺當作一個長度單位。用直式求這條繩有幾個這樣的單位，含不足一單位的部分。","answer":"兩量同乘100：112÷28，商4；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-19","facet":"scale","a100":145,"b100":29,"prompt":"把1.45公尺和0.29公尺都換成公分。用直式求第一段是第二段的幾倍，說明為何要同時換單位。","answer":"兩量同乘100：145÷29，商5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"ADAPTED-20","facet":"scale","a100":180,"b100":30,"prompt":"計算1.8÷0.3。小晴只把除數改成30，被除數要怎麼改才能保持商不變？請列直式。","answer":"兩量同乘100：180÷30，商6；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-01","facet":"scale","a100":18,"b100":12,"prompt":"果汁有0.18公升，以0.12公升為一份。把兩個數都化成百分之一公升的個數，用直式算有幾份，不足一份也計入。","answer":"兩量同乘100：18÷12，商1.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-02","facet":"scale","a100":35,"b100":14,"prompt":"把0.35÷0.14寫成□÷14，找出方格中的數。說明你把兩數同乘多少，再用直式求商。","answer":"兩量同乘100：35÷14，商2.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-03","facet":"scale","a100":56,"b100":16,"prompt":"用乘法驗算0.56÷0.16。先以直式求商，再檢查商乘以0.16能否得到0.56，寫出等值式。","answer":"兩量同乘100：56÷16，商3.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-04","facet":"scale","a100":81,"b100":18,"prompt":"一條繩長0.81公尺，拿0.18公尺當作一個長度單位。用直式求這條繩有幾個這樣的單位，含不足一單位的部分。","answer":"兩量同乘100：81÷18，商4.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-05","facet":"scale","a100":30,"b100":20,"prompt":"把0.3公尺和0.2公尺都換成公分。用直式求第一段是第二段的幾倍，說明為何要同時換單位。","answer":"兩量同乘100：30÷20，商1.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-06","facet":"scale","a100":55,"b100":22,"prompt":"計算0.55÷0.22。小晴只把除數改成22，被除數要怎麼改才能保持商不變？請列直式。","answer":"兩量同乘100：55÷22，商2.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-07","facet":"scale","a100":84,"b100":24,"prompt":"果汁有0.84公升，以0.24公升為一份。把兩個數都化成百分之一公升的個數，用直式算有幾份，不足一份也計入。","answer":"兩量同乘100：84÷24，商3.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-08","facet":"scale","a100":117,"b100":26,"prompt":"把1.17÷0.26寫成□÷26，找出方格中的數。說明你把兩數同乘多少，再用直式求商。","answer":"兩量同乘100：117÷26，商4.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-09","facet":"scale","a100":42,"b100":28,"prompt":"用乘法驗算0.42÷0.28。先以直式求商，再檢查商乘以0.28能否得到0.42，寫出等值式。","answer":"兩量同乘100：42÷28，商1.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"HALF-ADAPTED-10","facet":"scale","a100":75,"b100":30,"prompt":"一條繩長0.75公尺，拿0.3公尺當作一個長度單位。用直式求這條繩有幾個這樣的單位，含不足一單位的部分。","answer":"兩量同乘100：75÷30，商2.5；兩量須同乘。","origin":"來源題改編變式（待審）","sourceReference":"C03"},{"id":"LOCAL-08-43","origin":"本機自編（待審）","facet":"magnitude","a100":35,"b100":20,"prompt":"有人說除法會讓數變小。用0.35÷0.2檢驗這句話，先看除數與1的關係，再求商。","answer":"除數小於1，所以商＞0.35。 0.35÷0.2＝35÷20＝1.75（同乘100）；驗算：1.75×0.2＝0.35。"},{"id":"LOCAL-08-44","origin":"本機自編（待審）","facet":"scale","a100":64,"b100":40,"prompt":"小安把0.64÷0.4改成6.4÷40。他分別將兩數乘了多少？修正後算出原式的商。","answer":"被除數只乘10，除數卻乘100，使商縮成原來的十分之一。 0.64÷0.4＝64÷40＝1.6（同乘100）；驗算：1.6×0.4＝0.64。"},{"id":"LOCAL-08-45","origin":"本機自編（待審）","facet":"scale","a100":60,"b100":200,"prompt":"以2公尺為一個單位，0.6公尺有幾個單位？先判斷是否滿一個單位，再用小數表示。","answer":"被除數比除數小，商介於0和1之間，個位填0。 0.6÷2＝60÷200＝0.3（同乘100）；驗算：0.3×2＝0.6。"},{"id":"LOCAL-08-46","origin":"本機自編（待審）","facet":"scale","a100":110,"b100":25,"prompt":"把1.1÷0.25的兩個小數點都右移一位，除數變成多少？繼續移到除數是整數，再求商。","answer":"同乘10後除數為2.5，還有小數，需再乘10。 1.1÷0.25＝110÷25＝4.4（同乘100）；驗算：4.4×0.25＝1.1。"},{"id":"LOCAL-08-47","origin":"本機自編（待審）","facet":"scale","a100":125,"b100":20,"prompt":"空水槽以每分鐘0.2公升的固定流量注水。水量達到1.25公升要多久？用分鐘作答。","answer":"總量除以每分鐘流量得時間，共6.25分鐘。 1.25÷0.2＝125÷20＝6.25（同乘100）；驗算：6.25×0.2＝1.25。"},{"id":"LOCAL-08-48","origin":"本機自編（待審）","facet":"scale","a100":390,"b100":50,"prompt":"長方形花圃占地3.9平方公尺，其中一邊長0.5公尺。與它相鄰的邊長幾公尺？","answer":"面積除以寬得長，長為7.8公尺。 3.9÷0.5＝390÷50＝7.8（同乘100）；驗算：7.8×0.5＝3.9。"},{"id":"LOCAL-08-49","origin":"本機自編（待審）","facet":"scale","a100":496,"b100":160,"prompt":"把一個數乘以1.6後得到4.96。用除法找回原數，再代回乘式驗證。","answer":"積除以已知因數得另一因數。 4.96÷1.6＝496÷160＝3.1（同乘100）；驗算：3.1×1.6＝4.96。"},{"id":"LOCAL-08-50","origin":"本機自編（待審）","facet":"magnitude","a100":944,"b100":320,"prompt":"甲算9.44÷3.2，乙算9.44÷1。先比較兩個除數，預測誰的商較大，再填甲的商。","answer":"同一正數除以較小的正數，商較大，前者＜後者。 9.44÷3.2＝944÷320＝2.95（同乘100）；驗算：2.95×3.2＝9.44。"},{"id":"LOCAL-08-51","origin":"本機自編（待審）","facet":"scale","a100":282,"b100":40,"prompt":"木條長2.82公尺，基準線長0.4公尺。都換成公分後，算木條長度是基準線長度的幾倍。","answer":"公分數分別是282及40，前者是後者的7.05倍。 2.82÷0.4＝282÷40＝7.05（同乘100）；驗算：7.05×0.4＝2.82。"},{"id":"LOCAL-08-52","origin":"本機自編（待審）","facet":"scale","a100":552,"b100":80,"prompt":"將5.52公斤麵粉按每袋0.8公斤分裝。商欄填含零頭的袋數，另記能裝滿幾袋、剩幾公斤。","answer":"裝滿6袋，剩0.72公斤。 5.52÷0.8＝552÷80＝6.9（同乘100）；驗算：6.9×0.8＝5.52。"},{"id":"LOCAL-08-53","origin":"本機自編（待審）","facet":"scale","a100":1216,"b100":160,"prompt":"同學算出12.16÷1.6＝76。將他的商乘回去，與12.16比較，說明小數點應怎麼改，再填正確商。","answer":"錯誤商乘回得121.6，是原被除數的10倍。 12.16÷1.6＝1216÷160＝7.6（同乘100）；驗算：7.6×1.6＝12.16。"},{"id":"LOCAL-08-54","origin":"本機自編（待審）","facet":"scale","a100":480,"b100":400,"prompt":"一桶牛奶有4.8公升。以4公升為一份，一桶相當於幾份？在商欄填一桶的份數，再寫下兩桶的份數，均含零頭。","answer":"一桶1.2份，兩桶共2.4份。 4.8÷4＝480÷400＝1.2（同乘100）；驗算：1.2×4＝4.8。"},{"id":"LOCAL-08-55","origin":"本機自編（待審）","facet":"magnitude","a100":88,"b100":32,"prompt":"將0.88除以0.32，商在數線上會落在0.88的左邊、右邊或同一點？用直式檢查並填比較符號。","answer":"除數小於1，所以商＞0.88。 0.88÷0.32＝88÷32＝2.75（同乘100）；驗算：2.75×0.32＝0.88。"},{"id":"LOCAL-08-56","origin":"本機自編（待審）","facet":"scale","a100":430,"b100":100,"prompt":"驗算筆記中寫著「4.3÷1＝43÷100」。找出兩邊的商相差幾倍，改寫右式並求原式的商。","answer":"被除數只乘10，除數卻乘100，使商縮成原來的十分之一。 4.3÷1＝430÷100＝4.3（同乘100）；驗算：4.3×1＝4.3。"},{"id":"LOCAL-08-57","origin":"本機自編（待審）","facet":"scale","a100":144,"b100":320,"prompt":"直式計算1.44÷3.2時，商的個位可以寫非零數字嗎？先比較兩數再算出完整的商。","answer":"被除數比除數小，商介於0和1之間，個位填0。 1.44÷3.2＝144÷320＝0.45（同乘100）；驗算：0.45×3.2＝1.44。"},{"id":"LOCAL-08-58","origin":"本機自編（待審）","facet":"scale","a100":425,"b100":125,"prompt":"要讓4.25÷1.25的除數變成整數，兩數同乘10夠嗎？說明理由，改寫成整數相除並計算。","answer":"同乘10後除數為12.5，還有小數，需再乘10。 4.25÷1.25＝425÷125＝3.4（同乘100）；驗算：3.4×1.25＝4.25。"},{"id":"LOCAL-08-59","origin":"本機自編（待審）","facet":"scale","a100":352,"b100":80,"prompt":"幫浦共抽出3.52公升的水。已知每分鐘抽0.8公升，求運轉時間並用乘法驗算。","answer":"總量除以每分鐘流量得時間，共4.4分鐘。 3.52÷0.8＝352÷80＝4.4（同乘100）；驗算：4.4×0.8＝3.52。"},{"id":"LOCAL-08-60","origin":"本機自編（待審）","facet":"scale","a100":816,"b100":160,"prompt":"一塊長方形布料的一邊長1.6公尺，面積為8.16平方公尺。畫圖標示已知量，求另一邊的長。","answer":"面積除以寬得長，長為5.1公尺。 8.16÷1.6＝816÷160＝5.1（同乘100）；驗算：5.1×1.6＝8.16。"},{"id":"LOCAL-08-61","origin":"本機自編（待審）","facet":"scale","a100":1025,"b100":250,"prompt":"完成算式2.5×□＝10.25。把它改寫成除式，算出方格內的數，並說明如何檢查。","answer":"積除以已知因數得另一因數。 10.25÷2.5＝1025÷250＝4.1（同乘100）；驗算：4.1×2.5＝10.25。"},{"id":"LOCAL-08-62","origin":"本機自編（待審）","facet":"magnitude","a100":8,"b100":32,"prompt":"同樣以0.08為被除數，除數從1換成0.32，商往哪個方向變化？求出換過除數後的商。","answer":"同一正數除以較小的正數，商較大，前者＞後者。 0.08÷0.32＝8÷32＝0.25（同乘100）；驗算：0.25×0.32＝0.08。"},{"id":"LOCAL-08-63","origin":"本機自編（待審）","facet":"scale","a100":76,"b100":80,"prompt":"一條紙帶長0.76公尺，另一條長0.8公尺。用公分標出兩條的長度，再求前者與後者的倍數關係。","answer":"公分數分別是76及80，前者是後者的0.95倍。 0.76÷0.8＝76÷80＝0.95（同乘100）；驗算：0.95×0.8＝0.76。"},{"id":"LOCAL-08-64","origin":"本機自編（待審）","facet":"scale","a100":264,"b100":160,"prompt":"每袋咖啡豆重1.6公斤。現有2.64公斤，相當於幾袋？商保留零頭，並用乘法算出裝滿整袋後剩幾公斤。","answer":"裝滿1袋，剩1.04公斤。 2.64÷1.6＝264÷160＝1.65（同乘100）；驗算：1.65×1.6＝2.64。"},{"id":"LOCAL-08-65","origin":"本機自編（待審）","facet":"scale","a100":846,"b100":360,"prompt":"一張計算單把8.46除以3.6的結果記為23.5。用乘法找出錯誤的倍數，再重新列式求商。","answer":"錯誤商乘回得84.6，是原被除數的10倍。 8.46÷3.6＝846÷360＝2.35（同乘100）；驗算：2.35×3.6＝8.46。"},{"id":"LOCAL-08-66","origin":"本機自編（待審）","facet":"scale","a100":117,"b100":30,"prompt":"兩桶湯各有1.17公升，每份湯為0.3公升。先在商欄填一桶可分的份數，再求兩桶合計的份數，不足一份也算入。","answer":"一桶3.9份，兩桶共7.8份。 1.17÷0.3＝117÷30＝3.9（同乘100）；驗算：3.9×0.3＝1.17。"},{"id":"LOCAL-08-67","origin":"本機自編（待審）","facet":"magnitude","a100":436,"b100":80,"prompt":"有人說除法會讓數變小。用4.36÷0.8檢驗這句話，先看除數與1的關係，再求商。","answer":"除數小於1，所以商＞4.36。 4.36÷0.8＝436÷80＝5.45（同乘100）；驗算：5.45×0.8＝4.36。"},{"id":"LOCAL-08-68","origin":"本機自編（待審）","facet":"scale","a100":1570,"b100":200,"prompt":"小安把15.7÷2改成157÷200。他分別將兩數乘了多少？修正後算出原式的商。","answer":"被除數只乘10，除數卻乘100，使商縮成原來的十分之一。 15.7÷2＝1570÷200＝7.85（同乘100）；驗算：7.85×2＝15.7。"},{"id":"LOCAL-08-69","origin":"本機自編（待審）","facet":"scale","a100":15,"b100":50,"prompt":"以0.5公尺為一個單位，0.15公尺有幾個單位？先判斷是否滿一個單位，再用小數表示。","answer":"被除數比除數小，商介於0和1之間，個位填0。 0.15÷0.5＝15÷50＝0.3（同乘100）；驗算：0.3×0.5＝0.15。"},{"id":"LOCAL-08-70","origin":"本機自編（待審）","facet":"scale","a100":52,"b100":16,"prompt":"把0.52÷0.16的兩個小數點都右移一位，除數變成多少？繼續移到除數是整數，再求商。","answer":"同乘10後除數為1.6，還有小數，需再乘10。 0.52÷0.16＝52÷16＝3.25（同乘100）；驗算：3.25×0.16＝0.52。"},{"id":"LOCAL-08-71","origin":"本機自編（待審）","facet":"scale","a100":444,"b100":120,"prompt":"空水槽以每分鐘1.2公升的固定流量注水。水量達到4.44公升要多久？用分鐘作答。","answer":"總量除以每分鐘流量得時間，共3.7分鐘。 4.44÷1.2＝444÷120＝3.7（同乘100）；驗算：3.7×1.2＝4.44。"},{"id":"LOCAL-08-72","origin":"本機自編（待審）","facet":"scale","a100":1260,"b100":240,"prompt":"長方形花圃占地12.6平方公尺，其中一邊長2.4公尺。與它相鄰的邊長幾公尺？","answer":"面積除以寬得長，長為5.25公尺。 12.6÷2.4＝1260÷240＝5.25（同乘100）；驗算：5.25×2.4＝12.6。"},{"id":"LOCAL-08-73","origin":"本機自編（待審）","facet":"scale","a100":136,"b100":20,"prompt":"把一個數乘以0.2後得到1.36。用除法找回原數，再代回乘式驗證。","answer":"積除以已知因數得另一因數。 1.36÷0.2＝136÷20＝6.8（同乘100）；驗算：6.8×0.2＝1.36。"},{"id":"LOCAL-08-74","origin":"本機自編（待審）","facet":"magnitude","a100":20,"b100":50,"prompt":"甲算0.2÷0.5，乙算0.2÷1。先比較兩個除數，預測誰的商較大，再填甲的商。","answer":"同一正數除以較小的正數，商較大，前者＞後者。 0.2÷0.5＝20÷50＝0.4（同乘100）；驗算：0.4×0.5＝0.2。"},{"id":"LOCAL-08-75","origin":"本機自編（待審）","facet":"scale","a100":420,"b100":150,"prompt":"木條長4.2公尺，基準線長1.5公尺。都換成公分後，算木條長度是基準線長度的幾倍。","answer":"公分數分別是420及150，前者是後者的2.8倍。 4.2÷1.5＝420÷150＝2.8（同乘100）；驗算：2.8×1.5＝4.2。"},{"id":"LOCAL-08-76","origin":"本機自編（待審）","facet":"scale","a100":1120,"b100":320,"prompt":"將11.2公斤麵粉按每袋3.2公斤分裝。商欄填含零頭的袋數，另記能裝滿幾袋、剩幾公斤。","answer":"裝滿3袋，剩1.6公斤。 11.2÷3.2＝1120÷320＝3.5（同乘100）；驗算：3.5×3.2＝11.2。"},{"id":"LOCAL-08-77","origin":"本機自編（待審）","facet":"scale","a100":177,"b100":30,"prompt":"同學算出1.77÷0.3＝59。將他的商乘回去，與1.77比較，說明小數點應怎麼改，再填正確商。","answer":"錯誤商乘回得17.7，是原被除數的10倍。 1.77÷0.3＝177÷30＝5.9（同乘100）；驗算：5.9×0.3＝1.77。"},{"id":"LOCAL-08-78","origin":"本機自編（待審）","facet":"scale","a100":495,"b100":75,"prompt":"一桶牛奶有4.95公升。以0.75公升為一份，一桶相當於幾份？在商欄填一桶的份數，再寫下兩桶的份數，均含零頭。","answer":"一桶6.6份，兩桶共13.2份。 4.95÷0.75＝495÷75＝6.6（同乘100）；驗算：6.6×0.75＝4.95。"},{"id":"LOCAL-08-79","origin":"本機自編（待審）","facet":"magnitude","a100":32,"b100":160,"prompt":"將0.32除以1.6，商在數線上會落在0.32的左邊、右邊或同一點？用直式檢查並填比較符號。","answer":"除數大於1，所以商＜0.32。 0.32÷1.6＝32÷160＝0.2（同乘100）；驗算：0.2×1.6＝0.32。"},{"id":"LOCAL-08-80","origin":"本機自編（待審）","facet":"scale","a100":86,"b100":20,"prompt":"驗算筆記中寫著「0.86÷0.2＝8.6÷20」。找出兩邊的商相差幾倍，改寫右式並求原式的商。","answer":"被除數只乘10，除數卻乘100，使商縮成原來的十分之一。 0.86÷0.2＝86÷20＝4.3（同乘100）；驗算：4.3×0.2＝0.86。"},{"id":"LOCAL-08-81","origin":"本機自編（待審）","facet":"scale","a100":36,"b100":80,"prompt":"直式計算0.36÷0.8時，商的個位可以寫非零數字嗎？先比較兩數再算出完整的商。","answer":"被除數比除數小，商介於0和1之間，個位填0。 0.36÷0.8＝36÷80＝0.45（同乘100）；驗算：0.45×0.8＝0.36。"},{"id":"LOCAL-08-82","origin":"本機自編（待審）","facet":"scale","a100":85,"b100":25,"prompt":"要讓0.85÷0.25的除數變成整數，兩數同乘10夠嗎？說明理由，改寫成整數相除並計算。","answer":"同乘10後除數為2.5，還有小數，需再乘10。 0.85÷0.25＝85÷25＝3.4（同乘100）；驗算：3.4×0.25＝0.85。"},{"id":"LOCAL-08-83","origin":"本機自編（待審）","facet":"scale","a100":1280,"b100":200,"prompt":"幫浦共抽出12.8公升的水。已知每分鐘抽2公升，求運轉時間並用乘法驗算。","answer":"總量除以每分鐘流量得時間，共6.4分鐘。 12.8÷2＝1280÷200＝6.4（同乘100）；驗算：6.4×2＝12.8。"},{"id":"LOCAL-08-84","origin":"本機自編（待審）","facet":"scale","a100":17,"b100":20,"prompt":"一塊長方形布料的一邊長0.2公尺，面積為0.17平方公尺。畫圖標示已知量，求另一邊的長。","answer":"面積除以寬得長，長為0.85公尺。 0.17÷0.2＝17÷20＝0.85（同乘100）；驗算：0.85×0.2＝0.17。"},{"id":"LOCAL-08-85","origin":"本機自編（待審）","facet":"scale","a100":120,"b100":50,"prompt":"完成算式0.5×□＝1.2。把它改寫成除式，算出方格內的數，並說明如何檢查。","answer":"積除以已知因數得另一因數。 1.2÷0.5＝120÷50＝2.4（同乘100）；驗算：2.4×0.5＝1.2。"},{"id":"LOCAL-08-86","origin":"本機自編（待審）","facet":"magnitude","a100":720,"b100":150,"prompt":"同樣以7.2為被除數，除數從1換成1.5，商往哪個方向變化？求出換過除數後的商。","answer":"同一正數除以較小的正數，商較大，前者＜後者。 7.2÷1.5＝720÷150＝4.8（同乘100）；驗算：4.8×1.5＝7.2。"},{"id":"LOCAL-08-87","origin":"本機自編（待審）","facet":"scale","a100":1760,"b100":320,"prompt":"一條紙帶長17.6公尺，另一條長3.2公尺。用公分標出兩條的長度，再求前者與後者的倍數關係。","answer":"公分數分別是1760及320，前者是後者的5.5倍。 17.6÷3.2＝1760÷320＝5.5（同乘100）；驗算：5.5×3.2＝17.6。"},{"id":"LOCAL-08-88","origin":"本機自編（待審）","facet":"scale","a100":237,"b100":30,"prompt":"每袋咖啡豆重0.3公斤。現有2.37公斤，相當於幾袋？商保留零頭，並用乘法算出裝滿整袋後剩幾公斤。","answer":"裝滿7袋，剩0.27公斤。 2.37÷0.3＝237÷30＝7.9（同乘100）；驗算：7.9×0.3＝2.37。"},{"id":"LOCAL-08-89","origin":"本機自編（待審）","facet":"scale","a100":496,"b100":64,"prompt":"一張計算單把4.96除以0.64的結果記為77.5。用乘法找出錯誤的倍數，再重新列式求商。","answer":"錯誤商乘回得49.6，是原被除數的10倍。 4.96÷0.64＝496÷64＝7.75（同乘100）；驗算：7.75×0.64＝4.96。"},{"id":"LOCAL-08-90","origin":"本機自編（待審）","facet":"scale","a100":352,"b100":160,"prompt":"兩桶湯各有3.52公升，每份湯為1.6公升。先在商欄填一桶可分的份數，再求兩桶合計的份數，不足一份也算入。","answer":"一桶2.2份，兩桶共4.4份。 3.52÷1.6＝352÷160＝2.2（同乘100）；驗算：2.2×1.6＝3.52。"},{"id":"LOCAL-08-91","origin":"本機自編（待審）","facet":"magnitude","a100":1044,"b100":360,"prompt":"有人說除法會讓數變小。用10.44÷3.6檢驗這句話，先看除數與1的關係，再求商。","answer":"除數大於1，所以商＜10.44。 10.44÷3.6＝1044÷360＝2.9（同乘100）；驗算：2.9×3.6＝10.44。"},{"id":"LOCAL-08-92","origin":"本機自編（待審）","facet":"scale","a100":246,"b100":40,"prompt":"小安把2.46÷0.4改成24.6÷40。他分別將兩數乘了多少？修正後算出原式的商。","answer":"被除數只乘10，除數卻乘100，使商縮成原來的十分之一。 2.46÷0.4＝246÷40＝6.15（同乘100）；驗算：6.15×0.4＝2.46。"},{"id":"LOCAL-08-93","origin":"本機自編（待審）","facet":"scale","a100":75,"b100":125,"prompt":"以1.25公尺為一個單位，0.75公尺有幾個單位？先判斷是否滿一個單位，再用小數表示。","answer":"被除數比除數小，商介於0和1之間，個位填0。 0.75÷1.25＝75÷125＝0.6（同乘100）；驗算：0.6×1.25＝0.75。"},{"id":"LOCAL-08-94","origin":"本機自編（待審）","facet":"scale","a100":468,"b100":144,"prompt":"把4.68÷1.44的兩個小數點都右移一位，除數變成多少？繼續移到除數是整數，再求商。","answer":"同乘10後除數為14.4，還有小數，需再乘10。 4.68÷1.44＝468÷144＝3.25（同乘100）；驗算：3.25×1.44＝4.68。"},{"id":"LOCAL-08-95","origin":"本機自編（待審）","facet":"scale","a100":57,"b100":20,"prompt":"空水槽以每分鐘0.2公升的固定流量注水。水量達到0.57公升要多久？用分鐘作答。","answer":"總量除以每分鐘流量得時間，共2.85分鐘。 0.57÷0.2＝57÷20＝2.85（同乘100）；驗算：2.85×0.2＝0.57。"},{"id":"LOCAL-08-96","origin":"本機自編（待審）","facet":"scale","a100":108,"b100":40,"prompt":"長方形花圃占地1.08平方公尺，其中一邊長0.4公尺。與它相鄰的邊長幾公尺？","answer":"面積除以寬得長，長為2.7公尺。 1.08÷0.4＝108÷40＝2.7（同乘100）；驗算：2.7×0.4＝1.08。"},{"id":"LOCAL-08-97","origin":"本機自編（待審）","facet":"scale","a100":510,"b100":120,"prompt":"把一個數乘以1.2後得到5.1。用除法找回原數，再代回乘式驗證。","answer":"積除以已知因數得另一因數。 5.1÷1.2＝510÷120＝4.25（同乘100）；驗算：4.25×1.2＝5.1。"},{"id":"LOCAL-08-98","origin":"本機自編（待審）","facet":"magnitude","a100":1392,"b100":240,"prompt":"甲算13.92÷2.4，乙算13.92÷1。先比較兩個除數，預測誰的商較大，再填甲的商。","answer":"同一正數除以較小的正數，商較大，前者＜後者。 13.92÷2.4＝1392÷240＝5.8（同乘100）；驗算：5.8×2.4＝13.92。"},{"id":"LOCAL-08-99","origin":"本機自編（待審）","facet":"scale","a100":147,"b100":20,"prompt":"木條長1.47公尺，基準線長0.2公尺。都換成公分後，算木條長度是基準線長度的幾倍。","answer":"公分數分別是147及20，前者是後者的7.35倍。 1.47÷0.2＝147÷20＝7.35（同乘100）；驗算：7.35×0.2＝1.47。"},{"id":"LOCAL-08-100","origin":"本機自編（待審）","facet":"scale","a100":280,"b100":80,"prompt":"將2.8公斤麵粉按每袋0.8公斤分裝。商欄填含零頭的袋數，另記能裝滿幾袋、剩幾公斤。","answer":"裝滿3袋，剩0.4公斤。 2.8÷0.8＝280÷80＝3.5（同乘100）；驗算：3.5×0.8＝2.8。"},{"id":"LOCAL-08-101","origin":"本機自編（待審）","facet":"scale","a100":360,"b100":144,"prompt":"同學算出3.6÷1.44＝25。將他的商乘回去，與3.6比較，說明小數點應怎麼改，再填正確商。","answer":"錯誤商乘回得36，是原被除數的10倍。 3.6÷1.44＝360÷144＝2.5（同乘100）；驗算：2.5×1.44＝3.6。"},{"id":"LOCAL-08-102","origin":"本機自編（待審）","facet":"scale","a100":1296,"b100":320,"prompt":"一桶牛奶有12.96公升。以3.2公升為一份，一桶相當於幾份？在商欄填一桶的份數，再寫下兩桶的份數，均含零頭。","answer":"一桶4.05份，兩桶共8.1份。 12.96÷3.2＝1296÷320＝4.05（同乘100）；驗算：4.05×3.2＝12.96。"},{"id":"LOCAL-08-103","origin":"本機自編（待審）","facet":"magnitude","a100":140,"b100":25,"prompt":"將1.4除以0.25，商在數線上會落在1.4的左邊、右邊或同一點？用直式檢查並填比較符號。","answer":"除數小於1，所以商＞1.4。 1.4÷0.25＝140÷25＝5.6（同乘100）；驗算：5.6×0.25＝1.4。"},{"id":"LOCAL-08-104","origin":"本機自編（待審）","facet":"scale","a100":4,"b100":80,"prompt":"驗算筆記中寫著「0.04÷0.8＝0.4÷80」。找出兩邊的商相差幾倍，改寫右式並求原式的商。","answer":"被除數只乘10，除數卻乘100，使商縮成原來的十分之一。 0.04÷0.8＝4÷80＝0.05（同乘100）；驗算：0.05×0.8＝0.04。"},{"id":"LOCAL-08-105","origin":"本機自編（待審）","facet":"scale","a100":120,"b100":160,"prompt":"直式計算1.2÷1.6時，商的個位可以寫非零數字嗎？先比較兩數再算出完整的商。","answer":"被除數比除數小，商介於0和1之間，個位填0。 1.2÷1.6＝120÷160＝0.75（同乘100）；驗算：0.75×1.6＝1.2。"},{"id":"LOCAL-08-106","origin":"本機自編（待審）","facet":"scale","a100":36,"b100":16,"prompt":"要讓0.36÷0.16的除數變成整數，兩數同乘10夠嗎？說明理由，改寫成整數相除並計算。","answer":"同乘10後除數為1.6，還有小數，需再乘10。 0.36÷0.16＝36÷16＝2.25（同乘100）；驗算：2.25×0.16＝0.36。"},{"id":"LOCAL-08-107","origin":"本機自編（待審）","facet":"scale","a100":188,"b100":40,"prompt":"幫浦共抽出1.88公升的水。已知每分鐘抽0.4公升，求運轉時間並用乘法驗算。","answer":"總量除以每分鐘流量得時間，共4.7分鐘。 1.88÷0.4＝188÷40＝4.7（同乘100）；驗算：4.7×0.4＝1.88。"},{"id":"LOCAL-08-108","origin":"本機自編（待審）","facet":"scale","a100":540,"b100":100,"prompt":"一塊長方形布料的一邊長1公尺，面積為5.4平方公尺。畫圖標示已知量，求另一邊的長。","answer":"面積除以寬得長，長為5.4公尺。 5.4÷1＝540÷100＝5.4（同乘100）；驗算：5.4×1＝5.4。"},{"id":"LOCAL-08-109","origin":"本機自編（待審）","facet":"scale","a100":1390,"b100":200,"prompt":"完成算式2×□＝13.9。把它改寫成除式，算出方格內的數，並說明如何檢查。","answer":"積除以已知因數得另一因數。 13.9÷2＝1390÷200＝6.95（同乘100）；驗算：6.95×2＝13.9。"},{"id":"LOCAL-08-110","origin":"本機自編（待審）","facet":"magnitude","a100":28,"b100":20,"prompt":"同樣以0.28為被除數，除數從1換成0.2，商往哪個方向變化？求出換過除數後的商。","answer":"同一正數除以較小的正數，商較大，前者＞後者。 0.28÷0.2＝28÷20＝1.4（同乘100）；驗算：1.4×0.2＝0.28。"},{"id":"LOCAL-08-111","origin":"本機自編（待審）","facet":"scale","a100":440,"b100":80,"prompt":"一條紙帶長4.4公尺，另一條長0.8公尺。用公分標出兩條的長度，再求前者與後者的倍數關係。","answer":"公分數分別是440及80，前者是後者的5.5倍。 4.4÷0.8＝440÷80＝5.5（同乘100）；驗算：5.5×0.8＝4.4。"},{"id":"LOCAL-08-112","origin":"本機自編（待審）","facet":"scale","a100":648,"b100":144,"prompt":"每袋咖啡豆重1.44公斤。現有6.48公斤，相當於幾袋？商保留零頭，並用乘法算出裝滿整袋後剩幾公斤。","answer":"裝滿4袋，剩0.72公斤。 6.48÷1.44＝648÷144＝4.5（同乘100）；驗算：4.5×1.44＝6.48。"},{"id":"LOCAL-08-113","origin":"本機自編（待審）","facet":"scale","a100":1936,"b100":320,"prompt":"一張計算單把19.36除以3.2的結果記為60.5。用乘法找出錯誤的倍數，再重新列式求商。","answer":"錯誤商乘回得193.6，是原被除數的10倍。 19.36÷3.2＝1936÷320＝6.05（同乘100）；驗算：6.05×3.2＝19.36。"},{"id":"LOCAL-08-114","origin":"本機自編（待審）","facet":"scale","a100":162,"b100":24,"prompt":"兩桶湯各有1.62公升，每份湯為0.24公升。先在商欄填一桶可分的份數，再求兩桶合計的份數，不足一份也算入。","answer":"一桶6.75份，兩桶共13.5份。 1.62÷0.24＝162÷24＝6.75（同乘100）；驗算：6.75×0.24＝1.62。"},{"id":"LOCAL-08-115","origin":"本機自編（待審）","facet":"magnitude","a100":90,"b100":75,"prompt":"有人說除法會讓數變小。用0.9÷0.75檢驗這句話，先看除數與1的關係，再求商。","answer":"除數小於1，所以商＞0.9。 0.9÷0.75＝90÷75＝1.2（同乘100）；驗算：1.2×0.75＝0.9。"},{"id":"LOCAL-08-116","origin":"本機自編（待審）","facet":"scale","a100":285,"b100":150,"prompt":"小安把2.85÷1.5改成28.5÷150。他分別將兩數乘了多少？修正後算出原式的商。","answer":"被除數只乘10，除數卻乘100，使商縮成原來的十分之一。 2.85÷1.5＝285÷150＝1.9（同乘100）；驗算：1.9×1.5＝2.85。"},{"id":"LOCAL-08-117","origin":"本機自編（待審）","facet":"scale","a100":15,"b100":25,"prompt":"以0.25公尺為一個單位，0.15公尺有幾個單位？先判斷是否滿一個單位，再用小數表示。","answer":"被除數比除數小，商介於0和1之間，個位填0。 0.15÷0.25＝15÷25＝0.6（同乘100）；驗算：0.6×0.25＝0.15。"},{"id":"LOCAL-08-118","origin":"本機自編（待審）","facet":"scale","a100":60,"b100":25,"prompt":"把0.6÷0.25的兩個小數點都右移一位，除數變成多少？繼續移到除數是整數，再求商。","answer":"同乘10後除數為2.5，還有小數，需再乘10。 0.6÷0.25＝60÷25＝2.4（同乘100）；驗算：2.4×0.25＝0.6。"},{"id":"LOCAL-08-119","origin":"本機自編（待審）","facet":"scale","a100":524,"b100":80,"prompt":"空水槽以每分鐘0.8公升的固定流量注水。水量達到5.24公升要多久？用分鐘作答。","answer":"總量除以每分鐘流量得時間，共6.55分鐘。 5.24÷0.8＝524÷80＝6.55（同乘100）；驗算：6.55×0.8＝5.24。"},{"id":"LOCAL-08-120","origin":"本機自編（待審）","facet":"scale","a100":27,"b100":180,"prompt":"長方形花圃占地0.27平方公尺，其中一邊長1.8公尺。與它相鄰的邊長幾公尺？","answer":"面積除以寬得長，長為0.15公尺。 0.27÷1.8＝27÷180＝0.15（同乘100）；驗算：0.15×1.8＝0.27。"},{"id":"LOCAL-08-121","origin":"本機自編（待審）","facet":"scale","a100":68,"b100":20,"prompt":"把一個數乘以0.2後得到0.68。用除法找回原數，再代回乘式驗證。","answer":"積除以已知因數得另一因數。 0.68÷0.2＝68÷20＝3.4（同乘100）；驗算：3.4×0.2＝0.68。"},{"id":"LOCAL-08-122","origin":"本機自編（待審）","facet":"magnitude","a100":130,"b100":40,"prompt":"甲算1.3÷0.4，乙算1.3÷1。先比較兩個除數，預測誰的商較大，再填甲的商。","answer":"同一正數除以較小的正數，商較大，前者＞後者。 1.3÷0.4＝130÷40＝3.25（同乘100）；驗算：3.25×0.4＝1.3。"},{"id":"LOCAL-08-123","origin":"本機自編（待審）","facet":"scale","a100":576,"b100":120,"prompt":"木條長5.76公尺，基準線長1.2公尺。都換成公分後，算木條長度是基準線長度的幾倍。","answer":"公分數分別是576及120，前者是後者的4.8倍。 5.76÷1.2＝576÷120＝4.8（同乘100）；驗算：4.8×1.2＝5.76。"},{"id":"LOCAL-08-124","origin":"本機自編（待審）","facet":"scale","a100":1524,"b100":240,"prompt":"將15.24公斤麵粉按每袋2.4公斤分裝。商欄填含零頭的袋數，另記能裝滿幾袋、剩幾公斤。","answer":"裝滿6袋，剩0.84公斤。 15.24÷2.4＝1524÷240＝6.35（同乘100）；驗算：6.35×2.4＝15.24。"},{"id":"LOCAL-08-125","origin":"本機自編（待審）","facet":"scale","a100":158,"b100":20,"prompt":"同學算出1.58÷0.2＝79。將他的商乘回去，與1.58比較，說明小數點應怎麼改，再填正確商。","answer":"錯誤商乘回得15.8，是原被除數的10倍。 1.58÷0.2＝158÷20＝7.9（同乘100）；驗算：7.9×0.2＝1.58。"},{"id":"LOCAL-08-126","origin":"本機自編（待審）","facet":"scale","a100":75,"b100":50,"prompt":"一桶牛奶有0.75公升。以0.5公升為一份，一桶相當於幾份？在商欄填一桶的份數，再寫下兩桶的份數，均含零頭。","answer":"一桶1.5份，兩桶共3份。 0.75÷0.5＝75÷50＝1.5（同乘100）；驗算：1.5×0.5＝0.75。"},{"id":"LOCAL-08-127","origin":"本機自編（待審）","facet":"magnitude","a100":585,"b100":150,"prompt":"將5.85除以1.5，商在數線上會落在5.85的左邊、右邊或同一點？用直式檢查並填比較符號。","answer":"除數大於1，所以商＜5.85。 5.85÷1.5＝585÷150＝3.9（同乘100）；驗算：3.9×1.5＝5.85。"},{"id":"LOCAL-08-128","origin":"本機自編（待審）","facet":"scale","a100":1472,"b100":320,"prompt":"驗算筆記中寫著「14.72÷3.2＝147.2÷320」。找出兩邊的商相差幾倍，改寫右式並求原式的商。","answer":"被除數只乘10，除數卻乘100，使商縮成原來的十分之一。 14.72÷3.2＝1472÷320＝4.6（同乘100）；驗算：4.6×3.2＝14.72。"},{"id":"LOCAL-08-129","origin":"本機自編（待審）","facet":"scale","a100":30,"b100":40,"prompt":"直式計算0.3÷0.4時，商的個位可以寫非零數字嗎？先比較兩數再算出完整的商。","answer":"被除數比除數小，商介於0和1之間，個位填0。 0.3÷0.4＝30÷40＝0.75（同乘100）；驗算：0.75×0.4＝0.3。"},{"id":"LOCAL-08-130","origin":"本機自編（待審）","facet":"scale","a100":175,"b100":125,"prompt":"要讓1.75÷1.25的除數變成整數，兩數同乘10夠嗎？說明理由，改寫成整數相除並計算。","answer":"同乘10後除數為12.5，還有小數，需再乘10。 1.75÷1.25＝175÷125＝1.4（同乘100）；驗算：1.4×1.25＝1.75。"},{"id":"LOCAL-08-131","origin":"本機自編（待審）","facet":"scale","a100":208,"b100":160,"prompt":"幫浦共抽出2.08公升的水。已知每分鐘抽1.6公升，求運轉時間並用乘法驗算。","answer":"總量除以每分鐘流量得時間，共1.3分鐘。 2.08÷1.6＝208÷160＝1.3（同乘100）；驗算：1.3×1.6＝2.08。"},{"id":"LOCAL-08-132","origin":"本機自編（待審）","facet":"scale","a100":1140,"b100":400,"prompt":"一塊長方形布料的一邊長4公尺，面積為11.4平方公尺。畫圖標示已知量，求另一邊的長。","answer":"面積除以寬得長，長為2.85公尺。 11.4÷4＝1140÷400＝2.85（同乘100）；驗算：2.85×4＝11.4。"},{"id":"LOCAL-08-133","origin":"本機自編（待審）","facet":"scale","a100":210,"b100":40,"prompt":"完成算式0.4×□＝2.1。把它改寫成除式，算出方格內的數，並說明如何檢查。","answer":"積除以已知因數得另一因數。 2.1÷0.4＝210÷40＝5.25（同乘100）；驗算：5.25×0.4＝2.1。"},{"id":"LOCAL-08-134","origin":"本機自編（待審）","facet":"magnitude","a100":816,"b100":120,"prompt":"同樣以8.16為被除數，除數從1換成1.2，商往哪個方向變化？求出換過除數後的商。","answer":"同一正數除以較小的正數，商較大，前者＜後者。 8.16÷1.2＝816÷120＝6.8（同乘100）；驗算：6.8×1.2＝8.16。"},{"id":"LOCAL-08-135","origin":"本機自編（待審）","facet":"scale","a100":96,"b100":240,"prompt":"一條紙帶長0.96公尺，另一條長2.4公尺。用公分標出兩條的長度，再求前者與後者的倍數關係。","answer":"公分數分別是96及240，前者是後者的0.4倍。 0.96÷2.4＝96÷240＝0.4（同乘100）；驗算：0.4×2.4＝0.96。"},{"id":"LOCAL-08-136","origin":"本機自編（待審）","facet":"scale","a100":39,"b100":20,"prompt":"每袋咖啡豆重0.2公斤。現有0.39公斤，相當於幾袋？商保留零頭，並用乘法算出裝滿整袋後剩幾公斤。","answer":"裝滿1袋，剩0.19公斤。 0.39÷0.2＝39÷20＝1.95（同乘100）；驗算：1.95×0.2＝0.39。"},{"id":"LOCAL-08-137","origin":"本機自編（待審）","facet":"scale","a100":175,"b100":50,"prompt":"一張計算單把1.75除以0.5的結果記為35。用乘法找出錯誤的倍數，再重新列式求商。","answer":"錯誤商乘回得17.5，是原被除數的10倍。 1.75÷0.5＝175÷50＝3.5（同乘100）；驗算：3.5×0.5＝1.75。"},{"id":"LOCAL-08-138","origin":"本機自編（待審）","facet":"scale","a100":525,"b100":125,"prompt":"兩桶湯各有5.25公升，每份湯為1.25公升。先在商欄填一桶可分的份數，再求兩桶合計的份數，不足一份也算入。","answer":"一桶4.2份，兩桶共8.4份。 5.25÷1.25＝525÷125＝4.2（同乘100）；驗算：4.2×1.25＝5.25。"},{"id":"LOCAL-08-139","origin":"本機自編（待審）","facet":"magnitude","a100":2112,"b100":320,"prompt":"有人說除法會讓數變小。用21.12÷3.2檢驗這句話，先看除數與1的關係，再求商。","answer":"除數大於1，所以商＜21.12。 21.12÷3.2＝2112÷320＝6.6（同乘100）；驗算：6.6×3.2＝21.12。"},{"id":"LOCAL-08-140","origin":"本機自編（待審）","facet":"scale","a100":5,"b100":25,"prompt":"小安把0.05÷0.25改成0.5÷25。他分別將兩數乘了多少？修正後算出原式的商。","answer":"被除數只乘10，除數卻乘100，使商縮成原來的十分之一。 0.05÷0.25＝5÷25＝0.2（同乘100）；驗算：0.2×0.25＝0.05。"},{"id":"LOCAL-08-141","origin":"本機自編（待審）","facet":"scale","a100":108,"b100":180,"prompt":"以1.8公尺為一個單位，1.08公尺有幾個單位？先判斷是否滿一個單位，再用小數表示。","answer":"被除數比除數小，商介於0和1之間，個位填0。 1.08÷1.8＝108÷180＝0.6（同乘100）；驗算：0.6×1.8＝1.08。"},{"id":"LOCAL-08-142","origin":"本機自編（待審）","facet":"scale","a100":232,"b100":32,"prompt":"把2.32÷0.32的兩個小數點都右移一位，除數變成多少？繼續移到除數是整數，再求商。","answer":"同乘10後除數為3.2，還有小數，需再乘10。 2.32÷0.32＝232÷32＝7.25（同乘100）；驗算：7.25×0.32＝2.32。"},{"id":"LOCAL-08-143","origin":"本機自編（待審）","facet":"scale","a100":1940,"b100":400,"prompt":"空水槽以每分鐘4公升的固定流量注水。水量達到19.4公升要多久？用分鐘作答。","answer":"總量除以每分鐘流量得時間，共4.85分鐘。 19.4÷4＝1940÷400＝4.85（同乘100）；驗算：4.85×4＝19.4。"},{"id":"LOCAL-08-144","origin":"本機自編（待審）","facet":"scale","a100":290,"b100":40,"prompt":"長方形花圃占地2.9平方公尺，其中一邊長0.4公尺。與它相鄰的邊長幾公尺？","answer":"面積除以寬得長，長為7.25公尺。 2.9÷0.4＝290÷40＝7.25（同乘100）；驗算：7.25×0.4＝2.9。"},{"id":"LOCAL-08-145","origin":"本機自編（待審）","facet":"scale","a100":568,"b100":80,"prompt":"把一個數乘以0.8後得到5.68。用除法找回原數，再代回乘式驗證。","answer":"積除以已知因數得另一因數。 5.68÷0.8＝568÷80＝7.1（同乘100）；驗算：7.1×0.8＝5.68。"},{"id":"LOCAL-08-146","origin":"本機自編（待審）","facet":"magnitude","a100":126,"b100":180,"prompt":"甲算1.26÷1.8，乙算1.26÷1。先比較兩個除數，預測誰的商較大，再填甲的商。","answer":"同一正數除以較小的正數，商較大，前者＜後者。 1.26÷1.8＝126÷180＝0.7（同乘100）；驗算：0.7×1.8＝1.26。"},{"id":"LOCAL-08-147","origin":"本機自編（待審）","facet":"scale","a100":27,"b100":12,"prompt":"木條長0.27公尺，基準線長0.12公尺。都換成公分後，算木條長度是基準線長度的幾倍。","answer":"公分數分別是27及12，前者是後者的2.25倍。 0.27÷0.12＝27÷12＝2.25（同乘100）；驗算：2.25×0.12＝0.27。"},{"id":"LOCAL-08-148","origin":"本機自編（待審）","facet":"scale","a100":152,"b100":40,"prompt":"將1.52公斤麵粉按每袋0.4公斤分裝。商欄填含零頭的袋數，另記能裝滿幾袋、剩幾公斤。","answer":"裝滿3袋，剩0.32公斤。 1.52÷0.4＝152÷40＝3.8（同乘100）；驗算：3.8×0.4＝1.52。"},{"id":"LOCAL-08-149","origin":"本機自編（待審）","facet":"scale","a100":642,"b100":120,"prompt":"同學算出6.42÷1.2＝53.5。將他的商乘回去，與6.42比較，說明小數點應怎麼改，再填正確商。","answer":"錯誤商乘回得64.2，是原被除數的10倍。 6.42÷1.2＝642÷120＝5.35（同乘100）；驗算：5.35×1.2＝6.42。"},{"id":"LOCAL-08-150","origin":"本機自編（待審）","facet":"scale","a100":1656,"b100":240,"prompt":"一桶牛奶有16.56公升。以2.4公升為一份，一桶相當於幾份？在商欄填一桶的份數，再寫下兩桶的份數，均含零頭。","answer":"一桶6.9份，兩桶共13.8份。 16.56÷2.4＝1656÷240＝6.9（同乘100）；驗算：6.9×2.4＝16.56。"}];
+'use strict';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(items,seed){let a=items.slice(),s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;let j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}function integer(x){let s=String(x).normalize('NFKC').trim();return /^\d{1,5}$/.test(s)?Number(s):NaN}function ratio(x,a,b){let s=String(x).normalize('NFKC').trim(),m=s.match(/^(\d{1,6})\/(\d{1,5})$/);if(m)return Number(m[2])>0&&Number(m[1])*b===a*Number(m[2]);m=s.match(/^(\d{1,5})(?:\.(\d{1,4}))?$/);if(!m)return false;let scale=10**(m[2]?.length||0),n=Number(m[1])*scale+Number(m[2]||0);return n*b===a*scale}
+function question(q,i){return '<article class="item" data-id="'+esc(q.id)+'"><strong>'+(i+1)+'. </strong>'+(q.origin?'<span class="note">'+esc(q.origin)+'</span>':'')+'<p>'+esc(q.prompt)+'</p><label>兩數同乘 <input class="scale" type="text" inputmode="numeric"></label> <label>等值被除數 <input class="scaled-a" type="text" inputmode="numeric"></label> <label>整數除數 <input class="scaled-b" type="text" inputmode="numeric"></label> <label>商（小數或分數） <input class="quotient" type="text"></label>'+(q.facet==='magnitude'?'<label>商和原被除數比較 <select class="relation"><option value="">請選擇</option><option>＜</option><option>＝</option><option>＞</option></select></label>':'')+' <button class="check controls" type="button">檢查填寫</button><p class="feedback" role="status"></p><label>記錄直式、乘回及理由 <textarea aria-label="記錄直式、乘回及理由"></textarea></label><p class="note">網頁核對等值式及商；完整直式、乘回、單位與理由請成人確認。</p><div class="answer" hidden>參考答案：'+esc(q.answer)+'</div></article>'}
+function render(items,n){let sheet=$('#sheet'),pages=[];for(let start=0;start<items.length;start+=10)pages.push('<section class="page"><div class="page-head"><h2>第 8 單元：小數除以小數與直式位值</h2><span>練習編號 '+esc(n)+'　｜　'+items.length+' 題候選，第 '+(start/10+1)+' 頁</span></div><div class="question-list">'+items.slice(start,start+10).map((q,i)=>question(q,start+i)).join('')+'</div></section>');sheet.innerHTML=pages.join('')+'<section class="page key" id="key" hidden><h2>家長參考答案</h2>'+items.map((q,i)=>'<p>'+(i+1)+'. '+esc(q.answer)+'</p>').join('')+'</section>';sheet.querySelectorAll('article').forEach((card,i)=>{let q=items[i],f=card.querySelector('.feedback'),fields=[...card.querySelectorAll('article > label input,article > label select')];fields.forEach(x=>{x.oninput=()=>f.textContent='';x.onchange=()=>f.textContent=''});card.querySelector('.check').onclick=()=>{if(fields.some(x=>!x.value.trim())){f.textContent='請先填寫數字並選擇符號。';return}let get=s=>integer(card.querySelector(s).value),scale=get('.scale'),a=get('.scaled-a'),b=get('.scaled-b'),relation=q.b100<100?'＞':q.b100>100?'＜':'＝',ok=scale>0&&(q.a100*scale)%100===0&&(q.b100*scale)%100===0&&a===q.a100*scale/100&&b===q.b100*scale/100&&ratio(card.querySelector('.quotient').value,q.a100,q.b100)&&(q.facet!=='magnitude'||card.querySelector('.relation').value===relation);f.textContent=ok?'等值式與商正確；直式、乘回及理由請成人確認。':'請再檢查同乘數、整數等值式及商。'}});toggle()}
+function toggle(){document.querySelectorAll('#sheet .answer').forEach(x=>x.hidden=!$('#showAns').checked);let key=$('#key');if(key)key.hidden=!$('#showKey').checked}$('#showAns').onchange=toggle;$('#showKey').onchange=toggle;$('#unit').onchange=()=>{let u=$('#unit').value;if(u==='07')location.href='g6-u07-sheet-draft-20261120.html';else if(u==='06')location.href='g6-u06-sheet-draft-20261119.html';else if(['01','02','03','04','05'].includes(u))location.href='g6-u'+u+(u==='01'?'-full-sheet-draft-20261112.html':u==='02'?'-sheet-draft-20261112.html':u==='05'?'-sheet-draft-20261119.html':'-sheet-draft-20261113.html')};$('#show').onclick=()=>{let n=Number($('#seed').value);if(!Number.isSafeInteger(n)||n<1||n>2147483646){alert('請輸入 1 至 2147483646 的練習編號。');return}$('#summary').textContent='';render(shuffle(SOURCE,n),n)};$('#new').onclick=()=>{$('#seed').value=1+Math.floor(Math.random()*2147483645);$('#show').click()};$('#checkAnswered').onclick=()=>{let n=0;document.querySelectorAll('#sheet article').forEach(card=>{if([...card.querySelectorAll('article > label input,article > label select,article > label textarea')].some(x=>x.value.trim())){n++;card.querySelector('.check').click()}});$('#summary').textContent='已處理 '+n+' 題填寫或紀錄；直式、乘回及理由請成人確認。'};$('#show').click();
+</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="09")location.href="g6-u09-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="10")location.href="g6-u10-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="11")location.href="g6-u11-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="12")location.href="g6-u12-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="13")location.href="g6-u13-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="14")location.href="g6-u14-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="15")location.href="g6-u15-sheet-draft-20261120.html"});</script><script>document.querySelector("#unit").addEventListener("change",function(){if(this.value==="16")location.href="g6-u16-sheet-draft-20261123.html"});</script><!-- G6_U17_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='17')location.href='g6-u17-sheet-draft-20261203.html'});</script><!-- G6_U18_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){if(this.value==='18')location.href='g6-u18-sheet-draft-20261203.html'});</script><!-- G6_U19_U33_ROUTE_20261203 --><script>document.querySelector('#unit').addEventListener('change',function(){let n=Number(this.value);if(n>=19&&n<=33)location.href='g6-u'+n+'-sheet-draft-20261203.html'});</script><style id="paper-choices">
+.paper-options{display:none!important}
+@media print{
+  select.has-paper-options{display:none!important}
+  .paper-options{display:inline!important;white-space:normal;color:#111;font-size:11pt;line-height:1.65}
+  .paper-options span{display:inline-block;max-width:100%;margin-right:.75em;overflow-wrap:anywhere}
+}
+</style>
+<script>
+(()=>{
+  function clearChoices(){
+    document.querySelectorAll('.paper-options').forEach(node=>node.remove());
+    document.querySelectorAll('select.has-paper-options').forEach(node=>node.classList.remove('has-paper-options'));
+  }
+  window.addEventListener('beforeprint',()=>{
+    clearChoices();
+    for(const field of document.querySelectorAll('article select, #mList select')){
+      if(field.options.length<2 || !field.options[0].text.includes('請選擇'))continue;
+      const choices=document.createElement('span');
+      choices.className='paper-options';
+      for(const option of Array.from(field.options).slice(1)){
+        const item=document.createElement('span');
+        item.textContent=(option.selected?'● ':'○ ')+option.text;
+        choices.append(item);
+      }
+      field.after(choices);
+      field.classList.add('has-paper-options');
+    }
+  });
+  window.addEventListener('afterprint',clearChoices);
+})();
+</script>
+</body></html>
