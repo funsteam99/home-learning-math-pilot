@@ -222,4 +222,4 @@ $('#answers').onclick=()=>{let a=[...document.querySelectorAll('.answer')],show=
  begin.onclick=()=>{if(deadline)return;locked=false;status.textContent='';area.innerHTML=MASTERY.map((q,i)=>'<li><p>'+q.prompt+'</p><label>答案 <input type="text" inputmode="decimal" aria-label="第 '+(i+1)+' 題答案"> '+unit(q)+'</label><span class="mastery-feedback"></span></li>').join('');deadline=Date.now()+300000;begin.disabled=true;submit.disabled=false;tick();timer=setInterval(tick,1000)};
  submit.onclick=()=>finish(false);
 })();
-</script></body></html>
+</script><script src="practice-shell.js" data-grade="6"></script></body></html>

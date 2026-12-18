@@ -204,4 +204,4 @@ function render(){get('questions').innerHTML=questions.map((q,i)=>'<article><p>'
 function finish(expired){if(state!=='running')return;state='submitted';clearInterval(timer);let correct=0,blank=0;questions.forEach((q,i)=>{let e=get('a'+i),v=num(e.value);if(!v)blank++;else if(/^\d+$/.test(v)&&Number(v)===q.answer)correct++;e.disabled=true;let w=get('w'+i);if(w)w.disabled=true});get('submit').disabled=true;get('clock').textContent=expired?'時間到':'已提交';get('result').textContent='數值正確 '+correct+'／10，未作答 '+blank+' 題。直式、部分積及對位說明仍須成人核對；此預覽不自動判定精熟。'}
 function tick(){let remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));get('clock').textContent='剩餘 '+Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');if(!remaining)finish(true)}
 get('start').onclick=()=>{if(state!=='ready')return;state='running';get('start').disabled=true;get('submit').disabled=false;render();deadline=Date.now()+300000;tick();timer=setInterval(tick,1000)};get('submit').onclick=()=>{if(state!=='running')return;tick();if(state==='running')finish(false)};
-})();</script></body></html>
+})();</script><script src="practice-shell.js" data-grade="4"></script></body></html>
